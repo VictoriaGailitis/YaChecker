@@ -1,0 +1,31 @@
+{
+  "profile": "fixture-adapter",
+  "groups": ["zip","resources","js","sdk"],
+  "legend": {"P":"passed","F":"problem","U":"inconclusive"},
+  "tests": {
+    "01-good":        ["PPPP", [], "Меню, старт, пауза, 65 попаданий, потеря трёх жизней, повтор, рекорд после обновления"],
+    "02-no-index":    ["FUUU", ["root"], "dist/index.html, браузер не запускать"],
+    "03-missing":     ["PFPP", ["missing"], "GET /assets/Hero.svg → 404, файла нет в ZIP"],
+    "04-throw":       ["PPFP", ["score"], "Error: Score data missing, renderScore, game.js"],
+    "05-sdk-order":   ["PPFF", ["order"], "YaGames is not defined до загрузки /sdk.js. Одна причина в двух группах. Поздний успешный init не отменяет ошибку."],
+    "06-promise":     ["PPFP", ["hints"], "Необработанный Promise, Hints unavailable"],
+    "07-no-ready":    ["PPPU", [], "init завершен, ready не наблюдался к таймауту"],
+    "08-case":        ["PFPP", ["case"], "Запрошен /assets/hero.svg, в ZIP assets/Hero.svg"],
+    "09-two-names":   ["FPPP", ["space","cyrillic"], "bonus art.txt и бонус/hint.txt. Некорректные для публикации имена не мешают запуску тестовой игры."],
+    "10-duplicates":  ["PPFP", ["score"], "Три исключения в одной точке, одна карточка с тремя событиями"],
+    "11-handled":     ["PPPP", [], "Обработанное отклонение с console.error не считается необработанным"],
+    "12-after-click": ["PPPP", [], "В базовом профиле только запуск. После отдельного клика Играть ожидается PPFP и openLevel."],
+    "v1": ["PFFP", ["case","score"], "Первое обнаружение"],
+    "v2": ["PPFU", ["score","hints"], "Ресурс исправлен, ошибка сдвинута на пять строк, новый Promise, ready неизвестен"],
+    "v3": ["FUUU", ["root"], "Старые ошибки браузера нельзя закрывать"],
+    "v4": ["PPPP", [], "Переоценить незакрытые карточки даже через пропущенную версию"],
+    "v5": ["PFPP", ["case"], "Ранее исправленный путь сломан снова"]
+  },
+  "changes": {
+    "v1":{"case":"first","score":"first"},
+    "v2":{"case":"resolved","score":"persistent","hints":"new"},
+    "v3":{"root":"new","score":"unknown","hints":"unknown"},
+    "v4":{"root":"resolved","score":"resolved","hints":"resolved"},
+    "v5":{"case":"returned"}
+  }
+}

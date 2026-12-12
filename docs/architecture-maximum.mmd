@@ -1,0 +1,22 @@
+flowchart TB
+    CLIENT[Web / CLI / VS Code] --> API[API, проекты, квоты]
+    API --> OBJ[(Object Storage: ZIP, видео, доказательства)]
+    API --> PG[(PostgreSQL: билды, отчеты, доступ)]
+    API --> ADM[Ограничение нагрузки и очередность пользователей]
+    ADM --> TW[Temporal: workflow проверки]
+    TW --> SQ[Очередь archive-static]
+    SQ --> SW[Пул статических workers]
+    SW --> BQ[Очередь browser]
+    BQ --> BW[Пул изолированных browser workers]
+    BW --> OBS[События, кадры, DOM, trace]
+    OBS --> DET[Детерминированные правила и UI-проверки]
+    OBS --> CQ[Очередь content-ai]
+    CQ --> AI[OCR / ASR / классификаторы / VLM]
+    OBJ -->|материалы карточки и ассеты| AI
+    AI --> REV[Кандидаты на проблемы и ручная оценка]
+    DET --> REP[Версионированный отчет и diff]
+    REV --> REP
+    REP --> PG
+    OBS --> OBJ
+    PG --> CLIENT
+

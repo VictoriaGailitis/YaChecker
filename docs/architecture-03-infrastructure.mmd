@@ -1,0 +1,12 @@
+flowchart TB
+    IDE["VS Code Extension<br/>Диагностика · Промпты агентам"]:::infra --> API["REST API"]:::mvp
+    API --> ADMISSION["Доступ и нагрузка<br/>Авторизация · Квоты · Очередность"]:::infra
+    ADMISSION --> TEMPORAL["Temporal<br/>Workflows · Task queues · Retries"]:::infra
+    TEMPORAL --- DB[("PostgreSQL<br/>Прикладная БД + отдельная БД Temporal")]:::infra
+    TEMPORAL --> POOL["Менеджер исполнителей<br/>Изоляция · Пулы · Лимиты"]:::infra
+    POOL --> WORKER["Исполнители проверок"]:::mvp
+    WORKER --- S3[("S3-compatible Storage")]:::infra
+    POOL --> METRICS["Мониторинг<br/>OpenTelemetry · Метрики · Логи"]:::infra
+    classDef mvp fill:#DBEAFE,stroke:#2563EB,color:#172554
+    classDef infra fill:#FFEDD5,stroke:#EA580C,color:#431407
+

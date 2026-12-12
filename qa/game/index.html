@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Медоеды!</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="/sdk.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="cup" viewBox="0 0 60 60" stroke="#572b24" stroke-width="3.4" stroke-linejoin="round">
+      <path d="M16 12H4Q4 31 23 31H37Q56 31 56 12H44M30 31V49" stroke-width="5" fill="none"/>
+      <path d="M13 6H47Q47 34 34 37V46L43 49V54H17V49L26 46V37Q13 34 13 6Z" fill="#ffad19"/>
+      <path fill="#ffdf35" stroke="none" d="M15 8H40Q40 31 27 33Q16 30 15 8Z"/>
+      <path d="M19 12L20 19" fill="none" stroke="#ffface" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 56 56">
+      <path d="M28 4Q32 23 51 27Q32 31 28 52Q24 31 5 27Q24 23 28 4Z" fill="#ffea4f" stroke="#602f29" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <main>
+    <section id="menu">
+      <h1 aria-label="Медоеды!">
+        <svg viewBox="0 0 700 165" aria-hidden="true">
+          <defs>
+            <path id="curve" d="M40 133Q350 66 660 133"/>
+            <text id="logo"><textPath href="#curve" textLength="620" lengthAdjust="spacingAndGlyphs">МЕДОЕДЫ!</textPath></text>
+          </defs>
+          <g stroke-linejoin="round">
+            <use href="#logo" y="10" stroke="#fffde5" stroke-width="35"/>
+            <use href="#logo" stroke="#fffde5" stroke-width="35"/>
+            <use href="#logo" y="10" stroke="#52263a" stroke-width="23"/>
+            <use href="#logo" stroke="#52263a" stroke-width="23"/>
+            <use href="#logo" y="7" stroke="#f4762a" stroke-width="5"/>
+            <use href="#logo" stroke="#ffdc47" stroke-width="5" fill="#ffdc47"/>
+            <use href="#logo" y="-4" fill="#fff6b1"/>
+          </g>
+        </svg>
+      </h1>
+      <div class="mascot">
+        <div class="burrow"></div>
+        <img id="hero" src="assets/Hero.svg" width="320" height="286" alt="Медоед с каплей мёда на мордочке" draggable="false">
+        <svg class="shine left" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="shine right" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="shine tiny" aria-hidden="true"><use href="#spark"/></svg>
+      </div>
+      <p id="prompt" role="status">Лови медоедов! Упустишь троих — проиграешь.</p>
+      <button id="start"><span>Играть</span></button>
+      <div class="record"><svg aria-hidden="true"><use href="#cup"/></svg>Рекорд <b id="best">0</b></div>
+    </section>
+    <section id="game" hidden aria-label="Игровое поле">
+      <header>
+        <div>Счёт <b id="score">0</b></div>
+        <div id="lives" role="status"></div>
+        <div><svg aria-hidden="true"><use href="#cup"/></svg>Рекорд <b id="high">0</b></div>
+      </header>
+      <div id="board"></div>
+      <button id="pause" aria-keyshortcuts="Escape">Пауза</button>
+      <p class="hint">Нажимай на медоеда или жми клавиши 1–9</p>
+    </section>
+  </main>
+</body>
+</html>

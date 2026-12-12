@@ -1,0 +1,9 @@
+flowchart TB
+    FILES["Список файлов ZIP<br/>HTTP 404"]:::mvp --> PATHS["Поиск похожего пути<br/>и строки HTML"]:::exp
+    BROWSER["Chromium<br/>DOM и кадры"]:::mvp --> UI["Два размера окна<br/>Границы и перекрытия"]:::exp
+    PATHS --> REPORT["Отчет и задача на исправление"]:::mvp
+    UI --> REPORT
+    TEXT["Пилот 3.7<br/>24 фразы о наградах"]:::exp --> AI["Словарь и T-Decision 0.8B<br/>CPU · без обучения"]:::exp
+    AI --> EVAL["Сравнение с разметкой<br/>Находки · Пропуски · Ложные тревоги"]:::exp
+    classDef mvp fill:#DBEAFE,stroke:#2563EB,color:#172554
+    classDef exp fill:#F3E8FF,stroke:#9333EA,color:#3B0764

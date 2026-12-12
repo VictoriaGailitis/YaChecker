@@ -1,0 +1,10 @@
+flowchart TB
+    UI["Веб-интерфейс"]:::mvp --> API["REST API<br/>Node.js / TypeScript"]:::mvp
+    API --> DISPATCH["Диспетчер заданий<br/>Один исполнитель"]:::mvp
+    API --- DB[("SQLite<br/>Билды · Очередь · Отчеты")]:::mvp
+    DISPATCH --> WORKER["Исполнитель проверок"]:::mvp
+    DISPATCH --- DB
+    WORKER --- FILES[("Файловое хранилище<br/>ZIP · Логи · Скриншоты · JSON")]:::mvp
+    TEST["Тестовый стенд<br/>HTML/JS-билды · Ожидаемые результаты"]:::mvp --> API
+    classDef mvp fill:#DBEAFE,stroke:#2563EB,color:#172554
+

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "projectId": "medoedy",
+  "runId": "v4",
+  "profile": "fixture-adapter",
+  "scope": "menu",
+  "archive": {
+    "paths": [
+      "index.html",
+      "game.js",
+      "style.css",
+      "assets/Hero.svg",
+      "assets/meadow.svg"
+    ],
+    "hasIndex": true,
+    "badNames": [],
+    "bytes": 20474
+  },
+  "runtime": {
+    "executionState": "completed",
+    "events": [
+      {
+        "type": "http",
+        "url": "/",
+        "status": 200,
+        "atMs": 44
+      },
+      {
+        "type": "http",
+        "url": "/style.css",
+        "status": 200,
+        "atMs": 118
+      },
+      {
+        "type": "http",
+        "url": "/assets/Hero.svg",
+        "status": 200,
+        "atMs": 127
+      },
+      {
+        "type": "http",
+        "url": "/sdk.js",
+        "status": 200,
+        "atMs": 127
+      },
+      {
+        "type": "sdk",
+        "phase": "loaded",
+        "atMs": 128
+      },
+      {
+        "type": "http",
+        "url": "/game.js",
+        "status": 200,
+        "atMs": 160
+      },
+      {
+        "type": "http",
+        "url": "/assets/meadow.svg",
+        "status": 200,
+        "atMs": 173
+      },
+      {
+        "type": "sdk",
+        "phase": "init",
+        "atMs": 175
+      },
+      {
+        "type": "sdk",
+        "phase": "resolved",
+        "atMs": 175
+      },
+      {
+        "type": "sdk",
+        "phase": "ready",
+        "atMs": 175
+      }
+    ],
+    "windowMs": 450,
+    "menuVisible": true
+  },
+  "fixtureSample": true
+}

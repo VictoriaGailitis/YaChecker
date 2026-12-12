@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "projectId": "medoedy",
+  "runId": "v3",
+  "profile": "fixture-adapter",
+  "scope": "menu",
+  "archive": {
+    "paths": [
+      "game.js",
+      "style.css",
+      "assets/Hero.svg",
+      "assets/meadow.svg",
+      "dist/index.html"
+    ],
+    "hasIndex": false,
+    "badNames": [],
+    "bytes": 20474
+  },
+  "runtime": {
+    "executionState": "skipped",
+    "events": [],
+    "reason": "missing_root_index"
+  },
+  "fixtureSample": true
+}

@@ -1,0 +1,87 @@
+flowchart TB
+    WEB["Web UI<br/>Upload · Report · Build diff"]:::mvp
+    IDE["VS Code Extension<br/>Diagnostics · Agent prompts"]:::infra
+
+    subgraph BACKEND["BACKEND · Node.js / TypeScript"]
+        API["REST API<br/>Builds · Runs · Artifacts"]:::mvp
+        REPORT["Report Engine<br/>Rules · Evidence · JSON · Diff"]:::mvp
+        DISPATCH["Local Dispatcher<br/>Persistent queue · Concurrency 1"]:::mvp
+    end
+
+    subgraph DATA["ХРАНИЛИЩА MVP"]
+        DB[("SQLite<br/>Projects · Builds · Jobs · Findings")]:::mvp
+        FS[("Local Artifact Store<br/>ZIP · Logs · Screenshots · Reports")]:::mvp
+    end
+
+    subgraph EXEC["CHECK WORKER · отдельный процесс"]
+        RUNNER["Check Runner<br/>Stage state · Timeouts · Cancellation"]:::mvp
+        ZIP["ZIP Guard<br/>Extraction · Paths · Size limits"]:::mvp
+        AV["ClamAV<br/>clamscan · Signature DB"]:::mvp
+        STATIC["Static Checks<br/>index.html · Names · SDK references"]:::mvp
+        BROWSER["Browser Harness<br/>Playwright · Chromium · HTTP server"]:::mvp
+        OBS["Event Collector<br/>Network · JS errors · SDK init / Ready"]:::mvp
+    end
+
+    subgraph SCALE["ИНФРАСТРУКТУРНЫЙ МАКСИМУМ"]
+        ACCESS["Access / Admission<br/>Auth · Quotas · Fair scheduling"]:::infra
+        TEMPORAL["Temporal<br/>Workflows · Task queues · Retries"]:::infra
+        POOL["Worker Manager<br/>Isolated jobs · Worker pools"]:::infra
+        PG[("PostgreSQL<br/>Application DB + Temporal persistence")]:::infra
+        S3[("S3-compatible Storage<br/>Builds · Evidence · Reports")]:::infra
+        TELEMETRY["Observability<br/>OpenTelemetry · Metrics · Logs"]:::infra
+    end
+
+    subgraph EXP["ЭКСПЕРИМЕНТАЛЬНЫЕ МОДУЛИ"]
+        CODE["Code Analysis<br/>Acorn · Semgrep CE · Retire.js"]:::exp
+        EXPLORE["Auto Explorer<br/>DOM actions · Storage · Reload"]:::exp
+        AI["Decision Worker · ПИЛОТ<br/>T-Decision 0.8B · llama.cpp · CPU<br/>Code triage · Text content"]:::exp
+        VISION["Visual Analyzer · ПОЗЖЕ<br/>OCR · Layout · Canvas / VLM"]:::exp
+        EVAL["AI Evaluation<br/>Labeled cases · Baseline vs AI<br/>FP / FN · Abstentions · RAM / Time"]:::exp
+    end
+
+    TEST["Regression Bench<br/>HTML/JS fixtures · Expected findings<br/>Detection metrics · Run time"]:::mvp
+
+    WEB -->|HTTP| API
+    IDE -.->|HTTP| API
+    API --> DISPATCH
+    API --> REPORT
+    API --> DB
+    API --> FS
+    DISPATCH -->|Job| RUNNER
+    DISPATCH -->|Queue state| DB
+    RUNNER --> ZIP
+    RUNNER --> AV
+    RUNNER --> STATIC
+    RUNNER --> BROWSER
+    BROWSER --> OBS
+    RUNNER -->|Stage results| REPORT
+    OBS -->|Events| REPORT
+    OBS -->|Evidence| FS
+    REPORT --> DB
+    REPORT -->|JSON| FS
+    FS -->|Build files| RUNNER
+    TEST -->|Test builds| API
+
+    DISPATCH -.->|Замена при масштабировании| TEMPORAL
+    API -.-> ACCESS
+    ACCESS -.-> TEMPORAL
+    TEMPORAL -.-> POOL
+    POOL -.->|Экземпляры| RUNNER
+    DB -.->|Миграция| PG
+    FS -.->|Миграция| S3
+    TEMPORAL -.->|Отдельная БД| PG
+    POOL -.-> TELEMETRY
+
+    RUNNER -.-> CODE
+    CODE -.->|Candidates + locations| REPORT
+    EXPLORE -.->|Actions| BROWSER
+    FS -.->|Code / Text / Evidence| AI
+    AI -.->|Hypotheses| REPORT
+    FS -.->|Screenshots| VISION
+    VISION -.->|Candidates| REPORT
+    VISION -.->|UI targets| EXPLORE
+    EVAL -.-> AI
+
+    classDef mvp fill:#DBEAFE,stroke:#2563EB,color:#172554,stroke-width:1.5px
+    classDef infra fill:#FFEDD5,stroke:#EA580C,color:#431407,stroke-width:1.5px
+    classDef exp fill:#F3E8FF,stroke:#9333EA,color:#3B0764,stroke-width:1.5px

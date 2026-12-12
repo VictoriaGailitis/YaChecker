@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "projectId": "medoedy",
+  "runId": "v1",
+  "profile": "fixture-adapter",
+  "scope": "menu",
+  "archive": {
+    "paths": [
+      "index.html",
+      "game.js",
+      "style.css",
+      "assets/Hero.svg",
+      "assets/meadow.svg"
+    ],
+    "hasIndex": true,
+    "badNames": [],
+    "bytes": 20570
+  },
+  "runtime": {
+    "executionState": "completed",
+    "events": [
+      {
+        "type": "http",
+        "url": "/",
+        "status": 200,
+        "atMs": 37
+      },
+      {
+        "type": "http",
+        "url": "/style.css",
+        "status": 200,
+        "atMs": 84
+      },
+      {
+        "type": "http",
+        "url": "/assets/hero.svg",
+        "status": 404,
+        "atMs": 85
+      },
+      {
+        "type": "console",
+        "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "atMs": 85
+      },
+      {
+        "type": "http",
+        "url": "/sdk.js",
+        "status": 200,
+        "atMs": 107
+      },
+      {
+        "type": "sdk",
+        "phase": "loaded",
+        "atMs": 107
+      },
+      {
+        "type": "http",
+        "url": "/game.js",
+        "status": 200,
+        "atMs": 108
+      },
+      {
+        "type": "http",
+        "url": "/assets/meadow.svg",
+        "status": 200,
+        "atMs": 155
+      },
+      {
+        "type": "sdk",
+        "phase": "init",
+        "atMs": 157
+      },
+      {
+        "type": "sdk",
+        "phase": "resolved",
+        "atMs": 157
+      },
+      {
+        "type": "sdk",
+        "phase": "ready",
+        "atMs": 157
+      },
+      {
+        "type": "exception",
+        "message": "Score data missing",
+        "stack": "Error: Score data missing\n    at renderScore (/game.js:130:32)",
+        "atMs": 160
+      }
+    ],
+    "windowMs": 450,
+    "menuVisible": true
+  },
+  "fixtureSample": true
+}

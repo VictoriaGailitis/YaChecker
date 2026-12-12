@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+.data/
+.test-data/
+.cache/
+*.log
+.env
+*.tsbuildinfo

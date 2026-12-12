@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "projectId": "medoedy",
+  "runId": "v2",
+  "profile": "fixture-adapter",
+  "scope": "menu",
+  "archive": {
+    "paths": [
+      "index.html",
+      "game.js",
+      "style.css",
+      "assets/Hero.svg",
+      "assets/meadow.svg"
+    ],
+    "hasIndex": true,
+    "badNames": [],
+    "bytes": 20713
+  },
+  "runtime": {
+    "executionState": "completed",
+    "events": [
+      {
+        "type": "http",
+        "url": "/",
+        "status": 200,
+        "atMs": 52
+      },
+      {
+        "type": "http",
+        "url": "/style.css",
+        "status": 200,
+        "atMs": 102
+      },
+      {
+        "type": "http",
+        "url": "/sdk.js",
+        "status": 200,
+        "atMs": 107
+      },
+      {
+        "type": "sdk",
+        "phase": "loaded",
+        "atMs": 108
+      },
+      {
+        "type": "http",
+        "url": "/assets/Hero.svg",
+        "status": 200,
+        "atMs": 110
+      },
+      {
+        "type": "http",
+        "url": "/game.js",
+        "status": 200,
+        "atMs": 138
+      },
+      {
+        "type": "exception",
+        "message": "Hints unavailable",
+        "stack": "Error: Hints unavailable\n    at loadHints (/game.js:138:46)\n    at /game.js:139:1",
+        "atMs": 147
+      },
+      {
+        "type": "http",
+        "url": "/assets/meadow.svg",
+        "status": 200,
+        "atMs": 158
+      },
+      {
+        "type": "sdk",
+        "phase": "init",
+        "atMs": 161
+      },
+      {
+        "type": "sdk",
+        "phase": "resolved",
+        "atMs": 161
+      },
+      {
+        "type": "exception",
+        "message": "Score data missing",
+        "stack": "Error: Score data missing\n    at renderScore (/game.js:135:32)",
+        "atMs": 166
+      },
+      {
+        "type": "rejection",
+        "message": "Hints unavailable",
+        "stack": "Error: Hints unavailable\n    at loadHints (/game.js:138:46)\n    at /game.js:139:1",
+        "atMs": 115
+      }
+    ],
+    "windowMs": 450,
+    "menuVisible": true
+  },
+  "fixtureSample": true
+}

@@ -1,0 +1,9 @@
+flowchart TB
+    ZIP["Распаковщик ZIP<br/>Пути · Объем · Лимиты"]:::mvp
+    STATIC["Статические проверки<br/>index.html · Имена · Путь SDK"]:::mvp
+    AV["ClamAV<br/>Дополнение команды"]:::mvp
+    BROWSER["Playwright · Chromium · HTTP<br/>Сеть · JS · Promise · SDK init / ready"]:::mvp
+    REPORT["Сборщик отчетов<br/>Доказательства · JSON · Сравнение"]:::mvp
+    ZIP --> STATIC --> AV --> BROWSER --> REPORT
+    AV -->|Запуск пропущен| REPORT
+    classDef mvp fill:#DBEAFE,stroke:#2563EB,color:#172554
