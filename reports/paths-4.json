@@ -1,0 +1,2079 @@
+{
+  "projectId": "paths",
+  "profile": "fixture-adapter",
+  "scope": "paths",
+  "previousRunId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+  "runId": "51097764-0ea5-4f52-8469-cd2788fee1c6",
+  "fileName": "paths-4.zip",
+  "sha256": "8bd42da4bffdd1973a3c70c3808066f075ec08de94ef4d8ac1e12fa8449aa522",
+  "startedAt": 1797115508970,
+  "queuedAt": 1797115508959,
+  "archive": {
+    "paths": [
+      "index.html",
+      "game.js",
+      "style.css",
+      "assets/Hero.svg",
+      "assets/meadow.svg",
+      "assets/audio.json",
+      "pages.js"
+    ],
+    "entries": 7,
+    "hasIndex": true,
+    "bytes": 23360,
+    "issues": [],
+    "executionState": "completed",
+    "fullyRead": true,
+    "runs": [
+      {
+        "checkId": "archive.invalid",
+        "tested": []
+      },
+      {
+        "checkId": "archive.name",
+        "tested": []
+      },
+      {
+        "checkId": "archive.size",
+        "tested": []
+      },
+      {
+        "checkId": "archive.root_index",
+        "tested": []
+      }
+    ]
+  },
+  "scan": {
+    "status": "skipped",
+    "reason": "Собственный тестовый билд. ClamAV отключён явно."
+  },
+  "runtime": {
+    "executionState": "completed",
+    "events": [
+      {
+        "type": "http",
+        "kind": "document",
+        "url": "/",
+        "status": 200,
+        "atMs": 29
+      },
+      {
+        "type": "http",
+        "kind": "stylesheet",
+        "url": "/style.css",
+        "status": 200,
+        "location": "index.html:8:26",
+        "atMs": 50
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/sdk.js",
+        "status": 200,
+        "location": "index.html:9:11",
+        "atMs": 56
+      },
+      {
+        "type": "sdk",
+        "phase": "loaded",
+        "atMs": 60
+      },
+      {
+        "type": "http",
+        "kind": "image",
+        "url": "/assets/Hero.svg",
+        "status": 200,
+        "location": "index.html:75:24",
+        "target": "img#hero[src]",
+        "atMs": 61
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/game.js",
+        "status": 200,
+        "location": "index.html:10:17",
+        "atMs": 107
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/pages.js",
+        "status": 200,
+        "location": "index.html:11:15",
+        "atMs": 110
+      },
+      {
+        "type": "http",
+        "kind": "image",
+        "url": "/assets/meadow.svg",
+        "status": 200,
+        "atMs": 125
+      },
+      {
+        "type": "sdk",
+        "phase": "init",
+        "atMs": 125
+      },
+      {
+        "type": "sdk",
+        "phase": "resolved",
+        "atMs": 126
+      },
+      {
+        "type": "sdk",
+        "phase": "ready",
+        "atMs": 126
+      }
+    ],
+    "windowMs": 1700,
+    "sdkMode": "Тестовый адаптер GameCheck",
+    "exploreRequested": false,
+    "sdkTag": true,
+    "browser": "151.0.7922.34",
+    "layouts": [
+      {
+        "view": "desktop",
+        "width": 960,
+        "height": 660,
+        "anchor": "BUTTON#prefs|Медоеды!",
+        "targets": [
+          "#prefs",
+          "#tips",
+          "#start"
+        ],
+        "issues": [],
+        "runs": [
+          {
+            "checkId": "layout.clipped",
+            "tested": [
+              "desktop|#prefs",
+              "desktop|#tips",
+              "desktop|#start"
+            ]
+          },
+          {
+            "checkId": "layout.scroll",
+            "tested": [
+              "desktop|document"
+            ]
+          },
+          {
+            "checkId": "layout.covered",
+            "tested": [
+              "desktop|#prefs",
+              "desktop|#tips",
+              "desktop|#start"
+            ]
+          }
+        ],
+        "screenshot": true
+      },
+      {
+        "view": "mobile",
+        "width": 375,
+        "height": 720,
+        "anchor": "BUTTON#prefs|Медоеды!",
+        "targets": [
+          "#prefs",
+          "#tips",
+          "#start"
+        ],
+        "issues": [],
+        "runs": [
+          {
+            "checkId": "layout.clipped",
+            "tested": [
+              "mobile|#prefs",
+              "mobile|#tips",
+              "mobile|#start"
+            ]
+          },
+          {
+            "checkId": "layout.scroll",
+            "tested": [
+              "mobile|document"
+            ]
+          },
+          {
+            "checkId": "layout.covered",
+            "tested": [
+              "mobile|#prefs",
+              "mobile|#tips",
+              "mobile|#start"
+            ]
+          }
+        ],
+        "screenshot": true
+      }
+    ],
+    "anchor": "BUTTON#prefs|Медоеды!",
+    "reached": true,
+    "screenshot": true,
+    "maps": [
+      {
+        "view": "desktop",
+        "nodes": [
+          {
+            "id": 0,
+            "title": "МЕДОЕДЫ!",
+            "signature": "0a231939844169681fb2",
+            "modal": false,
+            "controls": [
+              "Настройки",
+              "Помощь",
+              "Играть"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 1,
+            "title": "Настройки",
+            "signature": "bdb907012ad8ef9417e2",
+            "modal": true,
+            "controls": [
+              "Звук"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 2,
+            "title": "Громкость",
+            "signature": "da1465ea803e4bd1f8ce",
+            "modal": true,
+            "controls": [
+              "Назад"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 3,
+            "title": "Помощь",
+            "signature": "a052dbe483608b373b35",
+            "modal": true,
+            "controls": [
+              "Правила"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 4,
+            "title": "Правила игры",
+            "signature": "eb1078ccd0085e4f06a9",
+            "modal": true,
+            "controls": [
+              "Назад"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 5,
+            "title": "Медоеды!",
+            "signature": "daaa45992e64cc023a27",
+            "modal": false,
+            "controls": [
+              "Пауза"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 6,
+            "title": "Медоеды!",
+            "signature": "88abb75501d902d7756d",
+            "modal": false,
+            "controls": [
+              "Продолжить"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 7,
+            "title": "Медоеды!",
+            "signature": "628717b133d0532f168e",
+            "modal": false,
+            "controls": [
+              "Пауза"
+            ],
+            "unnamed": 0
+          }
+        ],
+        "edges": [
+          {
+            "view": "desktop",
+            "keys": [
+              "settings"
+            ],
+            "labels": [
+              "Настройки"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36"
+            ],
+            "destination": "bdb907012ad8ef9417e2",
+            "frame": 1,
+            "from": 0,
+            "to": 1,
+            "x": 37,
+            "y": 34,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 84.14,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 3,
+              "delta": 5.31
+            }
+          },
+          {
+            "view": "desktop",
+            "keys": [
+              "settings",
+              "sound"
+            ],
+            "labels": [
+              "Настройки",
+              "Звук"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "db7f6b9fc458484674a7"
+            ],
+            "destination": "da1465ea803e4bd1f8ce",
+            "frame": 2,
+            "from": 1,
+            "to": 2,
+            "x": 479.9921875,
+            "y": 396.78125,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 3.86,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "de8e59fa-a8f0-4131-a235-30ac160c27c2",
+              "frame": 2,
+              "delta": 0
+            }
+          },
+          {
+            "view": "desktop",
+            "keys": [
+              "settings",
+              "sound",
+              "back"
+            ],
+            "labels": [
+              "Настройки",
+              "Звук",
+              "Назад"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "db7f6b9fc458484674a7",
+              "5bab121e54605121df74"
+            ],
+            "destination": "0a231939844169681fb2",
+            "frame": 0,
+            "from": 2,
+            "to": 0,
+            "x": 479.9921875,
+            "y": 379.59375,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 84.35,
+            "events": [],
+            "confirmed": true,
+            "faults": []
+          },
+          {
+            "view": "desktop",
+            "keys": [
+              "help"
+            ],
+            "labels": [
+              "Помощь"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36"
+            ],
+            "destination": "a052dbe483608b373b35",
+            "frame": 3,
+            "from": 0,
+            "to": 3,
+            "x": 91,
+            "y": 34,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 84.78,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 1,
+              "delta": 0
+            }
+          },
+          {
+            "view": "desktop",
+            "keys": [
+              "help",
+              "rules"
+            ],
+            "labels": [
+              "Помощь",
+              "Правила"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "6143e2df60a7a7d99582"
+            ],
+            "destination": "eb1078ccd0085e4f06a9",
+            "frame": 4,
+            "from": 3,
+            "to": 4,
+            "x": 480,
+            "y": 361.59375,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 3.14,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 2,
+              "delta": 0
+            }
+          },
+          {
+            "view": "desktop",
+            "keys": [
+              "help",
+              "rules",
+              "back"
+            ],
+            "labels": [
+              "Помощь",
+              "Правила",
+              "Назад"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "6143e2df60a7a7d99582",
+              "4c7c22985f2e25594031"
+            ],
+            "destination": "0a231939844169681fb2",
+            "frame": 0,
+            "from": 4,
+            "to": 0,
+            "x": 479.9921875,
+            "y": 373.1875,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 84.36,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 0,
+              "delta": 0.36
+            }
+          },
+          {
+            "view": "desktop",
+            "keys": [
+              "play"
+            ],
+            "labels": [
+              "Играть"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36"
+            ],
+            "destination": "daaa45992e64cc023a27",
+            "frame": 5,
+            "from": 0,
+            "to": 5,
+            "x": 479.9921875,
+            "y": 511.1875,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 54.59,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 4,
+              "delta": 2.49
+            }
+          },
+          {
+            "view": "desktop",
+            "keys": [
+              "play",
+              "pause"
+            ],
+            "labels": [
+              "Играть",
+              "Пауза"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "ac4495185dafab9c9f36"
+            ],
+            "destination": "88abb75501d902d7756d",
+            "frame": 6,
+            "from": 5,
+            "to": 6,
+            "x": 480,
+            "y": 585.9765625,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 16.46,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 5,
+              "delta": 0
+            }
+          },
+          {
+            "view": "desktop",
+            "keys": [
+              "play",
+              "pause",
+              "resume"
+            ],
+            "labels": [
+              "Играть",
+              "Пауза",
+              "Продолжить"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "ac4495185dafab9c9f36",
+              "ac4495185dafab9c9f36"
+            ],
+            "destination": "628717b133d0532f168e",
+            "frame": 7,
+            "from": 6,
+            "to": 7,
+            "x": 479.9921875,
+            "y": 365.8984375,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 16.31,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 6,
+              "delta": 2.63
+            }
+          }
+        ],
+        "clicks": 9,
+        "branches": 3,
+        "issues": [],
+        "stops": [],
+        "replays": [
+          {
+            "route": {
+              "view": "desktop",
+              "keys": [
+                "settings",
+                "sound"
+              ],
+              "labels": [
+                "Настройки",
+                "Звук"
+              ],
+              "anchors": [
+                "ac4495185dafab9c9f36",
+                "db7f6b9fc458484674a7"
+              ],
+              "destination": "da1465ea803e4bd1f8ce",
+              "frame": 2
+            },
+            "runId": "de8e59fa-a8f0-4131-a235-30ac160c27c2",
+            "state": "reached"
+          },
+          {
+            "route": {
+              "view": "desktop",
+              "keys": [
+                "help",
+                "rules"
+              ],
+              "labels": [
+                "Помощь",
+                "Правила"
+              ],
+              "anchors": [
+                "ac4495185dafab9c9f36",
+                "6143e2df60a7a7d99582"
+              ],
+              "destination": "eb1078ccd0085e4f06a9",
+              "frame": 4
+            },
+            "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+            "state": "reached"
+          }
+        ]
+      },
+      {
+        "view": "mobile",
+        "nodes": [
+          {
+            "id": 0,
+            "title": "МЕДОЕДЫ!",
+            "signature": "0a231939844169681fb2",
+            "modal": false,
+            "controls": [
+              "Настройки",
+              "Помощь",
+              "Играть"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 1,
+            "title": "Настройки",
+            "signature": "bdb907012ad8ef9417e2",
+            "modal": true,
+            "controls": [
+              "Звук"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 2,
+            "title": "Громкость",
+            "signature": "da1465ea803e4bd1f8ce",
+            "modal": true,
+            "controls": [
+              "Назад"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 3,
+            "title": "Помощь",
+            "signature": "a052dbe483608b373b35",
+            "modal": true,
+            "controls": [
+              "Правила"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 4,
+            "title": "Правила игры",
+            "signature": "eb1078ccd0085e4f06a9",
+            "modal": true,
+            "controls": [
+              "Назад"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 5,
+            "title": "Медоеды!",
+            "signature": "28fe23da91ee25ba2def",
+            "modal": false,
+            "controls": [
+              "Пауза"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 6,
+            "title": "Медоеды!",
+            "signature": "0c09e9a3e3b581529dcb",
+            "modal": false,
+            "controls": [
+              "Продолжить"
+            ],
+            "unnamed": 0
+          },
+          {
+            "id": 7,
+            "title": "Медоеды!",
+            "signature": "f59342924bbc621a77ad",
+            "modal": false,
+            "controls": [
+              "Пауза"
+            ],
+            "unnamed": 0
+          }
+        ],
+        "edges": [
+          {
+            "view": "mobile",
+            "keys": [
+              "settings"
+            ],
+            "labels": [
+              "Настройки"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36"
+            ],
+            "destination": "bdb907012ad8ef9417e2",
+            "frame": 1,
+            "from": 0,
+            "to": 1,
+            "x": 37,
+            "y": 34,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 79.38,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 1,
+              "delta": 11.93
+            }
+          },
+          {
+            "view": "mobile",
+            "keys": [
+              "settings",
+              "sound"
+            ],
+            "labels": [
+              "Настройки",
+              "Звук"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "db7f6b9fc458484674a7"
+            ],
+            "destination": "da1465ea803e4bd1f8ce",
+            "frame": 2,
+            "from": 1,
+            "to": 2,
+            "x": 187.4921875,
+            "y": 426.78125,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 9.2,
+            "events": [
+              {
+                "type": "http",
+                "kind": "fetch",
+                "url": "/assets/audio.json",
+                "status": 200,
+                "atMs": 2216
+              }
+            ],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "de8e59fa-a8f0-4131-a235-30ac160c27c2",
+              "frame": 2,
+              "delta": 0
+            }
+          },
+          {
+            "view": "mobile",
+            "keys": [
+              "settings",
+              "sound",
+              "back"
+            ],
+            "labels": [
+              "Настройки",
+              "Звук",
+              "Назад"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "db7f6b9fc458484674a7",
+              "5bab121e54605121df74"
+            ],
+            "destination": "0a231939844169681fb2",
+            "frame": 0,
+            "from": 2,
+            "to": 0,
+            "x": 187.4921875,
+            "y": 409.59375,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 80,
+            "events": [],
+            "confirmed": true,
+            "faults": []
+          },
+          {
+            "view": "mobile",
+            "keys": [
+              "help"
+            ],
+            "labels": [
+              "Помощь"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36"
+            ],
+            "destination": "a052dbe483608b373b35",
+            "frame": 3,
+            "from": 0,
+            "to": 3,
+            "x": 91,
+            "y": 34,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 80.57,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 2,
+              "delta": 0
+            }
+          },
+          {
+            "view": "mobile",
+            "keys": [
+              "help",
+              "rules"
+            ],
+            "labels": [
+              "Помощь",
+              "Правила"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "6143e2df60a7a7d99582"
+            ],
+            "destination": "eb1078ccd0085e4f06a9",
+            "frame": 4,
+            "from": 3,
+            "to": 4,
+            "x": 187.5,
+            "y": 391.59375,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 6.75,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 3,
+              "delta": 0
+            }
+          },
+          {
+            "view": "mobile",
+            "keys": [
+              "help",
+              "rules",
+              "back"
+            ],
+            "labels": [
+              "Помощь",
+              "Правила",
+              "Назад"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "6143e2df60a7a7d99582",
+              "4c7c22985f2e25594031"
+            ],
+            "destination": "0a231939844169681fb2",
+            "frame": 0,
+            "from": 4,
+            "to": 0,
+            "x": 187.4921875,
+            "y": 403.1875,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 79.91,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 0,
+              "delta": 1.58
+            }
+          },
+          {
+            "view": "mobile",
+            "keys": [
+              "play"
+            ],
+            "labels": [
+              "Играть"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36"
+            ],
+            "destination": "28fe23da91ee25ba2def",
+            "frame": 5,
+            "from": 0,
+            "to": 5,
+            "x": 187.4921875,
+            "y": 520.0234375,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0.24,
+            "change": 43.8,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 4,
+              "delta": 2.89
+            }
+          },
+          {
+            "view": "mobile",
+            "keys": [
+              "play",
+              "pause"
+            ],
+            "labels": [
+              "Играть",
+              "Пауза"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "ac4495185dafab9c9f36"
+            ],
+            "destination": "0c09e9a3e3b581529dcb",
+            "frame": 6,
+            "from": 5,
+            "to": 6,
+            "x": 187.484375,
+            "y": 568.390625,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 20.7,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 5,
+              "delta": 0
+            }
+          },
+          {
+            "view": "mobile",
+            "keys": [
+              "play",
+              "pause",
+              "resume"
+            ],
+            "labels": [
+              "Играть",
+              "Пауза",
+              "Продолжить"
+            ],
+            "anchors": [
+              "ac4495185dafab9c9f36",
+              "ac4495185dafab9c9f36",
+              "ac4495185dafab9c9f36"
+            ],
+            "destination": "f59342924bbc621a77ad",
+            "frame": 7,
+            "from": 6,
+            "to": 7,
+            "x": 187.4765625,
+            "y": 383.4609375,
+            "scrolled": false,
+            "source": "DOM",
+            "noise": 0,
+            "change": 20.93,
+            "events": [],
+            "confirmed": true,
+            "faults": [],
+            "compare": {
+              "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+              "frame": 6,
+              "delta": 3.35
+            }
+          }
+        ],
+        "clicks": 9,
+        "branches": 3,
+        "issues": [],
+        "stops": [],
+        "replays": [
+          {
+            "route": {
+              "view": "mobile",
+              "keys": [
+                "settings",
+                "sound"
+              ],
+              "labels": [
+                "Настройки",
+                "Аудио"
+              ],
+              "anchors": [
+                "ac4495185dafab9c9f36",
+                "db7f6b9fc458484674a7"
+              ],
+              "destination": "da1465ea803e4bd1f8ce",
+              "frame": 2
+            },
+            "runId": "de8e59fa-a8f0-4131-a235-30ac160c27c2",
+            "state": "reached"
+          }
+        ]
+      }
+    ],
+    "pathsRequested": true
+  },
+  "analysis": {
+    "files": [
+      "index.html",
+      "game.js",
+      "pages.js"
+    ],
+    "issues": [],
+    "limitations": [],
+    "runs": []
+  },
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "group": "zip",
+      "description": "Имена, объём распаковки и входная страница",
+      "location": "ZIP",
+      "fix": "Проверьте корневой index.html, размер и имена файлов в сборке.",
+      "checkId": "zip.summary",
+      "status": "passed",
+      "executionState": "completed",
+      "evidence": "7 файлов · 23 360 байт · index.html в корне"
+    },
+    {
+      "group": "resources",
+      "description": "HTTP-ответы и ошибки соединения",
+      "location": "Запросы страницы",
+      "fix": "Проверьте адреса ресурсов и доступность зависимостей.",
+      "checkId": "resources.summary",
+      "status": "passed",
+      "executionState": "completed",
+      "evidence": "Ответы HTTP · 8 · Заблокировано стендом · 0"
+    },
+    {
+      "group": "js",
+      "description": "Исключения и необработанные отклонения Promise",
+      "location": "Консоль браузера",
+      "fix": "Сверьте стек с кодом и повторите то же действие.",
+      "checkId": "js.summary",
+      "status": "passed",
+      "executionState": "completed",
+      "evidence": "Уникальные ошибки · 0 · Окно 1700 мс · после действия 850 мс"
+    },
+    {
+      "group": "sdk",
+      "description": "Подключение, инициализация и Game Ready",
+      "location": "/sdk.js",
+      "fix": "Проверьте порядок загрузки SDK, init и LoadingAPI.ready().",
+      "checkId": "sdk.summary",
+      "status": "passed",
+      "executionState": "completed",
+      "evidence": "Ссылка /sdk.js → HTTP 200 → loaded → init → resolved → ready"
+    }
+  ],
+  "ruleResults": [
+    {
+      "checkId": "archive.invalid",
+      "source": "archive",
+      "version": 1,
+      "group": "zip",
+      "description": "yauzl проверяет пути, формат, типы и лимиты.",
+      "fix": "Создайте обычный ZIP без шифрования, ссылок и совпадающих путей. Проверьте целостность и число файлов.",
+      "review": false,
+      "findings": 0,
+      "location": "ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "7 файлов · 23360 байт"
+    },
+    {
+      "checkId": "archive.name",
+      "source": "archive",
+      "version": 1,
+      "group": "zip",
+      "description": "Проверяем пробелы и кириллицу в путях.",
+      "fix": "Замените пробелы на дефисы, используйте латиницу и обновите ссылки на файл в игре.",
+      "review": false,
+      "findings": 0,
+      "location": "ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "7 файлов · 23360 байт"
+    },
+    {
+      "checkId": "archive.size",
+      "source": "archive",
+      "version": 1,
+      "group": "zip",
+      "description": "Считаем байты при распаковке до 100 МБ.",
+      "fix": "Сожмите тяжёлые ассеты или удалите лишние файлы. Лимит после извлечения — 100 000 000 байт.",
+      "review": false,
+      "findings": 0,
+      "location": "ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "7 файлов · 23360 байт"
+    },
+    {
+      "checkId": "archive.root_index",
+      "source": "archive",
+      "version": 1,
+      "group": "zip",
+      "description": "Ищем index.html в корне ZIP.",
+      "fix": "Назовите стартовую страницу index.html. Упакуйте содержимое папки игры, чтобы index.html лежал в корне ZIP.",
+      "review": false,
+      "findings": 0,
+      "location": "ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "7 файлов · 23360 байт"
+    },
+    {
+      "checkId": "security.clamav",
+      "source": "scan",
+      "version": 1,
+      "group": "security",
+      "description": "ClamAV сверяет файлы с базой сигнатур в режиме с антивирусом.",
+      "fix": "Не запускайте сборку. Проверьте происхождение файла и замените его проверенной копией. При подозрении на ложное срабатывание проверьте сигнатуру.",
+      "review": false,
+      "findings": 0,
+      "location": "ZIP",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Собственный тестовый билд. ClamAV отключён явно.",
+      "evidence": "Собственный тестовый билд. ClamAV отключён явно."
+    },
+    {
+      "checkId": "resource.http",
+      "source": "browser",
+      "version": 1,
+      "group": "resources",
+      "description": "Собираем ответы Chromium со статусом от 400.",
+      "fix": "Проверьте адреса ресурсов и доступность зависимостей.",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Ответы HTTP · 8 · Заблокировано стендом · 0"
+    },
+    {
+      "checkId": "resource.transport",
+      "source": "browser",
+      "version": 1,
+      "group": "resources",
+      "description": "Фиксируем причину отказа, отдельно учитываем блокировки стенда.",
+      "fix": "Проверьте адреса ресурсов и доступность зависимостей.",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Ответы HTTP · 8 · Заблокировано стендом · 0"
+    },
+    {
+      "checkId": "js.uncaught",
+      "source": "browser",
+      "version": 1,
+      "group": "js",
+      "description": "Playwright сохраняет ошибку страницы и стек.",
+      "fix": "Сверьте стек с кодом и повторите то же действие.",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Уникальные ошибки · 0 · Окно 1700 мс · после действия 850 мс"
+    },
+    {
+      "checkId": "js.unhandled_rejection",
+      "source": "browser",
+      "version": 1,
+      "group": "js",
+      "description": "Слушаем unhandledrejection и убираем дубли.",
+      "fix": "Сверьте стек с кодом и повторите то же действие.",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Уникальные ошибки · 0 · Окно 1700 мс · после действия 850 мс"
+    },
+    {
+      "checkId": "sdk.init_order",
+      "source": "browser",
+      "version": 1,
+      "group": "sdk",
+      "description": "Сопоставляем ошибку YaGames с последующей загрузкой SDK.",
+      "fix": "Проверьте порядок загрузки SDK, init и LoadingAPI.ready().",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Ссылка /sdk.js → HTTP 200 → loaded → init → resolved → ready"
+    },
+    {
+      "checkId": "sdk.ready",
+      "source": "browser",
+      "version": 1,
+      "group": "sdk",
+      "description": "Смотрим загрузку, init, завершение init и ready. Таймаут ограничивает проверку.",
+      "fix": "Проверьте порядок загрузки SDK, init и LoadingAPI.ready().",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Ссылка /sdk.js → HTTP 200 → loaded → init → resolved → ready"
+    },
+    {
+      "checkId": "html.duplicate_id",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "parse5 находит одинаковые id в одном документе.",
+      "fix": "Задайте уникальный id и обновите ссылки на него в JS, CSS и HTML.",
+      "review": false,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 3"
+    },
+    {
+      "checkId": "html.sdk_url",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "parse5 проверяет адрес SDK в script[src].",
+      "fix": "Для ZIP подключите SDK по пути /sdk.js.",
+      "review": false,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 3"
+    },
+    {
+      "checkId": "html.external_resource",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "parse5 проверяет прямые HTTP(S)-адреса ресурсов в разметке.",
+      "fix": "Проверьте назначение ресурса. Если он часть игры, добавьте его в ZIP и задайте относительный путь.",
+      "review": true,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 3"
+    },
+    {
+      "checkId": "code.external_link",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "parse5 и Acorn ищут внешние ссылки и прямые переходы с явным URL.",
+      "fix": "Проверьте назначение ссылки, условия перехода и применимые исключения.",
+      "review": true,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 3"
+    },
+    {
+      "checkId": "js.external_auth",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "Acorn находит вызовы входа Google, VK и Facebook.",
+      "fix": "Убедитесь, что без стороннего аккаунта можно начать и продолжить игру.",
+      "review": true,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 3"
+    },
+    {
+      "checkId": "js.storage_reset",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "Acorn ищет очистку localStorage, удаление ключа или базы IndexedDB.",
+      "fix": "Проверьте, какие данные удаляются и при каком действии. Сохраняйте прогресс между запусками.",
+      "review": true,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 3"
+    },
+    {
+      "checkId": "js.dynamic_code",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "Acorn находит eval, конструктор Function и строковые таймеры.",
+      "fix": "Проверьте источник строки. По возможности используйте обычную функцию.",
+      "review": true,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 3"
+    },
+    {
+      "checkId": "layout.clipped",
+      "source": "dom",
+      "version": 1,
+      "group": "layout",
+      "description": "Chromium сравнивает границы элемента с экраном и контейнерами.",
+      "fix": "Проверьте размеры, отступы, transform и overflow у родительских блоков.",
+      "review": false,
+      "findings": 0,
+      "location": "960 × 660 и 375 × 720",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "960 × 660 · элементов 3 / 375 × 720 · элементов 3"
+    },
+    {
+      "checkId": "layout.scroll",
+      "source": "dom",
+      "version": 1,
+      "group": "layout",
+      "description": "Chromium измеряет доступную прокрутку документа по обеим осям.",
+      "fix": "Адаптируйте размеры игрового поля и отступы к окну. Сохраните доступность всех кнопок.",
+      "review": false,
+      "findings": 0,
+      "location": "960 × 660 и 375 × 720",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "960 × 660 · элементов 3 / 375 × 720 · элементов 3"
+    },
+    {
+      "checkId": "layout.covered",
+      "source": "dom",
+      "version": 1,
+      "group": "layout",
+      "description": "Chromium проверяет, какой элемент принимает нажатие в пяти точках.",
+      "fix": "Проверьте порядок слоёв и область перекрытия. Для декоративной накладки рассмотрите pointer-events: none.",
+      "review": false,
+      "findings": 0,
+      "location": "960 × 660 и 375 × 720",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "960 × 660 · элементов 3 / 375 × 720 · элементов 3"
+    },
+    {
+      "checkId": "canvas.hidden",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Сверяем размер буфера, размеры CSS и видимость с учётом родительских элементов.",
+      "fix": "Убедитесь, что это игровое поле. Если оно должно быть видно, проверьте CSS и размеры буфера.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Нет подходящего графического контекста",
+      "evidence": "Нет подходящего графического контекста"
+    },
+    {
+      "checkId": "canvas.clipped",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Сравниваем границы полотна с окном и обрезающими контейнерами. Допуск 2 CSS-пикселя.",
+      "fix": "Сверьте размеры canvas и контейнера при изменении окна. Проверьте overflow, масштаб и отступы.",
+      "review": false,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Нет подходящего графического контекста",
+      "evidence": "Нет подходящего графического контекста"
+    },
+    {
+      "checkId": "canvas.overlay",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Проверяем 25 точек видимой части canvas. Сигнал возникает при перехвате минимум пяти точек.",
+      "fix": "Проверьте, нужна ли накладка. У декоративных слоёв отключите перехват через pointer-events.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Нет подходящего графического контекста",
+      "evidence": "Нет подходящего графического контекста"
+    },
+    {
+      "checkId": "canvas.aspect",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Сравниваем соотношение сторон буфера и области CSS. Порог отклонения 5%.",
+      "fix": "Синхронизируйте размеры при resize. Проверьте, компенсирует ли рендерер растяжение.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Нет подходящего графического контекста",
+      "evidence": "Нет подходящего графического контекста"
+    },
+    {
+      "checkId": "canvas.text_clipped",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Сопоставляем метрики fillText и strokeText с трансформацией контекста и границами самого полотна в двух замерах.",
+      "fix": "Сверьте точку привязки текста, масштаб и доступное место. Учитывайте ширину надписи после локализации.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Нет подходящего графического контекста",
+      "evidence": "Нет подходящего графического контекста"
+    },
+    {
+      "checkId": "webgl.init",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Наблюдаем реальные запросы контекста. Успешный переход на другой рендерер учитывается отдельно.",
+      "fix": "Проверьте поддержку WebGL в окружении и резервный режим отрисовки. Причина может зависеть от драйвера.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Нет подходящего графического контекста",
+      "evidence": "Нет подходящего графического контекста"
+    },
+    {
+      "checkId": "webgl.context_lost",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Записываем события потери и восстановления графического контекста, включая время от загрузки.",
+      "fix": "Проверьте обработку webglcontextlost и восстановление ресурсов при webglcontextrestored. Повторите на другом устройстве.",
+      "review": false,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Нет подходящего графического контекста",
+      "evidence": "Нет подходящего графического контекста"
+    },
+    {
+      "checkId": "canvas.blank",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Sharp измеряет разброс RGB видимой части игрового поля на двух снимках. Одноцветная заставка может быть намеренной.",
+      "fix": "Проверьте кадр после загрузки, отрисовку первого экрана и ошибки загрузки текстур.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Нет подходящего графического контекста",
+      "evidence": "Нет подходящего графического контекста"
+    },
+    {
+      "checkId": "vision.ocr",
+      "source": "explore",
+      "version": 1,
+      "group": "explore",
+      "description": "Tesseract распознаёт русские и английские строки. OpenCV выделяет возможные кнопки.",
+      "fix": "Проверьте начальный кадр и загрузку языковых данных.",
+      "review": true,
+      "findings": 0,
+      "location": "Меню игры",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Исследовать игру»",
+      "evidence": "Выберите сценарий «Исследовать игру»"
+    },
+    {
+      "checkId": "vision.missing",
+      "source": "explore",
+      "version": 1,
+      "group": "explore",
+      "description": "Сравниваем подписи начального меню. Отсутствие совпадения требует проверки.",
+      "fix": "Сверьте мобильное и широкое меню. Проверьте расположение элемента, перенос в другое меню и точность OCR.",
+      "review": true,
+      "findings": 0,
+      "location": "Меню игры",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Исследовать игру»",
+      "evidence": "Выберите сценарий «Исследовать игру»"
+    },
+    {
+      "checkId": "vision.contrast",
+      "source": "explore",
+      "version": 1,
+      "group": "explore",
+      "description": "Оцениваем отношение яркости 97-го и 3-го процентилей в области кнопки. Порог 2,0 экспериментальный.",
+      "fix": "Проверьте читаемость надписи на реальном фоне. Измерение области не заменяет проверку цвета текста.",
+      "review": true,
+      "findings": 0,
+      "location": "Меню игры",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Исследовать игру»",
+      "evidence": "Выберите сценарий «Исследовать игру»"
+    },
+    {
+      "checkId": "scene.hit_area",
+      "source": "explore",
+      "version": 1,
+      "group": "explore",
+      "description": "Проверяем получателя в центре интерактивной надписи через Phaser или PixiJS.",
+      "fix": "Проверьте hitArea, масштаб и порядок интерактивных слоёв. Убедитесь, что нажатие получает нужный объект.",
+      "review": true,
+      "findings": 0,
+      "location": "Меню игры",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Исследовать игру»",
+      "evidence": "Выберите сценарий «Исследовать игру»"
+    },
+    {
+      "checkId": "explore.response",
+      "source": "explore",
+      "version": 1,
+      "group": "explore",
+      "description": "Pixelmatch сравнивает два кадра до действия с кадром через 850 мс после него.",
+      "fix": "Проверьте обработчик события, анимацию и длительность перехода. Отсутствие видимых изменений не доказывает поломку.",
+      "review": true,
+      "findings": 0,
+      "location": "Меню игры",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Исследовать игру»",
+      "evidence": "Выберите сценарий «Исследовать игру»"
+    },
+    {
+      "checkId": "audit.semgrep",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Semgrep Core проверяет запись внешних данных в HTML и отправку сообщений с адресатом *.",
+      "fix": "Проверьте источник данных. Для текста используйте textContent. Ограничьте адресата postMessage точным origin.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "audit.retire",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Retire.js сопоставляет версию библиотеки по содержимому и имени файла с локальной базой. Совпадение требует подтверждения.",
+      "fix": "Сверьте версию с lock-файлом игры и обновите зависимость. Повторно соберите ZIP.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "audit.webgl_guard",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Acorn ищет обращение к контексту сразу после getContext.",
+      "fix": "Проверьте контекст перед первым вызовом и покажите сообщение или запасной режим при его отсутствии.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "audit.network",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Сопоставляем прямые вызовы fetch и переходы с журналом заблокированных запросов. Стенд не проверяет ответ внешнего сервера.",
+      "fix": "Проверьте необходимость внешнего сервиса и запуск при его недоступности.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.signin",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Ищем видимый вход, переход к авторизации и доступность старта без учётной записи.",
+      "fix": "Предоставьте гостевой путь. Проверьте запуск в чистом профиле.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.storage",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Сравниваем наблюдаемые ключи localStorage, IndexedDB и тестового SDK до и после перезагрузки. Значения в отчёт не попадают.",
+      "fix": "Загружайте существующий прогресс до записи начального значения. Проверьте тот же ключ после повторного входа.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.pause",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Имитируем blur и visibilitychange. Сравниваем GameplayAPI, подпись паузы и вызовы requestAnimationFrame.",
+      "fix": "Проверьте остановку игрового времени и GameplayAPI при скрытии вкладки. Учитывайте уже поставленную паузу.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.audio",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Измеряем активные HTMLMediaElement и AudioContext до и во время имитации скрытия.",
+      "fix": "Приостанавливайте воспроизведение или отключайте звук. Проверьте громкость после возврата.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.rotation",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "После изменения размера с 375 × 720 на 720 × 375 дважды измеряем видимые DOM-элементы.",
+      "fix": "Пересчитайте положение элементов при resize и проверьте доступность прокрутки.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.language",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Сопоставляем i18n.lang, атрибут html lang и преобладающий алфавит видимого DOM-текста.",
+      "fix": "Проверьте выбор языка по SDK, перевод меню и атрибут lang.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.ads",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Наблюдаем вызовы рекламы, колбэки и GameplayAPI в тестовом окружении.",
+      "fix": "Останавливайте геймплей на время рекламы. Возобновляйте после закрытия с учётом прежнего состояния.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "path.discovery",
+      "source": "paths",
+      "version": 1,
+      "group": "paths",
+      "description": "Строим ограниченный граф видимых элементов и переходов на двух размерах экрана.",
+      "fix": "Сверьте доступность кнопок, подписи и переходы между экранами.",
+      "review": true,
+      "findings": 0,
+      "location": "Переходы между экранами",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Экранов · 16 · переходов · 18"
+    },
+    {
+      "checkId": "path.replay",
+      "source": "paths",
+      "version": 1,
+      "group": "paths",
+      "description": "Воспроизводим действия по назначению кнопок и сопоставляем экраны.",
+      "fix": "Сверьте доступность кнопок, подписи и переходы между экранами.",
+      "review": true,
+      "findings": 0,
+      "location": "Переходы между экранами",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Экранов · 16 · переходов · 18"
+    },
+    {
+      "checkId": "path.visual",
+      "source": "paths",
+      "version": 1,
+      "group": "paths",
+      "description": "Сравниваем кадры по одному маршруту между версиями. Анимация тоже изменяет пиксели.",
+      "fix": "Сверьте доступность кнопок, подписи и переходы между экранами.",
+      "review": true,
+      "findings": 0,
+      "location": "Переходы между экранами",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Экранов · 16 · переходов · 18"
+    }
+  ],
+  "extraChecks": [
+    {
+      "group": "code",
+      "description": "Статический анализ HTML и JS",
+      "location": "Файлы ZIP",
+      "evidence": "Разобрано файлов · 3",
+      "executionState": "completed",
+      "rules": [
+        {
+          "checkId": "html.duplicate_id",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "parse5 находит одинаковые id в одном документе.",
+          "fix": "Задайте уникальный id и обновите ссылки на него в JS, CSS и HTML.",
+          "review": false,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 3"
+        },
+        {
+          "checkId": "html.sdk_url",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "parse5 проверяет адрес SDK в script[src].",
+          "fix": "Для ZIP подключите SDK по пути /sdk.js.",
+          "review": false,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 3"
+        },
+        {
+          "checkId": "html.external_resource",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "parse5 проверяет прямые HTTP(S)-адреса ресурсов в разметке.",
+          "fix": "Проверьте назначение ресурса. Если он часть игры, добавьте его в ZIP и задайте относительный путь.",
+          "review": true,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 3"
+        },
+        {
+          "checkId": "code.external_link",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "parse5 и Acorn ищут внешние ссылки и прямые переходы с явным URL.",
+          "fix": "Проверьте назначение ссылки, условия перехода и применимые исключения.",
+          "review": true,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 3"
+        },
+        {
+          "checkId": "js.external_auth",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "Acorn находит вызовы входа Google, VK и Facebook.",
+          "fix": "Убедитесь, что без стороннего аккаунта можно начать и продолжить игру.",
+          "review": true,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 3"
+        },
+        {
+          "checkId": "js.storage_reset",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "Acorn ищет очистку localStorage, удаление ключа или базы IndexedDB.",
+          "fix": "Проверьте, какие данные удаляются и при каком действии. Сохраняйте прогресс между запусками.",
+          "review": true,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 3"
+        },
+        {
+          "checkId": "js.dynamic_code",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "Acorn находит eval, конструктор Function и строковые таймеры.",
+          "fix": "Проверьте источник строки. По возможности используйте обычную функцию.",
+          "review": true,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 3"
+        }
+      ],
+      "fix": "Устраните причину ограничения и повторите проверку.",
+      "checkId": "code.summary",
+      "status": "passed"
+    },
+    {
+      "group": "layout",
+      "description": "Вёрстка в Chromium",
+      "location": "960 × 660 и 375 × 720",
+      "evidence": "960 × 660 · элементов 3 / 375 × 720 · элементов 3",
+      "executionState": "completed",
+      "rules": [
+        {
+          "checkId": "layout.clipped",
+          "source": "dom",
+          "version": 1,
+          "group": "layout",
+          "description": "Chromium сравнивает границы элемента с экраном и контейнерами.",
+          "fix": "Проверьте размеры, отступы, transform и overflow у родительских блоков.",
+          "review": false,
+          "findings": 0,
+          "location": "960 × 660 и 375 × 720",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "960 × 660 · элементов 3 / 375 × 720 · элементов 3"
+        },
+        {
+          "checkId": "layout.scroll",
+          "source": "dom",
+          "version": 1,
+          "group": "layout",
+          "description": "Chromium измеряет доступную прокрутку документа по обеим осям.",
+          "fix": "Адаптируйте размеры игрового поля и отступы к окну. Сохраните доступность всех кнопок.",
+          "review": false,
+          "findings": 0,
+          "location": "960 × 660 и 375 × 720",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "960 × 660 · элементов 3 / 375 × 720 · элементов 3"
+        },
+        {
+          "checkId": "layout.covered",
+          "source": "dom",
+          "version": 1,
+          "group": "layout",
+          "description": "Chromium проверяет, какой элемент принимает нажатие в пяти точках.",
+          "fix": "Проверьте порядок слоёв и область перекрытия. Для декоративной накладки рассмотрите pointer-events: none.",
+          "review": false,
+          "findings": 0,
+          "location": "960 × 660 и 375 × 720",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "960 × 660 · элементов 3 / 375 × 720 · элементов 3"
+        }
+      ],
+      "fix": "Устраните причину ограничения и повторите проверку.",
+      "checkId": "layout.summary",
+      "status": "passed"
+    },
+    {
+      "group": "paths",
+      "description": "Карта путей",
+      "location": "Переходы между экранами",
+      "evidence": "Экранов · 16 · переходов · 18",
+      "executionState": "completed",
+      "rules": [
+        {
+          "checkId": "path.discovery",
+          "source": "paths",
+          "version": 1,
+          "group": "paths",
+          "description": "Строим ограниченный граф видимых элементов и переходов на двух размерах экрана.",
+          "fix": "Сверьте доступность кнопок, подписи и переходы между экранами.",
+          "review": true,
+          "findings": 0,
+          "location": "Переходы между экранами",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Экранов · 16 · переходов · 18"
+        },
+        {
+          "checkId": "path.replay",
+          "source": "paths",
+          "version": 1,
+          "group": "paths",
+          "description": "Воспроизводим действия по назначению кнопок и сопоставляем экраны.",
+          "fix": "Сверьте доступность кнопок, подписи и переходы между экранами.",
+          "review": true,
+          "findings": 0,
+          "location": "Переходы между экранами",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Экранов · 16 · переходов · 18"
+        },
+        {
+          "checkId": "path.visual",
+          "source": "paths",
+          "version": 1,
+          "group": "paths",
+          "description": "Сравниваем кадры по одному маршруту между версиями. Анимация тоже изменяет пиксели.",
+          "fix": "Сверьте доступность кнопок, подписи и переходы между экранами.",
+          "review": true,
+          "findings": 0,
+          "location": "Переходы между экранами",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Экранов · 16 · переходов · 18"
+        }
+      ],
+      "fix": "Устраните причину ограничения и повторите проверку.",
+      "checkId": "paths.summary",
+      "status": "passed"
+    }
+  ],
+  "changes": [
+    {
+      "issue": {
+        "title": "HTTP 404 · audio.json",
+        "description": "Браузер не смог загрузить ресурс. Влияние на игру нужно проверить отдельно.",
+        "fix": "Проверьте путь относительно страницы и наличие assets/audio.json в собранном ZIP. Исправьте ссылку или добавьте файл.",
+        "verify": "Повторите путь «Настройки → Аудио». Повторите загрузку. Запрос того же элемента должен получить успешный ответ HTTP 2xx.",
+        "fingerprint": "[\"mobile/settings/sound\",\"resource|/assets/audio.json\"]",
+        "target": "/assets/audio.json",
+        "atMs": 2335,
+        "location": "/assets/audio.json",
+        "evidence": "Телефон · Настройки → Аудио\nGET /assets/audio.json → HTTP 404",
+        "group": "resources",
+        "checkId": "resource.http",
+        "ruleVersion": 1,
+        "review": false,
+        "rule": "1.14",
+        "count": 2,
+        "route": {
+          "view": "mobile",
+          "keys": [
+            "settings",
+            "sound"
+          ],
+          "labels": [
+            "Настройки",
+            "Аудио"
+          ],
+          "anchors": [
+            "ac4495185dafab9c9f36",
+            "db7f6b9fc458484674a7"
+          ],
+          "destination": "da1465ea803e4bd1f8ce",
+          "frame": 2
+        }
+      },
+      "sourceRunId": "de8e59fa-a8f0-4131-a235-30ac160c27c2",
+      "change": "resolved",
+      "reason": "Телефон · Настройки → Звук · GET /assets/audio.json → HTTP 200"
+    }
+  ],
+  "active": 0,
+  "reviews": 0,
+  "durationMs": 34518,
+  "queueMs": 11
+}

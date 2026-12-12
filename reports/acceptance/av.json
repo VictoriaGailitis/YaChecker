@@ -1,0 +1,22 @@
+{
+  "key": "av",
+  "startedAt": "2026-12-12T22:47:15.692985+00:00",
+  "elapsedMs": 62484,
+  "exitCode": 0,
+  "samples": 283,
+  "peakProcesses": 8,
+  "peakRssMiB": 1303.6,
+  "cpuSeconds": 57.83,
+  "meanCores": 0.93,
+  "platform": "Windows",
+  "logicalCPUs": 12,
+  "ramMiB": 7564,
+  "psutil": "7.2.2",
+  "node": "v24.24.0",
+  "intervalMs": 200,
+  "reports": {
+    "av-clean.json": "dda1c916f75057941260367671a4e08ecf5ac9fd5e674d2754f36853ddcd3adb",
+    "av-fixed.json": "bb78de51220e01167863daf906ee4571c69eb41abd36ebdd065385b53eb0dd25",
+    "av-marker.json": "a8c75eae64e31dda78a9c76fab23df70443b3cdd74769bea04ede41d4eb2761a"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "base": {
+    "01-good": [], "02-no-index": ["archive.root_index"], "03-missing": ["resource.http"],
+    "04-throw": ["js.uncaught"], "05-sdk-order": ["sdk.init_order"], "06-promise": ["js.unhandled_rejection"],
+    "07-no-ready": [], "08-case": ["resource.http"], "09-two-names": ["archive.name", "archive.name"],
+    "10-duplicates": ["js.uncaught"], "11-handled": [], "12-after-click": [],
+    "v1": ["resource.http","js.uncaught"], "v2": ["js.uncaught","js.unhandled_rejection"],
+    "v3": ["archive.root_index"], "v4": [], "v5": ["resource.http"],
+    "v5-repeat": ["resource.http"], "v5-independent": ["resource.http"], "click": ["js.uncaught"],
+    "no-sdk": [], "no-av": [], "blocked": [],
+    "mutation-a": ["resource.http","js.uncaught"], "mutation-b": ["js.uncaught"], "mutation-c": [],
+    "recovered": ["archive.root_index"]
+  },
+  "audit": {
+    "audit1": ["html.duplicate_id","layout.covered"], "audit2": ["layout.clipped"], "audit3": [],
+    "audit4": ["layout.covered"], "audit-code": ["html.sdk_url"], "audit-scroll": ["layout.scroll"],
+    "audit-canvas": [], "audit-partial": ["js.uncaught"]
+  },
+  "graphics": {
+    "canvas-good": [], "webgl-good": [], "canvas-text-overflow": [], "canvas-fixed": [],
+    "webgl-context-lost": ["webgl.context_lost"], "webgl-fixed": [], "canvas-clipped": ["canvas.clipped"],
+    "canvas-overlay": [], "canvas-blank": [], "canvas-hidden": [], "canvas-aspect": [],
+    "canvas-animation": [], "webgl-overlay": [], "canvas-returned": []
+  },
+  "explore": {
+    "explore-broken": [], "explore-fixed": [], "explore-webgl-good": [], "explore-canvas-good": [],
+    "explore-pixi": [], "explore-idle": [], "explore-error": ["js.uncaught"],
+    "explore-contrast": [], "explore-unsafe": [], "explore-ambiguous": []
+  },
+  "behavior": {
+    "behavior-code": [], "behavior-clean": [], "behavior-broken": [], "behavior-fixed": [],
+    "behavior-reset": [], "behavior-sdk": [], "behavior-login": [], "behavior-map": ["js.uncaught"]
+  },
+  "paths": {
+    "paths-1": ["js.uncaught","resource.http"], "paths-2": ["resource.http","js.unhandled_rejection"],
+    "paths-3": [], "paths-4": [], "paths-5": ["js.uncaught"], "paths-drift": [], "paths-guard": []
+  },
+  "av": {"av-clean": [], "av-marker": ["security.clamav"], "av-fixed": []}
+}

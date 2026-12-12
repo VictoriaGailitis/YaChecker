@@ -1,0 +1,27 @@
+{
+  "key": "behavior",
+  "startedAt": "2026-12-12T22:41:36.173436+00:00",
+  "elapsedMs": 118656,
+  "exitCode": 0,
+  "samples": 538,
+  "peakProcesses": 8,
+  "peakRssMiB": 793.8,
+  "cpuSeconds": 81.94,
+  "meanCores": 0.69,
+  "platform": "Windows",
+  "logicalCPUs": 12,
+  "ramMiB": 7564,
+  "psutil": "7.2.2",
+  "node": "v24.24.0",
+  "intervalMs": 200,
+  "reports": {
+    "behavior-broken.json": "feacb2a235c3a2966eeb4ce9bdadb3c2ed9d29a2808bf4dab232ed021535fdc5",
+    "behavior-clean.json": "b90c5e192774d1024d510201330f4e9df8663de22dd09300d39e6a32ce545fc2",
+    "behavior-code.json": "13c67d45a81d7bf797ad64041717cf2fc6413169540fc88cf49e47045d6cd5fa",
+    "behavior-fixed.json": "52ad60ee3b94f0de2457fb481c828372e90fdd542af010e968af4f8e93effb7d",
+    "behavior-login.json": "c34d65f7039985a36ad9f1480e28f9d9b02383c315e236cdf5cf48355deca267",
+    "behavior-map.json": "528fc33c262f9a1fbbb383bfc02c82d8a864909109cd975e8d1fbf0e22721e0e",
+    "behavior-reset.json": "f54b068af3fc4650c839f73257a4e75114a81eacc0eff56c90651cc35e75755c",
+    "behavior-sdk.json": "f7c45e561cfe26ad01108c99530ae152f623e1e7ae5bf6fae7fd057c23e1df2b"
+  }
+}

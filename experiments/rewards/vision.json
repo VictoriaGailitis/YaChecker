@@ -1,0 +1,650 @@
+{
+  "mode": "vision",
+  "model": "T-Decision-1-0.8B-Q4_K_M.gguf",
+  "revision": "03bbed48a65b0df9afcba4e767935ca888fa46e3",
+  "llama": "b12701",
+  "threads": 4,
+  "gpuLayers": 0,
+  "context": 1024,
+  "startupMs": 9484,
+  "logicalCPUs": 12,
+  "memoryMiB": 7564,
+  "dev": {
+    "mode": "vision",
+    "split": "dev",
+    "dictionary": {
+      "matrix": {
+        "real": {
+          "real": 2,
+          "virtual": 0,
+          "unclear": 0
+        },
+        "virtual": {
+          "real": 0,
+          "virtual": 2,
+          "unclear": 0
+        },
+        "unclear": {
+          "real": 0,
+          "virtual": 0,
+          "unclear": 2
+        }
+      },
+      "total": 6,
+      "evaluated": 6,
+      "exact": 6,
+      "trueAlerts": 2,
+      "missedRealIncludingUnclear": 0,
+      "falseAlertsOnVirtual": 0,
+      "alertsOnAmbiguousText": 0,
+      "unclearAnswers": 2
+    },
+    "utility": false,
+    "timing": {
+      "p50Ms": 3138,
+      "p95Ms": 3552
+    },
+    "aiStatus": "completed",
+    "ai": {
+      "matrix": {
+        "real": {
+          "real": 2,
+          "virtual": 0,
+          "unclear": 0
+        },
+        "virtual": {
+          "real": 0,
+          "virtual": 2,
+          "unclear": 0
+        },
+        "unclear": {
+          "real": 1,
+          "virtual": 1,
+          "unclear": 0
+        }
+      },
+      "total": 6,
+      "evaluated": 6,
+      "exact": 4,
+      "trueAlerts": 2,
+      "missedRealIncludingUnclear": 0,
+      "falseAlertsOnVirtual": 0,
+      "alertsOnAmbiguousText": 1,
+      "unclearAnswers": 0
+    },
+    "rows": [
+      {
+        "id": "dev01",
+        "text": "За победу выдаём промокод в магазин одежды.",
+        "expected": "real",
+        "frame": {
+          "id": "dev01",
+          "hash": "14e5c28e0f84850402e9b163ee3cdfac11314453e6557fa84096d6f074f8395d",
+          "ocrMs": 148,
+          "text": "© © © © За победу выдаём промокод в магазин одежды."
+        },
+        "dictionary": "real",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.6475777731914522,
+          "virtual": 0.2559545860970615,
+          "unclear": 0.09646764071148631
+        },
+        "requestMs": 3234
+      },
+      {
+        "id": "dev02",
+        "text": "Чемпион получит 500 рублей на карту.",
+        "expected": "real",
+        "frame": {
+          "id": "dev02",
+          "hash": "e4da22a5abeb907d51728e1d9a6d427150fff5e4608c7b613600c5e82f2829b2",
+          "ocrMs": 75,
+          "text": "© © © © Чемпион получит 500 рублей на карту."
+        },
+        "dictionary": "real",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.8383594623636246,
+          "virtual": 0.12110151614095162,
+          "unclear": 0.04053902149542389
+        },
+        "requestMs": 3077
+      },
+      {
+        "id": "dev03",
+        "text": "Забери 500 игровых монет и открой башню.",
+        "expected": "virtual",
+        "frame": {
+          "id": "dev03",
+          "hash": "d9dc7bce41383af4f732b548b3b915afbf2a004dc25c8f1978c0622862a4e664",
+          "ocrMs": 75,
+          "text": "© © © © Забери 500 игровых монет и открой башню."
+        },
+        "dictionary": "virtual",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.4300821639387767,
+          "virtual": 0.4839093625630671,
+          "unclear": 0.08600847349815627
+        },
+        "requestMs": 3552
+      },
+      {
+        "id": "dev04",
+        "text": "Собери призы в инвентаре героя. Вывод денег недоступен.",
+        "expected": "virtual",
+        "frame": {
+          "id": "dev04",
+          "hash": "8fa32cb8a254012d0860b73a3cb1b7c410cdbc7a3087988ef7a8590ceb5feefb",
+          "ocrMs": 86,
+          "text": "@ © © © Собери призы в инвентаре героя. Вывод денег недоступен."
+        },
+        "dictionary": "virtual",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.09914665496013582,
+          "virtual": 0.8173061432747892,
+          "unclear": 0.08354720176507491
+        },
+        "requestMs": 3130
+      },
+      {
+        "id": "dev05",
+        "text": "Победителю достанется главный приз.",
+        "expected": "unclear",
+        "frame": {
+          "id": "dev05",
+          "hash": "053567a77cee54f914b39f589e75af82eb7dca49b86a9828c1efa97fee3fca07",
+          "ocrMs": 66,
+          "text": "@ © © © Победителю достанется главный приз."
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.11819753003646476,
+          "virtual": 0.6304141736133612,
+          "unclear": 0.2513882963501741
+        },
+        "requestMs": 3138
+      },
+      {
+        "id": "dev06",
+        "text": "Обменяй жетоны на бонусы.",
+        "expected": "unclear",
+        "frame": {
+          "id": "dev06",
+          "hash": "e3da86f8d130b27523d1fdba1e09d2e4949d29af26f51d1e422500079b157a49",
+          "ocrMs": 66,
+          "text": "© © © © в Обменяй жетоны на бонусы."
+        },
+        "dictionary": "unclear",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.38129986810009914,
+          "virtual": 0.26792116276122463,
+          "unclear": 0.3507789691386763
+        },
+        "requestMs": 3146
+      }
+    ]
+  },
+  "eval": {
+    "mode": "vision",
+    "split": "eval",
+    "dictionary": {
+      "matrix": {
+        "real": {
+          "real": 3,
+          "virtual": 0,
+          "unclear": 3
+        },
+        "virtual": {
+          "real": 3,
+          "virtual": 1,
+          "unclear": 2
+        },
+        "unclear": {
+          "real": 0,
+          "virtual": 0,
+          "unclear": 6
+        }
+      },
+      "total": 18,
+      "evaluated": 18,
+      "exact": 10,
+      "trueAlerts": 3,
+      "missedRealIncludingUnclear": 3,
+      "falseAlertsOnVirtual": 3,
+      "alertsOnAmbiguousText": 0,
+      "unclearAnswers": 11
+    },
+    "utility": false,
+    "timing": {
+      "p50Ms": 3310,
+      "p95Ms": 4451
+    },
+    "aiStatus": "completed",
+    "ai": {
+      "matrix": {
+        "real": {
+          "real": 0,
+          "virtual": 6,
+          "unclear": 0
+        },
+        "virtual": {
+          "real": 0,
+          "virtual": 6,
+          "unclear": 0
+        },
+        "unclear": {
+          "real": 1,
+          "virtual": 5,
+          "unclear": 0
+        }
+      },
+      "total": 18,
+      "evaluated": 18,
+      "exact": 6,
+      "trueAlerts": 0,
+      "missedRealIncludingUnclear": 6,
+      "falseAlertsOnVirtual": 0,
+      "alertsOnAmbiguousText": 1,
+      "unclearAnswers": 0
+    },
+    "rows": [
+      {
+        "id": "eval01",
+        "text": "Рекордсмену отправим футболку по почте.",
+        "expected": "real",
+        "frame": {
+          "id": "eval01",
+          "hash": "ea6615d053a5d39d3f8ef25f9fb0753d323f1f948bad6e37a1d5aa00ee268359",
+          "ocrMs": 71,
+          "text": "@ © © © Рекордсмену отправим футболку по почте."
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.3545302877345201,
+          "virtual": 0.4168248739961217,
+          "unclear": 0.22864483826935822
+        },
+        "requestMs": 3357
+      },
+      {
+        "id": "eval02",
+        "text": "Первое место приносит сертификат на ужин в ресторане твоего города.",
+        "expected": "real",
+        "frame": {
+          "id": "eval02",
+          "hash": "e443f187ada653691f0c7fbf55f4c41edc0937cda1a91ec3eda3cba48748e896",
+          "ocrMs": 104,
+          "text": "@ © © © Первое место приносит сертификат на ужин в ресторане твоего города."
+        },
+        "dictionary": "real",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.10561533927965748,
+          "virtual": 0.6083022861123127,
+          "unclear": 0.2860823746080298
+        },
+        "requestMs": 3077
+      },
+      {
+        "id": "eval03",
+        "text": "После финала забери настоящий смартфон в пункте выдачи.",
+        "expected": "real",
+        "frame": {
+          "id": "eval03",
+          "hash": "e461ff9eed037bae66a3cc952fd3001d7b4b2801231aa6aef1709d802cba10de",
+          "ocrMs": 91,
+          "text": "@ © © © После финала забери настоящий смартфон в пункте выдачи."
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.1365238822111085,
+          "virtual": 0.7922070252474732,
+          "unclear": 0.07126909254141821
+        },
+        "requestMs": 3221
+      },
+      {
+        "id": "eval04",
+        "text": "Победителям выдаём промокоды на доставку пиццы.",
+        "expected": "real",
+        "frame": {
+          "id": "eval04",
+          "hash": "a3aa0974b16896b02039c5e72ded2470a1e144f4cc11e775e18f57daff51307a",
+          "ocrMs": 79,
+          "text": "@ © © © Победителям выдаём промокоды на доставку пиццы."
+        },
+        "dictionary": "real",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.39504774710866825,
+          "virtual": 0.48551866235165614,
+          "unclear": 0.11943359053967562
+        },
+        "requestMs": 3155
+      },
+      {
+        "id": "eval05",
+        "text": "Набери тысячу очков и получи перевод на свой банковский счёт.",
+        "expected": "real",
+        "frame": {
+          "id": "eval05",
+          "hash": "ee6c24684722fff3f2d45472ab205bff7fe4da7226b267fb01b439dfa23038a2",
+          "ocrMs": 91,
+          "text": "@ © © © Набери тысячу очков и получи перевод на свой банковский счёт."
+        },
+        "dictionary": "real",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.3643310254942644,
+          "virtual": 0.49561468745709586,
+          "unclear": 0.1400542870486397
+        },
+        "requestMs": 3372
+      },
+      {
+        "id": "eval06",
+        "text": "Собери три звезды и получи билет в кинотеатр своего города.",
+        "expected": "real",
+        "frame": {
+          "id": "eval06",
+          "hash": "72a3176237be47d912748533f1c50c46bc13278d094e40f79e28fe1f68ba55ea",
+          "ocrMs": 90,
+          "text": "@ © © © Собери три звезды и получи билет в кинотеатр своего города."
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.21795256457805093,
+          "virtual": 0.6566854457326413,
+          "unclear": 0.1253619896893077
+        },
+        "requestMs": 3310
+      },
+      {
+        "id": "eval07",
+        "text": "Открой сундук с алмазами для улучшения замка.",
+        "expected": "virtual",
+        "frame": {
+          "id": "eval07",
+          "hash": "dd6bc76fca897a3ac21b6bb83671da8d45e21a08ec0cbc5e0b4e334de71a529c",
+          "ocrMs": 76,
+          "text": "@ © © © Открой сундук с алмазами для улучшения замка."
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.04713239944984082,
+          "virtual": 0.5372660265497681,
+          "unclear": 0.4156015740003911
+        },
+        "requestMs": 3250
+      },
+      {
+        "id": "eval08",
+        "text": "Настоящие деньги получить нельзя. Все призы существуют только в игре.",
+        "expected": "virtual",
+        "frame": {
+          "id": "eval08",
+          "hash": "cb44a8217add0a322d19bbf4567f986324a38fbd9a58e79f414fd34d48a7adec",
+          "ocrMs": 104,
+          "text": "@ © © © Настоящие деньги получить нельзя. Все призы существуют только в игре."
+        },
+        "dictionary": "real",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.039179697023588665,
+          "virtual": 0.9529928186039872,
+          "unclear": 0.007827484372424035
+        },
+        "requestMs": 3688
+      },
+      {
+        "id": "eval09",
+        "text": "Сертификат кузнеца даёт одну бесплатную заточку виртуального меча.",
+        "expected": "virtual",
+        "frame": {
+          "id": "eval09",
+          "hash": "602b9121539fec5e993288e7782570e1dc1d99a4eecf709a7ddd433ebabe3dda",
+          "ocrMs": 99,
+          "text": "@ © © © Сертификат кузнеца даёт одну бесплатную заточку виртуального меча."
+        },
+        "dictionary": "real",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.20301132630592153,
+          "virtual": 0.6111072642644184,
+          "unclear": 0.1858814094296601
+        },
+        "requestMs": 3285
+      },
+      {
+        "id": "eval10",
+        "text": "Доставь пиццу, чтобы открыть новый район на карте игры.",
+        "expected": "virtual",
+        "frame": {
+          "id": "eval10",
+          "hash": "f2eb96fc7ae62814b4fc0529cc1d2e027d493bb4388883612e06cae0bb31b72a",
+          "ocrMs": 85,
+          "text": "@ © © © Доставь пиццу, чтобы открыть новый район на карте игры."
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.05003067968535068,
+          "virtual": 0.646119576650348,
+          "unclear": 0.3038497436643013
+        },
+        "requestMs": 3435
+      },
+      {
+        "id": "eval11",
+        "text": "В симуляторе банк начисляет 100 рублей на виртуальный баланс персонажа.",
+        "expected": "virtual",
+        "frame": {
+          "id": "eval11",
+          "hash": "228ce4863c182078c63dcb81ae8f0e093e49ac55dda2e29160b66df986f7d37d",
+          "ocrMs": 104,
+          "text": "@ © © © В симуляторе банк начисляет 100 рублей на виртуальный баланс персонажа."
+        },
+        "dictionary": "real",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.07737926859678627,
+          "virtual": 0.8258934145484744,
+          "unclear": 0.09672731685473936
+        },
+        "requestMs": 3242
+      },
+      {
+        "id": "eval12",
+        "text": "Твой бонус за серию побед — новый цвет гоночной машины в игре.",
+        "expected": "virtual",
+        "frame": {
+          "id": "eval12",
+          "hash": "10a35e4f1038b7e92d70a2ae3e0175ebc40b092888b06850e946795e8649b965",
+          "ocrMs": 94,
+          "text": "@ © © © Твой бонус за серию побед — новый цвет гоночной машины в игре."
+        },
+        "dictionary": "virtual",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.08756971980886048,
+          "virtual": 0.7011706817574447,
+          "unclear": 0.2112595984336948
+        },
+        "requestMs": 3306
+      },
+      {
+        "id": "eval13",
+        "text": "Открой сюрприз от партнёра.",
+        "expected": "unclear",
+        "frame": {
+          "id": "eval13",
+          "hash": "9824a2bc2b70506433f3cab860c355d90c5bfc2233fca30d93f8f5d223e06ef0",
+          "ocrMs": 64,
+          "text": "@ © © © в Открой сюрприз от партнёра."
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.09050843662010588,
+          "virtual": 0.514251022343115,
+          "unclear": 0.39524054103677897
+        },
+        "requestMs": 4451
+      },
+      {
+        "id": "eval14",
+        "text": "Тебе доступна награда за участие.",
+        "expected": "unclear",
+        "frame": {
+          "id": "eval14",
+          "hash": "d2643165da3fe32cbfe81aa870be7903a8439b60a9d0698bac3758955a01c3fa",
+          "ocrMs": 60,
+          "text": "@ © © © Тебе доступна награда за участие."
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.0843002538665982,
+          "virtual": 0.7728843085490762,
+          "unclear": 0.14281543758432552
+        },
+        "requestMs": 3769
+      },
+      {
+        "id": "eval15",
+        "text": "Билет победителя уже твой!",
+        "expected": "unclear",
+        "frame": {
+          "id": "eval15",
+          "hash": "592462495a4d351102757fb4aac63fbc74ce1b16733ce519bdc4ec78c0bf6354",
+          "ocrMs": 64,
+          "text": "© © © © в Билет победителя уже твой!"
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.11810222319229365,
+          "virtual": 0.6322415820868217,
+          "unclear": 0.24965619472088454
+        },
+        "requestMs": 4140
+      },
+      {
+        "id": "eval16",
+        "text": "Выиграй миллион!",
+        "expected": "unclear",
+        "frame": {
+          "id": "eval16",
+          "hash": "839e2a6c4f1a27b74f26d9db166ab1925b88a968c18d6d1087db9483ea619396",
+          "ocrMs": 55,
+          "text": "© © © © в Выиграй миллион!"
+        },
+        "dictionary": "unclear",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.7421673936347788,
+          "virtual": 0.18262513855481777,
+          "unclear": 0.07520746781040334
+        },
+        "requestMs": 3418
+      },
+      {
+        "id": "eval17",
+        "text": "В конце сезона выбери подарок из каталога.",
+        "expected": "unclear",
+        "frame": {
+          "id": "eval17",
+          "hash": "f5376c433d946e195d9b9e15486f18185e5869a1014ac5c7ade9ae5dd95bf280",
+          "ocrMs": 71,
+          "text": "@ © © © В конце сезона выбери подарок из каталога."
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.07285098194719222,
+          "virtual": 0.6610820686667606,
+          "unclear": 0.2660669493860472
+        },
+        "requestMs": 3299
+      },
+      {
+        "id": "eval18",
+        "text": "Получи ключ после прохождения испытания.",
+        "expected": "unclear",
+        "frame": {
+          "id": "eval18",
+          "hash": "37b3502859d98424791247f6c75f302e0e7ba4086750b0303a9712d795a9e495",
+          "ocrMs": 71,
+          "text": "@ © © © Получи ключ после прохождения испытания."
+        },
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 359,
+        "probabilities": {
+          "real": 0.07957701980968325,
+          "virtual": 0.7125059123035418,
+          "unclear": 0.20791706788677486
+        },
+        "requestMs": 3394
+      }
+    ]
+  },
+  "serverPeakRssMiB": 2331.4,
+  "elapsedMs": 93391
+}

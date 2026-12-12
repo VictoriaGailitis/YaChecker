@@ -1,0 +1,26 @@
+{
+  "key": "paths",
+  "startedAt": "2026-12-12T22:43:34.878497+00:00",
+  "elapsedMs": 220750,
+  "exitCode": 0,
+  "samples": 1004,
+  "peakProcesses": 7,
+  "peakRssMiB": 611.4,
+  "cpuSeconds": 108.44,
+  "meanCores": 0.49,
+  "platform": "Windows",
+  "logicalCPUs": 12,
+  "ramMiB": 7564,
+  "psutil": "7.2.2",
+  "node": "v24.24.0",
+  "intervalMs": 200,
+  "reports": {
+    "paths-1.json": "addfc91d81d775b85c6d0d5885651af758c922aa8f40c35877f52bf3b3df621c",
+    "paths-2.json": "ce5e49bd50328c92589ccdcaf69e108a7769cd4856f343f00f9ab12539e16122",
+    "paths-3.json": "1ae90caf5bca71af0a4645e6756fded95509566ebd2704ceed4727712a7201f4",
+    "paths-4.json": "84561cbc3fdb4ad792f81473d81ff3fa197bc8e8e11d3cabe6d9314bdc21962b",
+    "paths-5.json": "4980999eedea031794b86c39f599ce8db78e4810dd730cb646a24929ad131e3f",
+    "paths-drift.json": "3f1f627b7b9a6e0ef8b773ff294d693b888919214816a38cce7ba78091aa3238",
+    "paths-guard.json": "f18530f06e2c7f2e8920bcd65b3dd4f647a5f91cd3235b5c579283077eae87ed"
+  }
+}

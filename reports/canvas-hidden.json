@@ -1,0 +1,1489 @@
+{
+  "projectId": "canvas-hidden",
+  "profile": "fixture-adapter",
+  "scope": "menu",
+  "previousRunId": null,
+  "runId": "0618de29-ea9a-485c-a043-a1dd8c51f01c",
+  "fileName": "canvas-hidden.zip",
+  "sha256": "f1fb6b9909be500080a5fcef9e4d347b84f4ee0ffea553a0b4513ccf796001bc",
+  "startedAt": 1797115124470,
+  "queuedAt": 1797115124466,
+  "archive": {
+    "paths": [
+      "index.html",
+      "game.js",
+      "assets/hero.svg",
+      "assets/meadow.svg"
+    ],
+    "entries": 4,
+    "hasIndex": true,
+    "bytes": 12799,
+    "issues": [],
+    "executionState": "completed",
+    "fullyRead": true,
+    "runs": [
+      {
+        "checkId": "archive.invalid",
+        "tested": []
+      },
+      {
+        "checkId": "archive.name",
+        "tested": []
+      },
+      {
+        "checkId": "archive.size",
+        "tested": []
+      },
+      {
+        "checkId": "archive.root_index",
+        "tested": []
+      }
+    ]
+  },
+  "scan": {
+    "status": "skipped",
+    "reason": "Собственный тестовый билд. ClamAV отключён явно."
+  },
+  "runtime": {
+    "executionState": "completed",
+    "events": [
+      {
+        "type": "http",
+        "kind": "document",
+        "url": "/",
+        "status": 200,
+        "atMs": 36
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/sdk.js",
+        "status": 200,
+        "location": "index.html:14:11",
+        "atMs": 57
+      },
+      {
+        "type": "sdk",
+        "phase": "loaded",
+        "atMs": 59
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/game.js",
+        "status": 200,
+        "location": "index.html:19:11",
+        "atMs": 60
+      },
+      {
+        "type": "http",
+        "kind": "image",
+        "url": "/assets/meadow.svg",
+        "status": 200,
+        "atMs": 74
+      },
+      {
+        "type": "http",
+        "kind": "image",
+        "url": "/assets/hero.svg",
+        "status": 200,
+        "atMs": 111
+      },
+      {
+        "type": "sdk",
+        "phase": "init",
+        "atMs": 111
+      },
+      {
+        "type": "sdk",
+        "phase": "resolved",
+        "atMs": 116
+      },
+      {
+        "type": "sdk",
+        "phase": "ready",
+        "atMs": 117
+      }
+    ],
+    "windowMs": 1700,
+    "sdkMode": "Тестовый адаптер GameCheck",
+    "exploreRequested": false,
+    "sdkTag": true,
+    "browser": "151.0.7922.34",
+    "layouts": [
+      {
+        "view": "desktop",
+        "width": 960,
+        "height": 660,
+        "anchor": "CANVAS#field|Медоеды!",
+        "targets": [],
+        "issues": [],
+        "runs": [
+          {
+            "checkId": "layout.clipped",
+            "tested": [],
+            "reason": "Нет видимых DOM-кнопок или ссылок · desktop"
+          },
+          {
+            "checkId": "layout.scroll",
+            "tested": [
+              "desktop|document"
+            ]
+          },
+          {
+            "checkId": "layout.covered",
+            "tested": [],
+            "reason": "Нет видимых DOM-кнопок или ссылок · desktop"
+          }
+        ],
+        "screenshot": true,
+        "graphics": {
+          "runs": [
+            {
+              "checkId": "canvas.hidden",
+              "tested": [
+                "[\"desktop\",\"#field\",\"\"]"
+              ]
+            },
+            {
+              "checkId": "canvas.clipped",
+              "tested": [
+                "[\"desktop\",\"#field\",\"\"]"
+              ]
+            },
+            {
+              "checkId": "canvas.overlay",
+              "tested": [
+                "[\"desktop\",\"#field\",\"\"]"
+              ]
+            },
+            {
+              "checkId": "canvas.aspect",
+              "tested": [
+                "[\"desktop\",\"#field\",\"\"]"
+              ]
+            },
+            {
+              "checkId": "canvas.text_clipped",
+              "tested": [
+                "[\"desktop\",\"#field\",\"МЕДОЕДЫ!\"]",
+                "[\"desktop\",\"#field\",\"Успей поймать! У тебя три жизни.\"]",
+                "[\"desktop\",\"#field\",\"Играть\"]",
+                "[\"desktop\",\"#field\",\"★  Рекорд   0\"]"
+              ]
+            },
+            {
+              "checkId": "canvas.blank",
+              "tested": [
+                "[\"desktop\",\"#field\",\"\"]"
+              ]
+            }
+          ],
+          "surfaces": [
+            {
+              "kind": "2d",
+              "attempts": [
+                "2d ok"
+              ],
+              "events": [],
+              "calls": {
+                "clearRect": 1,
+                "drawImage": 2,
+                "strokeText": 4,
+                "fillText": 4
+              },
+              "texts": [
+                {
+                  "text": "МЕДОЕДЫ!",
+                  "box": {
+                    "x": 278.34924987051636,
+                    "y": 60.88194736093283,
+                    "width": 404.40913913585246,
+                    "height": 57.037036418914795
+                  }
+                },
+                {
+                  "text": "Успей поймать! У тебя три жизни.",
+                  "box": {
+                    "x": 284.23935035645263,
+                    "y": 403.16782328113914,
+                    "width": 390.4415105256485,
+                    "height": 19.55555534362793
+                  }
+                },
+                {
+                  "text": "Играть",
+                  "box": {
+                    "x": 412.7097446528496,
+                    "y": 480.91897984594107,
+                    "width": 136.25151762063615,
+                    "height": 33.40740704536438
+                  }
+                },
+                {
+                  "text": "★  Рекорд   0",
+                  "box": {
+                    "x": 382.45477174577536,
+                    "y": 571.9745344147086,
+                    "width": 193.45207400305662,
+                    "height": 26.074073791503906
+                  }
+                }
+              ],
+              "key": "#field",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "width": 960,
+                "height": 660
+              },
+              "visible": {
+                "x": 0,
+                "y": 0,
+                "width": 960,
+                "height": 660
+              },
+              "hidden": false,
+              "unsupported": false,
+              "size": [
+                960,
+                660
+              ],
+              "intercepted": 0,
+              "blockers": [],
+              "deviation": 78.64
+            }
+          ],
+          "firstDeviation": [
+            78.64
+          ]
+        }
+      },
+      {
+        "view": "mobile",
+        "width": 375,
+        "height": 720,
+        "anchor": "",
+        "targets": [],
+        "issues": [
+          {
+            "title": "Полотно скрыто или имеет нулевой размер",
+            "description": "Сверяем размер буфера, размеры CSS и видимость с учётом родительских элементов.",
+            "fix": "Убедитесь, что это игровое поле. Если оно должно быть видно, проверьте CSS и размеры буфера.",
+            "verify": "Повторите проверку на том же экране и сравните снимки и измерения.",
+            "target": "[\"mobile\",\"#field\",\"\"]",
+            "view": "mobile",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 375,
+              "height": 720
+            },
+            "location": "#field · 2d · 375 × 720",
+            "evidence": "Буфер 375 × 720 · x, y, ширина, высота · 0, 0, 375, 720",
+            "group": "graphics",
+            "checkId": "canvas.hidden",
+            "ruleVersion": 1,
+            "review": true,
+            "fingerprint": "[\"canvas.hidden\",\"[\\\"mobile\\\",\\\"#field\\\",\\\"\\\"]\"]"
+          }
+        ],
+        "runs": [
+          {
+            "checkId": "layout.clipped",
+            "tested": [],
+            "reason": "Нет видимых DOM-кнопок или ссылок · mobile"
+          },
+          {
+            "checkId": "layout.scroll",
+            "tested": [
+              "mobile|document"
+            ]
+          },
+          {
+            "checkId": "layout.covered",
+            "tested": [],
+            "reason": "Нет видимых DOM-кнопок или ссылок · mobile"
+          }
+        ],
+        "reason": "Не подтверждён выбранный экран или достигнут лимит событий",
+        "screenshot": true,
+        "graphics": {
+          "runs": [
+            {
+              "checkId": "canvas.hidden",
+              "tested": [
+                "[\"mobile\",\"#field\",\"\"]"
+              ]
+            },
+            {
+              "checkId": "canvas.clipped",
+              "tested": [],
+              "reason": "Полотно скрыто или размер нулевой"
+            },
+            {
+              "checkId": "canvas.overlay",
+              "tested": [],
+              "reason": "Нет доступного поля для замера"
+            },
+            {
+              "checkId": "canvas.aspect",
+              "tested": [],
+              "reason": "Полотно скрыто или размер нулевой"
+            },
+            {
+              "checkId": "canvas.text_clipped",
+              "tested": [],
+              "reason": "Полотно скрыто или размер нулевой"
+            },
+            {
+              "checkId": "canvas.blank",
+              "tested": [],
+              "reason": "Недостаточно кадров видимой области"
+            }
+          ],
+          "surfaces": [
+            {
+              "kind": "2d",
+              "attempts": [
+                "2d ok"
+              ],
+              "events": [],
+              "calls": {
+                "clearRect": 1,
+                "drawImage": 2,
+                "strokeText": 4,
+                "fillText": 4
+              },
+              "texts": [
+                {
+                  "text": "МЕДОЕДЫ!",
+                  "box": {
+                    "x": 15.63856992404908,
+                    "y": 130.63802958279848,
+                    "width": 344.66687053255737,
+                    "height": 48.611109256744385
+                  }
+                },
+                {
+                  "text": "Успей поймать! У тебя три жизни.",
+                  "box": {
+                    "x": 20.658541792014148,
+                    "y": 422.3589385934174,
+                    "width": 332.76264192850795,
+                    "height": 16.66666603088379
+                  }
+                },
+                {
+                  "text": "Играть",
+                  "box": {
+                    "x": 130.15035212261137,
+                    "y": 488.6241270378232,
+                    "width": 116.12344934628345,
+                    "height": 28.47222113609314
+                  }
+                },
+                {
+                  "text": "★  Рекорд   0",
+                  "box": {
+                    "x": 104.36486455373233,
+                    "y": 566.2282907441258,
+                    "width": 164.87392220448237,
+                    "height": 22.22222137451172
+                  }
+                }
+              ],
+              "key": "#field",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "width": 375,
+                "height": 720
+              },
+              "visible": {
+                "x": 0,
+                "y": 0,
+                "width": 375,
+                "height": 720
+              },
+              "hidden": true,
+              "unsupported": false,
+              "size": [
+                375,
+                720
+              ],
+              "intercepted": 0,
+              "blockers": []
+            }
+          ],
+          "firstDeviation": [
+            null
+          ]
+        }
+      }
+    ],
+    "anchor": "CANVAS#field|Медоеды!",
+    "reached": true,
+    "screenshot": true
+  },
+  "analysis": {
+    "files": [
+      "index.html",
+      "game.js"
+    ],
+    "issues": [],
+    "limitations": [],
+    "runs": []
+  },
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "group": "zip",
+      "description": "Имена, объём распаковки и входная страница",
+      "location": "ZIP",
+      "fix": "Проверьте корневой index.html, размер и имена файлов в сборке.",
+      "checkId": "zip.summary",
+      "status": "passed",
+      "executionState": "completed",
+      "evidence": "4 файлов · 12 799 байт · index.html в корне"
+    },
+    {
+      "group": "resources",
+      "description": "HTTP-ответы и ошибки соединения",
+      "location": "Запросы страницы",
+      "fix": "Проверьте адреса ресурсов и доступность зависимостей.",
+      "checkId": "resources.summary",
+      "status": "passed",
+      "executionState": "completed",
+      "evidence": "Ответы HTTP · 5 · Заблокировано стендом · 0"
+    },
+    {
+      "group": "js",
+      "description": "Исключения и необработанные отклонения Promise",
+      "location": "Консоль браузера",
+      "fix": "Сверьте стек с кодом и повторите то же действие.",
+      "checkId": "js.summary",
+      "status": "passed",
+      "executionState": "completed",
+      "evidence": "Уникальные ошибки · 0 · Окно 1700 мс"
+    },
+    {
+      "group": "sdk",
+      "description": "Подключение, инициализация и Game Ready",
+      "location": "/sdk.js",
+      "fix": "Проверьте порядок загрузки SDK, init и LoadingAPI.ready().",
+      "checkId": "sdk.summary",
+      "status": "passed",
+      "executionState": "completed",
+      "evidence": "Ссылка /sdk.js → HTTP 200 → loaded → init → resolved → ready"
+    }
+  ],
+  "ruleResults": [
+    {
+      "checkId": "archive.invalid",
+      "source": "archive",
+      "version": 1,
+      "group": "zip",
+      "description": "yauzl проверяет пути, формат, типы и лимиты.",
+      "fix": "Создайте обычный ZIP без шифрования, ссылок и совпадающих путей. Проверьте целостность и число файлов.",
+      "review": false,
+      "findings": 0,
+      "location": "ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "4 файлов · 12799 байт"
+    },
+    {
+      "checkId": "archive.name",
+      "source": "archive",
+      "version": 1,
+      "group": "zip",
+      "description": "Проверяем пробелы и кириллицу в путях.",
+      "fix": "Замените пробелы на дефисы, используйте латиницу и обновите ссылки на файл в игре.",
+      "review": false,
+      "findings": 0,
+      "location": "ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "4 файлов · 12799 байт"
+    },
+    {
+      "checkId": "archive.size",
+      "source": "archive",
+      "version": 1,
+      "group": "zip",
+      "description": "Считаем байты при распаковке до 100 МБ.",
+      "fix": "Сожмите тяжёлые ассеты или удалите лишние файлы. Лимит после извлечения — 100 000 000 байт.",
+      "review": false,
+      "findings": 0,
+      "location": "ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "4 файлов · 12799 байт"
+    },
+    {
+      "checkId": "archive.root_index",
+      "source": "archive",
+      "version": 1,
+      "group": "zip",
+      "description": "Ищем index.html в корне ZIP.",
+      "fix": "Назовите стартовую страницу index.html. Упакуйте содержимое папки игры, чтобы index.html лежал в корне ZIP.",
+      "review": false,
+      "findings": 0,
+      "location": "ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "4 файлов · 12799 байт"
+    },
+    {
+      "checkId": "security.clamav",
+      "source": "scan",
+      "version": 1,
+      "group": "security",
+      "description": "ClamAV сверяет файлы с базой сигнатур в режиме с антивирусом.",
+      "fix": "Не запускайте сборку. Проверьте происхождение файла и замените его проверенной копией. При подозрении на ложное срабатывание проверьте сигнатуру.",
+      "review": false,
+      "findings": 0,
+      "location": "ZIP",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Собственный тестовый билд. ClamAV отключён явно.",
+      "evidence": "Собственный тестовый билд. ClamAV отключён явно."
+    },
+    {
+      "checkId": "resource.http",
+      "source": "browser",
+      "version": 1,
+      "group": "resources",
+      "description": "Собираем ответы Chromium со статусом от 400.",
+      "fix": "Проверьте адреса ресурсов и доступность зависимостей.",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Ответы HTTP · 5 · Заблокировано стендом · 0"
+    },
+    {
+      "checkId": "resource.transport",
+      "source": "browser",
+      "version": 1,
+      "group": "resources",
+      "description": "Фиксируем причину отказа, отдельно учитываем блокировки стенда.",
+      "fix": "Проверьте адреса ресурсов и доступность зависимостей.",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Ответы HTTP · 5 · Заблокировано стендом · 0"
+    },
+    {
+      "checkId": "js.uncaught",
+      "source": "browser",
+      "version": 1,
+      "group": "js",
+      "description": "Playwright сохраняет ошибку страницы и стек.",
+      "fix": "Сверьте стек с кодом и повторите то же действие.",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Уникальные ошибки · 0 · Окно 1700 мс"
+    },
+    {
+      "checkId": "js.unhandled_rejection",
+      "source": "browser",
+      "version": 1,
+      "group": "js",
+      "description": "Слушаем unhandledrejection и убираем дубли.",
+      "fix": "Сверьте стек с кодом и повторите то же действие.",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Уникальные ошибки · 0 · Окно 1700 мс"
+    },
+    {
+      "checkId": "sdk.init_order",
+      "source": "browser",
+      "version": 1,
+      "group": "sdk",
+      "description": "Сопоставляем ошибку YaGames с последующей загрузкой SDK.",
+      "fix": "Проверьте порядок загрузки SDK, init и LoadingAPI.ready().",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Ссылка /sdk.js → HTTP 200 → loaded → init → resolved → ready"
+    },
+    {
+      "checkId": "sdk.ready",
+      "source": "browser",
+      "version": 1,
+      "group": "sdk",
+      "description": "Смотрим загрузку, init, завершение init и ready. Таймаут ограничивает проверку.",
+      "fix": "Проверьте порядок загрузки SDK, init и LoadingAPI.ready().",
+      "review": false,
+      "findings": 0,
+      "location": "Chromium",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Ссылка /sdk.js → HTTP 200 → loaded → init → resolved → ready"
+    },
+    {
+      "checkId": "html.duplicate_id",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "parse5 находит одинаковые id в одном документе.",
+      "fix": "Задайте уникальный id и обновите ссылки на него в JS, CSS и HTML.",
+      "review": false,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 2"
+    },
+    {
+      "checkId": "html.sdk_url",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "parse5 проверяет адрес SDK в script[src].",
+      "fix": "Для ZIP подключите SDK по пути /sdk.js.",
+      "review": false,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 2"
+    },
+    {
+      "checkId": "html.external_resource",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "parse5 проверяет прямые HTTP(S)-адреса ресурсов в разметке.",
+      "fix": "Проверьте назначение ресурса. Если он часть игры, добавьте его в ZIP и задайте относительный путь.",
+      "review": true,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 2"
+    },
+    {
+      "checkId": "code.external_link",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "parse5 и Acorn ищут внешние ссылки и прямые переходы с явным URL.",
+      "fix": "Проверьте назначение ссылки, условия перехода и применимые исключения.",
+      "review": true,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 2"
+    },
+    {
+      "checkId": "js.external_auth",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "Acorn находит вызовы входа Google, VK и Facebook.",
+      "fix": "Убедитесь, что без стороннего аккаунта можно начать и продолжить игру.",
+      "review": true,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 2"
+    },
+    {
+      "checkId": "js.storage_reset",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "Acorn ищет очистку localStorage, удаление ключа или базы IndexedDB.",
+      "fix": "Проверьте, какие данные удаляются и при каком действии. Сохраняйте прогресс между запусками.",
+      "review": true,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 2"
+    },
+    {
+      "checkId": "js.dynamic_code",
+      "source": "code",
+      "version": 1,
+      "group": "code",
+      "description": "Acorn находит eval, конструктор Function и строковые таймеры.",
+      "fix": "Проверьте источник строки. По возможности используйте обычную функцию.",
+      "review": true,
+      "findings": 0,
+      "location": "Файлы ZIP",
+      "executionState": "completed",
+      "status": "passed",
+      "evidence": "Разобрано файлов · 2"
+    },
+    {
+      "checkId": "layout.clipped",
+      "source": "dom",
+      "version": 1,
+      "group": "layout",
+      "description": "Chromium сравнивает границы элемента с экраном и контейнерами.",
+      "fix": "Проверьте размеры, отступы, transform и overflow у родительских блоков.",
+      "review": false,
+      "findings": 0,
+      "location": "960 × 660 и 375 × 720",
+      "executionState": "interrupted",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+    },
+    {
+      "checkId": "layout.scroll",
+      "source": "dom",
+      "version": 1,
+      "group": "layout",
+      "description": "Chromium измеряет доступную прокрутку документа по обеим осям.",
+      "fix": "Адаптируйте размеры игрового поля и отступы к окну. Сохраните доступность всех кнопок.",
+      "review": false,
+      "findings": 0,
+      "location": "960 × 660 и 375 × 720",
+      "executionState": "interrupted",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+    },
+    {
+      "checkId": "layout.covered",
+      "source": "dom",
+      "version": 1,
+      "group": "layout",
+      "description": "Chromium проверяет, какой элемент принимает нажатие в пяти точках.",
+      "fix": "Проверьте порядок слоёв и область перекрытия. Для декоративной накладки рассмотрите pointer-events: none.",
+      "review": false,
+      "findings": 0,
+      "location": "960 × 660 и 375 × 720",
+      "executionState": "interrupted",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+    },
+    {
+      "checkId": "canvas.hidden",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Сверяем размер буфера, размеры CSS и видимость с учётом родительских элементов.",
+      "fix": "Убедитесь, что это игровое поле. Если оно должно быть видно, проверьте CSS и размеры буфера.",
+      "review": true,
+      "findings": 1,
+      "location": "canvas",
+      "executionState": "completed",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "#field · 2d · 375 × 720"
+    },
+    {
+      "checkId": "canvas.clipped",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Сравниваем границы полотна с окном и обрезающими контейнерами. Допуск 2 CSS-пикселя.",
+      "fix": "Сверьте размеры canvas и контейнера при изменении окна. Проверьте overflow, масштаб и отступы.",
+      "review": false,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "completed",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+    },
+    {
+      "checkId": "canvas.overlay",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Проверяем 25 точек видимой части canvas. Сигнал возникает при перехвате минимум пяти точек.",
+      "fix": "Проверьте, нужна ли накладка. У декоративных слоёв отключите перехват через pointer-events.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "completed",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+    },
+    {
+      "checkId": "canvas.aspect",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Сравниваем соотношение сторон буфера и области CSS. Порог отклонения 5%.",
+      "fix": "Синхронизируйте размеры при resize. Проверьте, компенсирует ли рендерер растяжение.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "completed",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+    },
+    {
+      "checkId": "canvas.text_clipped",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Сопоставляем метрики fillText и strokeText с трансформацией контекста и границами самого полотна в двух замерах.",
+      "fix": "Сверьте точку привязки текста, масштаб и доступное место. Учитывайте ширину надписи после локализации.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "completed",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+    },
+    {
+      "checkId": "webgl.init",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Наблюдаем реальные запросы контекста. Успешный переход на другой рендерер учитывается отдельно.",
+      "fix": "Проверьте поддержку WebGL в окружении и резервный режим отрисовки. Причина может зависеть от драйвера.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+    },
+    {
+      "checkId": "webgl.context_lost",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Записываем события потери и восстановления графического контекста, включая время от загрузки.",
+      "fix": "Проверьте обработку webglcontextlost и восстановление ресурсов при webglcontextrestored. Повторите на другом устройстве.",
+      "review": false,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+    },
+    {
+      "checkId": "canvas.blank",
+      "source": "graphics",
+      "version": 1,
+      "group": "graphics",
+      "description": "Sharp измеряет разброс RGB видимой части игрового поля на двух снимках. Одноцветная заставка может быть намеренной.",
+      "fix": "Проверьте кадр после загрузки, отрисовку первого экрана и ошибки загрузки текстур.",
+      "review": true,
+      "findings": 0,
+      "location": "canvas",
+      "executionState": "completed",
+      "status": "inconclusive",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+    },
+    {
+      "checkId": "vision.ocr",
+      "source": "explore",
+      "version": 1,
+      "group": "explore",
+      "description": "Tesseract распознаёт русские и английские строки. OpenCV выделяет возможные кнопки.",
+      "fix": "Проверьте начальный кадр и загрузку языковых данных.",
+      "review": true,
+      "findings": 0,
+      "location": "Меню игры",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Исследовать игру»",
+      "evidence": "Выберите сценарий «Исследовать игру»"
+    },
+    {
+      "checkId": "vision.missing",
+      "source": "explore",
+      "version": 1,
+      "group": "explore",
+      "description": "Сравниваем подписи начального меню. Отсутствие совпадения требует проверки.",
+      "fix": "Сверьте мобильное и широкое меню. Проверьте расположение элемента, перенос в другое меню и точность OCR.",
+      "review": true,
+      "findings": 0,
+      "location": "Меню игры",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Исследовать игру»",
+      "evidence": "Выберите сценарий «Исследовать игру»"
+    },
+    {
+      "checkId": "vision.contrast",
+      "source": "explore",
+      "version": 1,
+      "group": "explore",
+      "description": "Оцениваем отношение яркости 97-го и 3-го процентилей в области кнопки. Порог 2,0 экспериментальный.",
+      "fix": "Проверьте читаемость надписи на реальном фоне. Измерение области не заменяет проверку цвета текста.",
+      "review": true,
+      "findings": 0,
+      "location": "Меню игры",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Исследовать игру»",
+      "evidence": "Выберите сценарий «Исследовать игру»"
+    },
+    {
+      "checkId": "scene.hit_area",
+      "source": "explore",
+      "version": 1,
+      "group": "explore",
+      "description": "Проверяем получателя в центре интерактивной надписи через Phaser или PixiJS.",
+      "fix": "Проверьте hitArea, масштаб и порядок интерактивных слоёв. Убедитесь, что нажатие получает нужный объект.",
+      "review": true,
+      "findings": 0,
+      "location": "Меню игры",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Исследовать игру»",
+      "evidence": "Выберите сценарий «Исследовать игру»"
+    },
+    {
+      "checkId": "explore.response",
+      "source": "explore",
+      "version": 1,
+      "group": "explore",
+      "description": "Pixelmatch сравнивает два кадра до действия с кадром через 850 мс после него.",
+      "fix": "Проверьте обработчик события, анимацию и длительность перехода. Отсутствие видимых изменений не доказывает поломку.",
+      "review": true,
+      "findings": 0,
+      "location": "Меню игры",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Исследовать игру»",
+      "evidence": "Выберите сценарий «Исследовать игру»"
+    },
+    {
+      "checkId": "audit.semgrep",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Semgrep Core проверяет запись внешних данных в HTML и отправку сообщений с адресатом *.",
+      "fix": "Проверьте источник данных. Для текста используйте textContent. Ограничьте адресата postMessage точным origin.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "audit.retire",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Retire.js сопоставляет версию библиотеки по содержимому и имени файла с локальной базой. Совпадение требует подтверждения.",
+      "fix": "Сверьте версию с lock-файлом игры и обновите зависимость. Повторно соберите ZIP.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "audit.webgl_guard",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Acorn ищет обращение к контексту сразу после getContext.",
+      "fix": "Проверьте контекст перед первым вызовом и покажите сообщение или запасной режим при его отсутствии.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "audit.network",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Сопоставляем прямые вызовы fetch и переходы с журналом заблокированных запросов. Стенд не проверяет ответ внешнего сервера.",
+      "fix": "Проверьте необходимость внешнего сервиса и запуск при его недоступности.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.signin",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Ищем видимый вход, переход к авторизации и доступность старта без учётной записи.",
+      "fix": "Предоставьте гостевой путь. Проверьте запуск в чистом профиле.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.storage",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Сравниваем наблюдаемые ключи localStorage, IndexedDB и тестового SDK до и после перезагрузки. Значения в отчёт не попадают.",
+      "fix": "Загружайте существующий прогресс до записи начального значения. Проверьте тот же ключ после повторного входа.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.pause",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Имитируем blur и visibilitychange. Сравниваем GameplayAPI, подпись паузы и вызовы requestAnimationFrame.",
+      "fix": "Проверьте остановку игрового времени и GameplayAPI при скрытии вкладки. Учитывайте уже поставленную паузу.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.audio",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Измеряем активные HTMLMediaElement и AudioContext до и во время имитации скрытия.",
+      "fix": "Приостанавливайте воспроизведение или отключайте звук. Проверьте громкость после возврата.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.rotation",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "После изменения размера с 375 × 720 на 720 × 375 дважды измеряем видимые DOM-элементы.",
+      "fix": "Пересчитайте положение элементов при resize и проверьте доступность прокрутки.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.language",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Сопоставляем i18n.lang, атрибут html lang и преобладающий алфавит видимого DOM-текста.",
+      "fix": "Проверьте выбор языка по SDK, перевод меню и атрибут lang.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "behavior.ads",
+      "source": "behavior",
+      "version": 1,
+      "group": "behavior",
+      "description": "Наблюдаем вызовы рекламы, колбэки и GameplayAPI в тестовом окружении.",
+      "fix": "Останавливайте геймплей на время рекламы. Возобновляйте после закрытия с учётом прежнего состояния.",
+      "review": true,
+      "findings": 0,
+      "location": "Код и браузер",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Поведение и код»",
+      "evidence": "Выберите сценарий «Поведение и код»"
+    },
+    {
+      "checkId": "path.discovery",
+      "source": "paths",
+      "version": 1,
+      "group": "paths",
+      "description": "Строим ограниченный граф видимых элементов и переходов на двух размерах экрана.",
+      "fix": "Сверьте доступность кнопок, подписи и переходы между экранами.",
+      "review": true,
+      "findings": 0,
+      "location": "Переходы между экранами",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Карта путей»",
+      "evidence": "Выберите сценарий «Карта путей»"
+    },
+    {
+      "checkId": "path.replay",
+      "source": "paths",
+      "version": 1,
+      "group": "paths",
+      "description": "Воспроизводим действия по назначению кнопок и сопоставляем экраны.",
+      "fix": "Сверьте доступность кнопок, подписи и переходы между экранами.",
+      "review": true,
+      "findings": 0,
+      "location": "Переходы между экранами",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Карта путей»",
+      "evidence": "Выберите сценарий «Карта путей»"
+    },
+    {
+      "checkId": "path.visual",
+      "source": "paths",
+      "version": 1,
+      "group": "paths",
+      "description": "Сравниваем кадры по одному маршруту между версиями. Анимация тоже изменяет пиксели.",
+      "fix": "Сверьте доступность кнопок, подписи и переходы между экранами.",
+      "review": true,
+      "findings": 0,
+      "location": "Переходы между экранами",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Выберите сценарий «Карта путей»",
+      "evidence": "Выберите сценарий «Карта путей»"
+    }
+  ],
+  "extraChecks": [
+    {
+      "group": "code",
+      "description": "Статический анализ HTML и JS",
+      "location": "Файлы ZIP",
+      "evidence": "Разобрано файлов · 2",
+      "executionState": "completed",
+      "rules": [
+        {
+          "checkId": "html.duplicate_id",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "parse5 находит одинаковые id в одном документе.",
+          "fix": "Задайте уникальный id и обновите ссылки на него в JS, CSS и HTML.",
+          "review": false,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 2"
+        },
+        {
+          "checkId": "html.sdk_url",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "parse5 проверяет адрес SDK в script[src].",
+          "fix": "Для ZIP подключите SDK по пути /sdk.js.",
+          "review": false,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 2"
+        },
+        {
+          "checkId": "html.external_resource",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "parse5 проверяет прямые HTTP(S)-адреса ресурсов в разметке.",
+          "fix": "Проверьте назначение ресурса. Если он часть игры, добавьте его в ZIP и задайте относительный путь.",
+          "review": true,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 2"
+        },
+        {
+          "checkId": "code.external_link",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "parse5 и Acorn ищут внешние ссылки и прямые переходы с явным URL.",
+          "fix": "Проверьте назначение ссылки, условия перехода и применимые исключения.",
+          "review": true,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 2"
+        },
+        {
+          "checkId": "js.external_auth",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "Acorn находит вызовы входа Google, VK и Facebook.",
+          "fix": "Убедитесь, что без стороннего аккаунта можно начать и продолжить игру.",
+          "review": true,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 2"
+        },
+        {
+          "checkId": "js.storage_reset",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "Acorn ищет очистку localStorage, удаление ключа или базы IndexedDB.",
+          "fix": "Проверьте, какие данные удаляются и при каком действии. Сохраняйте прогресс между запусками.",
+          "review": true,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 2"
+        },
+        {
+          "checkId": "js.dynamic_code",
+          "source": "code",
+          "version": 1,
+          "group": "code",
+          "description": "Acorn находит eval, конструктор Function и строковые таймеры.",
+          "fix": "Проверьте источник строки. По возможности используйте обычную функцию.",
+          "review": true,
+          "findings": 0,
+          "location": "Файлы ZIP",
+          "executionState": "completed",
+          "status": "passed",
+          "evidence": "Разобрано файлов · 2"
+        }
+      ],
+      "fix": "Устраните причину ограничения и повторите проверку.",
+      "checkId": "code.summary",
+      "status": "passed"
+    },
+    {
+      "group": "layout",
+      "description": "Вёрстка в Chromium",
+      "location": "960 × 660 и 375 × 720",
+      "evidence": "960 × 660 · элементов 0 / 375 × 720 · элементов 0",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "executionState": "interrupted",
+      "rules": [
+        {
+          "checkId": "layout.clipped",
+          "source": "dom",
+          "version": 1,
+          "group": "layout",
+          "description": "Chromium сравнивает границы элемента с экраном и контейнерами.",
+          "fix": "Проверьте размеры, отступы, transform и overflow у родительских блоков.",
+          "review": false,
+          "findings": 0,
+          "location": "960 × 660 и 375 × 720",
+          "executionState": "interrupted",
+          "status": "inconclusive",
+          "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+          "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+        },
+        {
+          "checkId": "layout.scroll",
+          "source": "dom",
+          "version": 1,
+          "group": "layout",
+          "description": "Chromium измеряет доступную прокрутку документа по обеим осям.",
+          "fix": "Адаптируйте размеры игрового поля и отступы к окну. Сохраните доступность всех кнопок.",
+          "review": false,
+          "findings": 0,
+          "location": "960 × 660 и 375 × 720",
+          "executionState": "interrupted",
+          "status": "inconclusive",
+          "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+          "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+        },
+        {
+          "checkId": "layout.covered",
+          "source": "dom",
+          "version": 1,
+          "group": "layout",
+          "description": "Chromium проверяет, какой элемент принимает нажатие в пяти точках.",
+          "fix": "Проверьте порядок слоёв и область перекрытия. Для декоративной накладки рассмотрите pointer-events: none.",
+          "review": false,
+          "findings": 0,
+          "location": "960 × 660 и 375 × 720",
+          "executionState": "interrupted",
+          "status": "inconclusive",
+          "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+          "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+        }
+      ],
+      "fix": "Устраните причину ограничения и повторите проверку.",
+      "checkId": "layout.summary",
+      "status": "inconclusive"
+    },
+    {
+      "group": "graphics",
+      "description": "Canvas и WebGL",
+      "location": "canvas",
+      "evidence": "desktop · #field 2d 960×660 / mobile · #field 2d 375×720",
+      "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+      "executionState": "interrupted",
+      "rules": [
+        {
+          "checkId": "canvas.hidden",
+          "source": "graphics",
+          "version": 1,
+          "group": "graphics",
+          "description": "Сверяем размер буфера, размеры CSS и видимость с учётом родительских элементов.",
+          "fix": "Убедитесь, что это игровое поле. Если оно должно быть видно, проверьте CSS и размеры буфера.",
+          "review": true,
+          "findings": 1,
+          "location": "canvas",
+          "executionState": "completed",
+          "status": "inconclusive",
+          "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+          "evidence": "#field · 2d · 375 × 720"
+        },
+        {
+          "checkId": "canvas.clipped",
+          "source": "graphics",
+          "version": 1,
+          "group": "graphics",
+          "description": "Сравниваем границы полотна с окном и обрезающими контейнерами. Допуск 2 CSS-пикселя.",
+          "fix": "Сверьте размеры canvas и контейнера при изменении окна. Проверьте overflow, масштаб и отступы.",
+          "review": false,
+          "findings": 0,
+          "location": "canvas",
+          "executionState": "completed",
+          "status": "inconclusive",
+          "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+          "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+        },
+        {
+          "checkId": "canvas.overlay",
+          "source": "graphics",
+          "version": 1,
+          "group": "graphics",
+          "description": "Проверяем 25 точек видимой части canvas. Сигнал возникает при перехвате минимум пяти точек.",
+          "fix": "Проверьте, нужна ли накладка. У декоративных слоёв отключите перехват через pointer-events.",
+          "review": true,
+          "findings": 0,
+          "location": "canvas",
+          "executionState": "completed",
+          "status": "inconclusive",
+          "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+          "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+        },
+        {
+          "checkId": "canvas.aspect",
+          "source": "graphics",
+          "version": 1,
+          "group": "graphics",
+          "description": "Сравниваем соотношение сторон буфера и области CSS. Порог отклонения 5%.",
+          "fix": "Синхронизируйте размеры при resize. Проверьте, компенсирует ли рендерер растяжение.",
+          "review": true,
+          "findings": 0,
+          "location": "canvas",
+          "executionState": "completed",
+          "status": "inconclusive",
+          "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+          "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+        },
+        {
+          "checkId": "canvas.text_clipped",
+          "source": "graphics",
+          "version": 1,
+          "group": "graphics",
+          "description": "Сопоставляем метрики fillText и strokeText с трансформацией контекста и границами самого полотна в двух замерах.",
+          "fix": "Сверьте точку привязки текста, масштаб и доступное место. Учитывайте ширину надписи после локализации.",
+          "review": true,
+          "findings": 0,
+          "location": "canvas",
+          "executionState": "completed",
+          "status": "inconclusive",
+          "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+          "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+        },
+        {
+          "checkId": "canvas.blank",
+          "source": "graphics",
+          "version": 1,
+          "group": "graphics",
+          "description": "Sharp измеряет разброс RGB видимой части игрового поля на двух снимках. Одноцветная заставка может быть намеренной.",
+          "fix": "Проверьте кадр после загрузки, отрисовку первого экрана и ошибки загрузки текстур.",
+          "review": true,
+          "findings": 0,
+          "location": "canvas",
+          "executionState": "completed",
+          "status": "inconclusive",
+          "reason": "mobile · Не подтверждён выбранный экран или достигнут лимит событий",
+          "evidence": "mobile · Не подтверждён выбранный экран или достигнут лимит событий"
+        }
+      ],
+      "fix": "Устраните причину ограничения и повторите проверку.",
+      "checkId": "graphics.summary",
+      "status": "inconclusive"
+    }
+  ],
+  "changes": [
+    {
+      "issue": {
+        "title": "Полотно скрыто или имеет нулевой размер",
+        "description": "Сверяем размер буфера, размеры CSS и видимость с учётом родительских элементов.",
+        "fix": "Убедитесь, что это игровое поле. Если оно должно быть видно, проверьте CSS и размеры буфера.",
+        "verify": "Повторите проверку на том же экране и сравните снимки и измерения.",
+        "target": "[\"mobile\",\"#field\",\"\"]",
+        "view": "mobile",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 375,
+          "height": 720
+        },
+        "location": "#field · 2d · 375 × 720",
+        "evidence": "Буфер 375 × 720 · x, y, ширина, высота · 0, 0, 375, 720",
+        "group": "graphics",
+        "checkId": "canvas.hidden",
+        "ruleVersion": 1,
+        "review": true,
+        "fingerprint": "[\"canvas.hidden\",\"[\\\"mobile\\\",\\\"#field\\\",\\\"\\\"]\"]"
+      },
+      "change": "first"
+    }
+  ],
+  "active": 0,
+  "reviews": 1,
+  "durationMs": 6411,
+  "queueMs": 4
+}

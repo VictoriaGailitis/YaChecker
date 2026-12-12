@@ -1,0 +1,27 @@
+{
+  "key": "audit",
+  "startedAt": "2026-12-12T22:36:48.136842+00:00",
+  "elapsedMs": 47281,
+  "exitCode": 0,
+  "samples": 215,
+  "peakProcesses": 7,
+  "peakRssMiB": 501.0,
+  "cpuSeconds": 27.7,
+  "meanCores": 0.59,
+  "platform": "Windows",
+  "logicalCPUs": 12,
+  "ramMiB": 7564,
+  "psutil": "7.2.2",
+  "node": "v24.24.0",
+  "intervalMs": 200,
+  "reports": {
+    "audit-canvas.json": "b2a8825c29abb8f0fb5af7191ff066f47ec39baad829346d1219a7ff9c201b4b",
+    "audit-code.json": "459360076383d7499fe65dff6f8eaf4f983be98bef4e29dba80752e78d8e01bd",
+    "audit-partial.json": "8ba6118fea73f441c33b05a627eda7c6774f0c24391be2485084a9eec75c4034",
+    "audit-scroll.json": "fd80941379d4656fd46edf8d73f16d0ca59909cde11524fe1dbbc0efb651c8ef",
+    "audit1.json": "ae7abf172961150452038b9f8d34468200d330ba8a25ecc84dd4fa9167bac238",
+    "audit2.json": "0f2942a3928f15b15fbcd2b90f077be5635b78a09ee24eb1182996d372d33867",
+    "audit3.json": "4e8a44c50f4b9155eb90c09869235fe952f0de5ce2b0fe4e5caf537a7c51e6a8",
+    "audit4.json": "684bbbdc907046ad58bc4cfa5f848f288e0e33a2e89a4acca18307aee1fd1fc9"
+  }
+}

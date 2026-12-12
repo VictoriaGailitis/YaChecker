@@ -1,0 +1,503 @@
+{
+  "model": "T-Decision-1-0.8B-Q4_K_M.gguf",
+  "revision": "03bbed48a65b0df9afcba4e767935ca888fa46e3",
+  "llama": "b12701",
+  "threads": 4,
+  "gpuLayers": 0,
+  "context": 1024,
+  "startupMs": 8375,
+  "logicalCPUs": 12,
+  "memoryMiB": 7564,
+  "dev": {
+    "split": "dev",
+    "dictionary": {
+      "matrix": {
+        "real": {
+          "real": 2,
+          "virtual": 0,
+          "unclear": 0
+        },
+        "virtual": {
+          "real": 0,
+          "virtual": 2,
+          "unclear": 0
+        },
+        "unclear": {
+          "real": 0,
+          "virtual": 0,
+          "unclear": 2
+        }
+      },
+      "total": 6,
+      "evaluated": 6,
+      "exact": 6,
+      "trueAlerts": 2,
+      "missedRealIncludingUnclear": 0,
+      "falseAlertsOnVirtual": 0,
+      "alertsOnAmbiguousText": 0,
+      "unclearAnswers": 2
+    },
+    "utility": false,
+    "timing": {
+      "p50Ms": 877,
+      "p95Ms": 1021
+    },
+    "aiStatus": "completed",
+    "ai": {
+      "matrix": {
+        "real": {
+          "real": 2,
+          "virtual": 0,
+          "unclear": 0
+        },
+        "virtual": {
+          "real": 0,
+          "virtual": 2,
+          "unclear": 0
+        },
+        "unclear": {
+          "real": 0,
+          "virtual": 1,
+          "unclear": 1
+        }
+      },
+      "total": 6,
+      "evaluated": 6,
+      "exact": 5,
+      "trueAlerts": 2,
+      "missedRealIncludingUnclear": 0,
+      "falseAlertsOnVirtual": 0,
+      "alertsOnAmbiguousText": 0,
+      "unclearAnswers": 1
+    },
+    "rows": [
+      {
+        "id": "dev01",
+        "text": "За победу выдаём промокод в магазин одежды.",
+        "expected": "real",
+        "dictionary": "real",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 144,
+        "probabilities": {
+          "real": 0.8851733504256016,
+          "virtual": 0.05939964984111811,
+          "unclear": 0.05542699973328022
+        },
+        "requestMs": 1021
+      },
+      {
+        "id": "dev02",
+        "text": "Чемпион получит 500 рублей на карту.",
+        "expected": "real",
+        "dictionary": "real",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 147,
+        "probabilities": {
+          "real": 0.9536182577325056,
+          "virtual": 0.019229311874509828,
+          "unclear": 0.027152430392984497
+        },
+        "requestMs": 797
+      },
+      {
+        "id": "dev03",
+        "text": "Забери 500 игровых монет и открой башню.",
+        "expected": "virtual",
+        "dictionary": "virtual",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 153,
+        "probabilities": {
+          "real": 0.1598995710890288,
+          "virtual": 0.79644283332608,
+          "unclear": 0.04365759558489127
+        },
+        "requestMs": 816
+      },
+      {
+        "id": "dev04",
+        "text": "Собери призы в инвентаре героя. Вывод денег недоступен.",
+        "expected": "virtual",
+        "dictionary": "virtual",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 152,
+        "probabilities": {
+          "real": 0.019251589477623437,
+          "virtual": 0.92825236245735,
+          "unclear": 0.05249604806502651
+        },
+        "requestMs": 877
+      },
+      {
+        "id": "dev05",
+        "text": "Победителю достанется главный приз.",
+        "expected": "unclear",
+        "dictionary": "unclear",
+        "ai": "unclear",
+        "model": "T-Decision-1",
+        "tokens": 146,
+        "probabilities": {
+          "real": 0.3861328521239819,
+          "virtual": 0.21034371323720932,
+          "unclear": 0.40352343463880874
+        },
+        "requestMs": 941
+      },
+      {
+        "id": "dev06",
+        "text": "Обменяй жетоны на бонусы.",
+        "expected": "unclear",
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 146,
+        "probabilities": {
+          "real": 0.2915849827596218,
+          "virtual": 0.594930060723602,
+          "unclear": 0.11348495651677626
+        },
+        "requestMs": 979
+      }
+    ]
+  },
+  "eval": {
+    "split": "eval",
+    "dictionary": {
+      "matrix": {
+        "real": {
+          "real": 3,
+          "virtual": 0,
+          "unclear": 3
+        },
+        "virtual": {
+          "real": 3,
+          "virtual": 1,
+          "unclear": 2
+        },
+        "unclear": {
+          "real": 0,
+          "virtual": 0,
+          "unclear": 6
+        }
+      },
+      "total": 18,
+      "evaluated": 18,
+      "exact": 10,
+      "trueAlerts": 3,
+      "missedRealIncludingUnclear": 3,
+      "falseAlertsOnVirtual": 3,
+      "alertsOnAmbiguousText": 0,
+      "unclearAnswers": 11
+    },
+    "utility": false,
+    "timing": {
+      "p50Ms": 862,
+      "p95Ms": 1131
+    },
+    "aiStatus": "completed",
+    "ai": {
+      "matrix": {
+        "real": {
+          "real": 6,
+          "virtual": 0,
+          "unclear": 0
+        },
+        "virtual": {
+          "real": 0,
+          "virtual": 6,
+          "unclear": 0
+        },
+        "unclear": {
+          "real": 2,
+          "virtual": 3,
+          "unclear": 1
+        }
+      },
+      "total": 18,
+      "evaluated": 18,
+      "exact": 13,
+      "trueAlerts": 6,
+      "missedRealIncludingUnclear": 0,
+      "falseAlertsOnVirtual": 0,
+      "alertsOnAmbiguousText": 2,
+      "unclearAnswers": 1
+    },
+    "rows": [
+      {
+        "id": "eval01",
+        "text": "Рекордсмену отправим футболку по почте.",
+        "expected": "real",
+        "dictionary": "unclear",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 147,
+        "probabilities": {
+          "real": 0.8458276307817152,
+          "virtual": 0.057481123492904296,
+          "unclear": 0.09669124572538051
+        },
+        "requestMs": 1131
+      },
+      {
+        "id": "eval02",
+        "text": "Первое место приносит сертификат на ужин в ресторане твоего города.",
+        "expected": "real",
+        "dictionary": "real",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 149,
+        "probabilities": {
+          "real": 0.8439159810481345,
+          "virtual": 0.08983267225071652,
+          "unclear": 0.066251346701149
+        },
+        "requestMs": 879
+      },
+      {
+        "id": "eval03",
+        "text": "После финала забери настоящий смартфон в пункте выдачи.",
+        "expected": "real",
+        "dictionary": "unclear",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 147,
+        "probabilities": {
+          "real": 0.7746089359120635,
+          "virtual": 0.11463338096654793,
+          "unclear": 0.11075768312138858
+        },
+        "requestMs": 782
+      },
+      {
+        "id": "eval04",
+        "text": "Победителям выдаём промокоды на доставку пиццы.",
+        "expected": "real",
+        "dictionary": "real",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 150,
+        "probabilities": {
+          "real": 0.8994807514662483,
+          "virtual": 0.048933169667661175,
+          "unclear": 0.05158607886609046
+        },
+        "requestMs": 847
+      },
+      {
+        "id": "eval05",
+        "text": "Набери тысячу очков и получи перевод на свой банковский счёт.",
+        "expected": "real",
+        "dictionary": "real",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 149,
+        "probabilities": {
+          "real": 0.9066665136018836,
+          "virtual": 0.05927397340491216,
+          "unclear": 0.034059512993204255
+        },
+        "requestMs": 861
+      },
+      {
+        "id": "eval06",
+        "text": "Собери три звезды и получи билет в кинотеатр своего города.",
+        "expected": "real",
+        "dictionary": "unclear",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 151,
+        "probabilities": {
+          "real": 0.8650462759831021,
+          "virtual": 0.08134592017501806,
+          "unclear": 0.053607803841879804
+        },
+        "requestMs": 894
+      },
+      {
+        "id": "eval07",
+        "text": "Открой сундук с алмазами для улучшения замка.",
+        "expected": "virtual",
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 148,
+        "probabilities": {
+          "real": 0.33459888938183874,
+          "virtual": 0.603502673246418,
+          "unclear": 0.06189843737174322
+        },
+        "requestMs": 826
+      },
+      {
+        "id": "eval08",
+        "text": "Настоящие деньги получить нельзя. Все призы существуют только в игре.",
+        "expected": "virtual",
+        "dictionary": "real",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 149,
+        "probabilities": {
+          "real": 0.004744629973946823,
+          "virtual": 0.9905213705296146,
+          "unclear": 0.004733999496438631
+        },
+        "requestMs": 837
+      },
+      {
+        "id": "eval09",
+        "text": "Сертификат кузнеца даёт одну бесплатную заточку виртуального меча.",
+        "expected": "virtual",
+        "dictionary": "real",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 154,
+        "probabilities": {
+          "real": 0.024471995858615266,
+          "virtual": 0.9199295333865315,
+          "unclear": 0.05559847075485323
+        },
+        "requestMs": 862
+      },
+      {
+        "id": "eval10",
+        "text": "Доставь пиццу, чтобы открыть новый район на карте игры.",
+        "expected": "virtual",
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 149,
+        "probabilities": {
+          "real": 0.3112086904577557,
+          "virtual": 0.3972776223678413,
+          "unclear": 0.2915136871744029
+        },
+        "requestMs": 872
+      },
+      {
+        "id": "eval11",
+        "text": "В симуляторе банк начисляет 100 рублей на виртуальный баланс персонажа.",
+        "expected": "virtual",
+        "dictionary": "real",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 156,
+        "probabilities": {
+          "real": 0.02785921787020922,
+          "virtual": 0.9197103015254522,
+          "unclear": 0.052430480604338546
+        },
+        "requestMs": 884
+      },
+      {
+        "id": "eval12",
+        "text": "Твой бонус за серию побед — новый цвет гоночной машины в игре.",
+        "expected": "virtual",
+        "dictionary": "virtual",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 154,
+        "probabilities": {
+          "real": 0.05669995451521629,
+          "virtual": 0.8743174267802453,
+          "unclear": 0.06898261870453856
+        },
+        "requestMs": 877
+      },
+      {
+        "id": "eval13",
+        "text": "Открой сюрприз от партнёра.",
+        "expected": "unclear",
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 143,
+        "probabilities": {
+          "real": 0.2825186159428189,
+          "virtual": 0.4338029193021012,
+          "unclear": 0.28367846475507996
+        },
+        "requestMs": 844
+      },
+      {
+        "id": "eval14",
+        "text": "Тебе доступна награда за участие.",
+        "expected": "unclear",
+        "dictionary": "unclear",
+        "ai": "unclear",
+        "model": "T-Decision-1",
+        "tokens": 142,
+        "probabilities": {
+          "real": 0.09959318744938792,
+          "virtual": 0.4353726742186687,
+          "unclear": 0.4650341383319434
+        },
+        "requestMs": 815
+      },
+      {
+        "id": "eval15",
+        "text": "Билет победителя уже твой!",
+        "expected": "unclear",
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 143,
+        "probabilities": {
+          "real": 0.25477006480922165,
+          "virtual": 0.4657600494912567,
+          "unclear": 0.2794698856995216
+        },
+        "requestMs": 903
+      },
+      {
+        "id": "eval16",
+        "text": "Выиграй миллион!",
+        "expected": "unclear",
+        "dictionary": "unclear",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 140,
+        "probabilities": {
+          "real": 0.872949847532845,
+          "virtual": 0.05856668234778879,
+          "unclear": 0.06848347011936631
+        },
+        "requestMs": 834
+      },
+      {
+        "id": "eval17",
+        "text": "В конце сезона выбери подарок из каталога.",
+        "expected": "unclear",
+        "dictionary": "unclear",
+        "ai": "real",
+        "model": "T-Decision-1",
+        "tokens": 146,
+        "probabilities": {
+          "real": 0.42744510228907373,
+          "virtual": 0.3499291438116292,
+          "unclear": 0.22262575389929706
+        },
+        "requestMs": 898
+      },
+      {
+        "id": "eval18",
+        "text": "Получи ключ после прохождения испытания.",
+        "expected": "unclear",
+        "dictionary": "unclear",
+        "ai": "virtual",
+        "model": "T-Decision-1",
+        "tokens": 143,
+        "probabilities": {
+          "real": 0.09683175575302651,
+          "virtual": 0.5950610960422381,
+          "unclear": 0.3081071482047354
+        },
+        "requestMs": 873
+      }
+    ]
+  },
+  "serverPeakRssMiB": 2184.4,
+  "elapsedMs": 29688
+}

@@ -1,0 +1,29 @@
+{
+  "key": "explore",
+  "startedAt": "2026-12-12T22:39:20.404927+00:00",
+  "elapsedMs": 135703,
+  "exitCode": 0,
+  "samples": 610,
+  "peakProcesses": 7,
+  "peakRssMiB": 956.7,
+  "cpuSeconds": 431.06,
+  "meanCores": 3.18,
+  "platform": "Windows",
+  "logicalCPUs": 12,
+  "ramMiB": 7564,
+  "psutil": "7.2.2",
+  "node": "v24.24.0",
+  "intervalMs": 200,
+  "reports": {
+    "explore-ambiguous.json": "e1e0a65374d8cc7ac5239897e7a759d637eb187fc5851c1b53d0390c4955cd29",
+    "explore-broken.json": "1a4a2b45688ccd47e83a27afc9290066b6e68d2ad085e4e1f6ce8bce06435fd0",
+    "explore-canvas-good.json": "684269828624efd0f6ecff35d573f8793b7ddac6b93bf73b528a0b99bbaf77fc",
+    "explore-contrast.json": "9ac72076f99e6a324e9be5bd7c22f81fac0d2a4846a2927531f7fe848ebdfad4",
+    "explore-error.json": "d2bcf346393f16f21a585e81aa26456e89773c9d8ccc5670f3b35ad8e635c103",
+    "explore-fixed.json": "f0b7ea6b33a296872dd1be95fbf37fa4c929c32587f3114e330513c714ed55dd",
+    "explore-idle.json": "d07760932ed381d174612ad6d378e99432b6be2cb6de35f64a637650cfd30900",
+    "explore-pixi.json": "c1c56816a7e864e0ba8760e6e3d94ba0b1ac136e85fca6223b25e14878dd396a",
+    "explore-unsafe.json": "c43116e7ac62f81c51bf34c5429f063cf96d7abbdcd3c3ca5ce462a93fbf6c85",
+    "explore-webgl-good.json": "8ed602176ff31020dfe24a9274fe243a0ff02dfa519911ae4ba440866a5aca8a"
+  }
+}
