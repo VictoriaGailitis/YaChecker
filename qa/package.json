@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "name": "medoedy-fixtures",
+  "version": "1.0.0",
+  "dependencies": {"jszip":"3.10.1","playwright":"1.62.1","phaser":"3.90.0","pixi.js":"8.23.0"},
+  "scripts": {"build":"node build.mjs","test":"node verify.mjs"}
+}
