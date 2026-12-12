@@ -1,0 +1,22 @@
+rules:
+  - id: gamecheck.html-input
+    message: Runtime input assigned to HTML
+    languages: [javascript]
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: $EL.innerHTML = $VALUE
+          - pattern: document.write($VALUE)
+      - metavariable-pattern:
+          metavariable: $VALUE
+          pattern-either:
+            - pattern: location.search
+            - pattern: location.hash
+            - pattern: window.location.hash
+            - pattern: window.location.search
+            - pattern: $EVENT.data
+  - id: gamecheck.message-target
+    message: Window message to any origin
+    languages: [javascript]
+    severity: WARNING
+    pattern: $W.postMessage($DATA, "*")
