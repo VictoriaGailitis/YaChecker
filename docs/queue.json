@@ -1,0 +1,106 @@
+{
+  "input": [
+    [
+      "A1",
+      "01-good"
+    ],
+    [
+      "A2",
+      "03-missing"
+    ],
+    [
+      "A3",
+      "01-good"
+    ],
+    [
+      "B1",
+      "02-no-index"
+    ],
+    [
+      "C1",
+      "02-no-index"
+    ]
+  ],
+  "fifo": {
+    "mode": "fifo",
+    "wallMs": 17106,
+    "runs": [
+      {
+        "key": "A1",
+        "start": 0,
+        "waitMs": 3,
+        "workMs": 5373,
+        "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155"
+      },
+      {
+        "key": "A2",
+        "start": 5379,
+        "waitMs": 5361,
+        "workMs": 5124,
+        "sha256": "d469199253ad5b2e3d4f140eb664fcf233e0586a3d1c5e5d00413bc876422950"
+      },
+      {
+        "key": "A3",
+        "start": 10508,
+        "waitMs": 10475,
+        "workMs": 5027,
+        "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155"
+      },
+      {
+        "key": "B1",
+        "start": 15541,
+        "waitMs": 15495,
+        "workMs": 635,
+        "sha256": "38ce3c967ac09debce5b0d3bf2db06d94af643d27b3e2baa50543e06560e8e4a"
+      },
+      {
+        "key": "C1",
+        "start": 16182,
+        "waitMs": 16125,
+        "workMs": 655,
+        "sha256": "38ce3c967ac09debce5b0d3bf2db06d94af643d27b3e2baa50543e06560e8e4a"
+      }
+    ]
+  },
+  "projects": {
+    "mode": "projects",
+    "wallMs": 16824,
+    "runs": [
+      {
+        "key": "A1",
+        "start": 0,
+        "waitMs": 4,
+        "workMs": 5088,
+        "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155"
+      },
+      {
+        "key": "B1",
+        "start": 5093,
+        "waitMs": 5059,
+        "workMs": 649,
+        "sha256": "38ce3c967ac09debce5b0d3bf2db06d94af643d27b3e2baa50543e06560e8e4a"
+      },
+      {
+        "key": "C1",
+        "start": 5748,
+        "waitMs": 5706,
+        "workMs": 665,
+        "sha256": "38ce3c967ac09debce5b0d3bf2db06d94af643d27b3e2baa50543e06560e8e4a"
+      },
+      {
+        "key": "A2",
+        "start": 6419,
+        "waitMs": 6404,
+        "workMs": 5042,
+        "sha256": "d469199253ad5b2e3d4f140eb664fcf233e0586a3d1c5e5d00413bc876422950"
+      },
+      {
+        "key": "A3",
+        "start": 11468,
+        "waitMs": 11444,
+        "workMs": 5127,
+        "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155"
+      }
+    ]
+  }
+}

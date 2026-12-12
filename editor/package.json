@@ -1,0 +1,31 @@
+{
+  "name":"gamecheck-local",
+  "displayName":"GameCheck",
+  "publisher":"gamecheck-local",
+  "description":"Карточки GameCheck, диагностика файлов игры и задачи для исправления",
+  "version":"0.1.0",
+  "engines":{"vscode":"^1.90.0"},
+  "main":"./extension.cjs",
+  "categories":["Linters"],
+  "capabilities":{"untrustedWorkspaces":{"supported":false},"virtualWorkspaces":{"supported":false}},
+  "contributes":{
+    "commands":[
+      {"command":"gamecheck.open","title":"GameCheck: Открыть JSON-отчёт","icon":"$(folder-opened)"},
+      {"command":"gamecheck.refresh","title":"GameCheck: Перечитать отчёт","icon":"$(refresh)"},
+      {"command":"gamecheck.clear","title":"GameCheck: Очистить результаты","icon":"$(clear-all)"},
+      {"command":"gamecheck.show","title":"GameCheck: Показать карточку"},
+      {"command":"gamecheck.copy","title":"GameCheck: Скопировать задачу для агента","icon":"$(copy)"}
+    ],
+    "views":{"explorer":[{"id":"gamecheck.cards","name":"GameCheck"}]},
+    "viewsWelcome":[{"view":"gamecheck.cards","contents":"Выберите экспорт GameCheck для открытой папки игры.\n[Открыть отчёт](command:gamecheck.open)"}],
+    "menus":{
+      "view/title":[
+        {"command":"gamecheck.open","when":"view == gamecheck.cards","group":"navigation@1"},
+        {"command":"gamecheck.refresh","when":"view == gamecheck.cards","group":"navigation@2"},
+        {"command":"gamecheck.clear","when":"view == gamecheck.cards","group":"navigation@3"}
+      ],
+      "view/item/context":[{"command":"gamecheck.copy","when":"view == gamecheck.cards && viewItem == issue","group":"inline"}],
+      "commandPalette":[{"command":"gamecheck.show","when":"false"}]
+    }
+  }
+}
