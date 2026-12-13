@@ -11,7 +11,7 @@ for(const [name,[expected]] of Object.entries(spec.tests)){
   rows.push('| ['+name+']('+name+'.json) | '+[expected,pattern,r.active,count('resolved'),count('unknown'),r.durationMs,r.queueMs].join(' | ')+' |');
 }
 const lines=[
- '# Приёмка GameCheck','','[Комплексная приёмка семи серий](acceptance/index.html) · [Сводка JSON](acceptance/summary.json) · [Методика](../docs/acceptance.md)','','## Основная серия','',
+ '# Приёмка YaChecker','','[Комплексная приёмка девяти серий](acceptance/index.html) · [Сводка JSON](acceptance/summary.json) · [Методика](../docs/acceptance.md)','','## Основная серия','',
  'Проверено '+s.runs+' сборок в режиме fixture-adapter, сценарий открытия игры. Время работы '+(s.durationMs/1000).toLocaleString('ru-RU')+' с суммарно без ожидания в очереди.','',
  '| Метрика | Количество |','| --- | ---: |',
  '| Обнаруженные внесённые проблемы | '+s.TP+' |','| Ложные срабатывания | '+s.FP+' |','| Пропущенные ошибки | '+s.FN+' |',

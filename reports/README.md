@@ -1,6 +1,6 @@
-# Приёмка GameCheck
+# Приёмка YaChecker
 
-[Комплексная приёмка семи серий](acceptance/index.html) · [Сводка JSON](acceptance/summary.json) · [Методика](../docs/acceptance.md)
+[Комплексная приёмка девяти серий](acceptance/index.html) · [Сводка JSON](acceptance/summary.json) · [Методика](../docs/acceptance.md)
 
 ## Основная серия
 

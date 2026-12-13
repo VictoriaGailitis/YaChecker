@@ -17,3 +17,4 @@ __pycache__/
 .venv/
 *.gguf
 infra/.local/
+/YaChecker-Final.zip

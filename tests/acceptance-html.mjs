@@ -27,7 +27,7 @@ export function render(s){
     ...['desktop','mobile'].map(v=>r.replays.filter(p=>p.view===v).map(p=>esc(p.reason||({reached:'Повторён',changed:'Другой экран',blocked:'Недоступен'}[p.state]||p.state))).join('<br>')||'—'),
     r.history.resolved,r.history.returned,r.history.unknown])).join('');
   return `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GameCheck · Приёмка</title><style>
+<title>YaChecker · Приёмка</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f6;color:#162838;font:15px/1.45 system-ui;font-variant-numeric:tabular-nums}
 main{max-width:1240px;margin:auto;padding:28px 26px 60px}header,nav,.tiles{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header{justify-content:space-between}header b{font-size:21px;letter-spacing:-1px}a{color:#006b65;text-underline-offset:3px}
@@ -40,8 +40,8 @@ tr:last-child td{border:0}td:first-child,th:first-child,.text td:nth-child(4),.t
 select,input{font:inherit;padding:9px;border:1px solid #bacbd4;border-radius:8px;background:white;max-width:100%}nav{margin:16px 0}
 summary{cursor:pointer}details[open]{padding-bottom:8px}output{color:#45586b}
 @media(max-width:940px){.tiles{grid-template-columns:repeat(3,1fr)}}@media(max-width:580px){main{padding:16px}.tiles{grid-template-columns:repeat(2,1fr)}article{padding:10px}}
-</style><main><header><b>GameCheck / QA</b><nav><a href="summary.json">Сводка JSON</a><a href="../README.md">Основная серия</a></nav></header>
-<h1>Приёмка GameCheck</h1>
+</style><main><header><b>YaChecker / QA</b><nav><a href="summary.json">Сводка JSON</a><a href="../README.md">Основная серия</a></nav></header>
+<h1>Приёмка YaChecker</h1>
 <p>${s.ok?'Ожидаемые карточки совпали во всех сериях.':'Есть расхождения с ожиданиями.'} Сравнение по ID правила в каждом запуске. Одна ошибка может встретиться в нескольких версиях. Сигналы для человека учитываются отдельно.</p>
 <div class="tiles">${tiles.map(([label,n])=>'<article><b>'+n+'</b>'+label+'</article>').join('')}</div>
 <p>В основной серии жюри из ${b.runs} запусков проверены также доказательства и история изменений. Найдено ${b.TP}, ложных срабатываний ${b.FP}, пропусков ${b.FN}. Не удалось проверить ${b.inconclusive} групп.</p>
