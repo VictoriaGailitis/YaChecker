@@ -57,7 +57,7 @@ def measure(key):
                     pass
     elapsed = time.monotonic() - start
     files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(folder.glob('*.json'))
-             if p.stat().st_mtime_ns != before.get(p)}
+             if p.name != 'summary.json' and p.stat().st_mtime_ns != before.get(p)}
     return dict(key=key, startedAt=iso, elapsedMs=round(elapsed * 1000), exitCode=proc.returncode,
                 samples=samples, peakProcesses=processes, peakRssMiB=round(peak / 2**20, 1),
                 cpuSeconds=round(sum(cpu.values()), 2), meanCores=round(sum(cpu.values())/elapsed, 2),

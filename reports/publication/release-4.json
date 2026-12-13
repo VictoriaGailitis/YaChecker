@@ -6,12 +6,12 @@
   "projectId": "Карточка",
   "profile": "fixture-adapter",
   "scope": "explore",
-  "previousRunId": "a4d4ebea-02e0-409f-bdf3-5a4a5df35736",
-  "runId": "bf6a9ce9-43f6-4733-8491-e554dbbe394d",
+  "previousRunId": "1381976d-9b17-44dc-9e6d-7b3b2daa6a31",
+  "runId": "435ec467-6bd8-4c3b-9900-84b8a9914547",
   "fileName": "release-4.zip",
   "sha256": "8840d77e3499fe72d13a4c9098346307c5909ace9025f87ac345355d258199d4",
-  "startedAt": 1797144726826,
-  "queuedAt": 1797144726822,
+  "startedAt": 1797148312829,
+  "queuedAt": 1797148312824,
   "archive": {
     "paths": [
       "index.html",
@@ -58,7 +58,7 @@
         "kind": "document",
         "url": "/",
         "status": 200,
-        "atMs": 34
+        "atMs": 22
       },
       {
         "type": "http",
@@ -66,20 +66,7 @@
         "url": "/style.css",
         "status": 200,
         "location": "index.html:8:26",
-        "atMs": 62
-      },
-      {
-        "type": "http",
-        "kind": "script",
-        "url": "/sdk.js",
-        "status": 200,
-        "location": "index.html:9:11",
-        "atMs": 66
-      },
-      {
-        "type": "sdk",
-        "phase": "loaded",
-        "atMs": 70
+        "atMs": 53
       },
       {
         "type": "http",
@@ -88,7 +75,20 @@
         "status": 200,
         "location": "index.html:45:24",
         "target": "img#hero[src]",
-        "atMs": 73
+        "atMs": 58
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/sdk.js",
+        "status": 200,
+        "location": "index.html:9:11",
+        "atMs": 58
+      },
+      {
+        "type": "sdk",
+        "phase": "loaded",
+        "atMs": 60
       },
       {
         "type": "http",
@@ -96,39 +96,39 @@
         "url": "/game.js",
         "status": 200,
         "location": "index.html:10:17",
-        "atMs": 95
+        "atMs": 78
       },
       {
         "type": "http",
         "kind": "image",
         "url": "/assets/meadow.svg",
         "status": 200,
-        "atMs": 113
+        "atMs": 87
       },
       {
         "type": "sdk",
         "phase": "init",
-        "atMs": 114
+        "atMs": 88
       },
       {
         "type": "sdk",
         "phase": "resolved",
-        "atMs": 115
+        "atMs": 89
       },
       {
         "type": "sdk",
         "phase": "ready",
-        "atMs": 115
+        "atMs": 89
       },
       {
         "type": "action",
         "message": "Нажатие · Играть",
-        "atMs": 4636
+        "atMs": 3960
       },
       {
         "type": "action",
         "message": "Нажатие · Пауза",
-        "atMs": 6482
+        "atMs": 5722
       }
     ],
     "windowMs": 1700,
@@ -240,7 +240,7 @@
                 "y": 511.1875
               },
               "noise": 0,
-              "change": 54.11,
+              "change": 54.63,
               "localNoise": 0,
               "localChange": 79.12,
               "reaction": "changed",
@@ -254,8 +254,8 @@
                 "x": 480,
                 "y": 585.9765625
               },
-              "noise": 1.13,
-              "change": 15.46,
+              "noise": 1.42,
+              "change": 15.47,
               "localNoise": 0,
               "localChange": 77.78,
               "reaction": "changed",
@@ -382,7 +382,7 @@
                 "y": 520.0234375
               },
               "noise": 0,
-              "change": 42.9,
+              "change": 43.12,
               "localNoise": 0,
               "localChange": 80.22,
               "reaction": "changed",
@@ -396,7 +396,7 @@
                 "x": 187.484375,
                 "y": 568.390625
               },
-              "noise": 1.47,
+              "noise": 1.58,
               "change": 19.76,
               "localNoise": 0,
               "localChange": 79.08,
@@ -454,10 +454,30 @@
     ],
     "issues": [],
     "limitations": [],
-    "runs": []
+    "runs": [],
+    "callGraph": {
+      "functions": 9,
+      "calls": 33,
+      "linked": 27,
+      "limited": false,
+      "routes": [
+        {
+          "api": "localStorage.setItem",
+          "location": "game.js:67:13",
+          "conditions": [
+            "если active !== -…",
+            "если caught",
+            "если score > best"
+          ],
+          "linked": true,
+          "entry": false,
+          "path": "callback@2654 (game.js:98:3) → advance (game.js:39:29) → hide (game.js:67:13) → localStorage.setItem"
+        }
+      ]
+    }
   },
   "publication": {
-    "durationMs": 2958,
+    "durationMs": 1999,
     "media": [
       {
         "role": "icon",
@@ -618,7 +638,7 @@
           "edges": 7.42,
           "bars": false,
           "distance": 18,
-          "ref": "frame-d1"
+          "ref": "frame-d2"
         },
         "preview": 7,
         "ocr": "Sr. о === 4"
@@ -2466,11 +2486,11 @@
         "fingerprint": "[\"publication.cover\",\"cover\"]"
       },
       "change": "returned",
-      "sourceRunId": "a4d4ebea-02e0-409f-bdf3-5a4a5df35736"
+      "sourceRunId": "1381976d-9b17-44dc-9e6d-7b3b2daa6a31"
     }
   ],
   "active": 1,
   "reviews": 0,
-  "durationMs": 18045,
-  "queueMs": 4
+  "durationMs": 15548,
+  "queueMs": 5
 }

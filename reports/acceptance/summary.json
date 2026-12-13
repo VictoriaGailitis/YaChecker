@@ -10,51 +10,51 @@
     "skipped": 6,
     "timed_out": 2,
     "interrupted": 0,
-    "durationMs": 86737,
+    "durationMs": 102804,
     "errors": [],
     "complete": true
   },
   "totals": {
-    "runs": 77,
-    "TP": 39,
+    "runs": 94,
+    "TP": 58,
     "FP": 0,
     "FN": 0,
-    "manual": 45,
+    "manual": 84,
     "history": {
-      "resolved": 15,
-      "unknown": 6,
-      "returned": 3
+      "resolved": 29,
+      "unknown": 9,
+      "returned": 5
     },
     "statuses": {
-      "passed": 249,
-      "problem": 29,
-      "inconclusive": 30
+      "passed": 309,
+      "problem": 35,
+      "inconclusive": 32
     },
     "execution": {
-      "completed": 290,
+      "completed": 358,
       "skipped": 15,
       "timed_out": 3,
       "interrupted": 0
     },
-    "durationMs": 811679,
-    "queueMs": 13329,
-    "p50Ms": 6411,
-    "p95Ms": 32040
+    "durationMs": 1384569,
+    "queueMs": 16466,
+    "p50Ms": 7110,
+    "p95Ms": 41097
   },
-  "fixtures": 63,
-  "representedByHash": 61,
+  "fixtures": 80,
+  "representedByHash": 78,
   "boundaries": [
     "bytes-100000000.zip",
     "bytes-100000001.zip"
   ],
-  "suiteMs": 828609,
-  "peakRssMiB": 1303.6,
+  "suiteMs": 1412172,
+  "peakRssMiB": 1859.1,
   "rules": [
     {
       "id": "archive.invalid",
       "title": "Распаковка остановлена",
       "review": false,
-      "completed": 77,
+      "completed": 94,
       "skipped": 0,
       "timed_out": 0,
       "interrupted": 0,
@@ -64,7 +64,7 @@
       "id": "archive.name",
       "title": "Недопустимое имя в архиве",
       "review": false,
-      "completed": 77,
+      "completed": 94,
       "skipped": 0,
       "timed_out": 0,
       "interrupted": 0,
@@ -74,7 +74,7 @@
       "id": "archive.size",
       "title": "Превышены 100 МБ",
       "review": false,
-      "completed": 77,
+      "completed": 94,
       "skipped": 0,
       "timed_out": 0,
       "interrupted": 0,
@@ -84,7 +84,7 @@
       "id": "archive.root_index",
       "title": "В корне нет index.html",
       "review": false,
-      "completed": 77,
+      "completed": 94,
       "skipped": 0,
       "timed_out": 0,
       "interrupted": 0,
@@ -94,8 +94,8 @@
       "id": "security.clamav",
       "title": "ClamAV заблокировал запуск",
       "review": false,
-      "completed": 3,
-      "skipped": 73,
+      "completed": 4,
+      "skipped": 89,
       "timed_out": 0,
       "interrupted": 1,
       "withFindings": 1
@@ -104,17 +104,17 @@
       "id": "resource.http",
       "title": "Ошибки HTTP",
       "review": false,
-      "completed": 72,
+      "completed": 89,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 0,
-      "withFindings": 9
+      "withFindings": 11
     },
     {
       "id": "resource.transport",
       "title": "Сбой запроса",
       "review": false,
-      "completed": 72,
+      "completed": 89,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 0,
@@ -124,27 +124,27 @@
       "id": "js.uncaught",
       "title": "Исключение",
       "review": false,
-      "completed": 72,
+      "completed": 89,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 0,
-      "withFindings": 12
+      "withFindings": 15
     },
     {
       "id": "js.unhandled_rejection",
       "title": "Отклонённый Promise",
       "review": false,
-      "completed": 72,
+      "completed": 89,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 0,
-      "withFindings": 3
+      "withFindings": 5
     },
     {
       "id": "sdk.init_order",
       "title": "Порядок вызова SDK",
       "review": false,
-      "completed": 72,
+      "completed": 89,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 0,
@@ -154,7 +154,7 @@
       "id": "sdk.ready",
       "title": "Game Ready",
       "review": false,
-      "completed": 69,
+      "completed": 86,
       "skipped": 5,
       "timed_out": 3,
       "interrupted": 0,
@@ -164,7 +164,7 @@
       "id": "html.duplicate_id",
       "title": "Повторяется id",
       "review": false,
-      "completed": 71,
+      "completed": 88,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 1,
@@ -174,7 +174,7 @@
       "id": "html.sdk_url",
       "title": "Внешний адрес SDK в ZIP",
       "review": false,
-      "completed": 71,
+      "completed": 88,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 1,
@@ -184,7 +184,7 @@
       "id": "html.external_resource",
       "title": "Внешний ресурс",
       "review": true,
-      "completed": 71,
+      "completed": 88,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 1,
@@ -194,27 +194,27 @@
       "id": "code.external_link",
       "title": "Переход на внешний сайт",
       "review": true,
-      "completed": 71,
+      "completed": 88,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 1,
-      "withFindings": 1
+      "withFindings": 6
     },
     {
       "id": "js.external_auth",
       "title": "Признак сторонней авторизации",
       "review": true,
-      "completed": 71,
+      "completed": 88,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 1,
-      "withFindings": 1
+      "withFindings": 7
     },
     {
       "id": "js.storage_reset",
       "title": "Возможен сброс прогресса",
       "review": true,
-      "completed": 71,
+      "completed": 88,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 1,
@@ -224,7 +224,7 @@
       "id": "js.dynamic_code",
       "title": "Выполнение кода из строки",
       "review": true,
-      "completed": 71,
+      "completed": 88,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 1,
@@ -234,7 +234,7 @@
       "id": "layout.clipped",
       "title": "Элемент обрезан",
       "review": false,
-      "completed": 71,
+      "completed": 88,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 1,
@@ -244,7 +244,7 @@
       "id": "layout.scroll",
       "title": "Страница прокручивается",
       "review": false,
-      "completed": 71,
+      "completed": 88,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 1,
@@ -254,7 +254,7 @@
       "id": "layout.covered",
       "title": "Элемент перекрыт",
       "review": false,
-      "completed": 71,
+      "completed": 88,
       "skipped": 5,
       "timed_out": 0,
       "interrupted": 1,
@@ -265,7 +265,7 @@
       "title": "Полотно скрыто или имеет нулевой размер",
       "review": true,
       "completed": 20,
-      "skipped": 57,
+      "skipped": 74,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -275,7 +275,7 @@
       "title": "Игровое поле выходит за границы",
       "review": false,
       "completed": 20,
-      "skipped": 57,
+      "skipped": 74,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -285,7 +285,7 @@
       "title": "HTML-слой перехватывает нажатия",
       "review": true,
       "completed": 20,
-      "skipped": 57,
+      "skipped": 74,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 2
@@ -295,7 +295,7 @@
       "title": "Изменены пропорции полотна",
       "review": true,
       "completed": 20,
-      "skipped": 57,
+      "skipped": 74,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -305,7 +305,7 @@
       "title": "Текст выходит за границы игрового поля",
       "review": true,
       "completed": 11,
-      "skipped": 66,
+      "skipped": 83,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 2
@@ -315,7 +315,7 @@
       "title": "Не удалось создать контекст WebGL",
       "review": true,
       "completed": 8,
-      "skipped": 69,
+      "skipped": 86,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 0
@@ -325,7 +325,7 @@
       "title": "Потерян контекст WebGL",
       "review": false,
       "completed": 8,
-      "skipped": 69,
+      "skipped": 86,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -335,7 +335,7 @@
       "title": "Два почти одноцветных кадра",
       "review": true,
       "completed": 20,
-      "skipped": 57,
+      "skipped": 74,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 2
@@ -344,8 +344,8 @@
       "id": "vision.ocr",
       "title": "Распознавание меню",
       "review": true,
-      "completed": 18,
-      "skipped": 59,
+      "completed": 29,
+      "skipped": 65,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 0
@@ -354,8 +354,8 @@
       "id": "vision.missing",
       "title": "На втором экране не найдена кнопка",
       "review": true,
-      "completed": 18,
-      "skipped": 59,
+      "completed": 29,
+      "skipped": 65,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -364,8 +364,8 @@
       "id": "vision.contrast",
       "title": "Небольшой перепад яркости",
       "review": true,
-      "completed": 18,
-      "skipped": 59,
+      "completed": 29,
+      "skipped": 65,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -375,7 +375,7 @@
       "title": "Центр надписи не попадает в область нажатия",
       "review": true,
       "completed": 3,
-      "skipped": 74,
+      "skipped": 91,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -384,8 +384,8 @@
       "id": "explore.response",
       "title": "Не подтверждена реакция на нажатие",
       "review": true,
-      "completed": 18,
-      "skipped": 59,
+      "completed": 29,
+      "skipped": 65,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 2
@@ -394,8 +394,8 @@
       "id": "audit.semgrep",
       "title": "Подозрительная передача данных",
       "review": true,
-      "completed": 8,
-      "skipped": 69,
+      "completed": 14,
+      "skipped": 80,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -404,8 +404,8 @@
       "id": "audit.retire",
       "title": "Библиотека с известными уязвимостями",
       "review": true,
-      "completed": 8,
-      "skipped": 69,
+      "completed": 14,
+      "skipped": 80,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -414,18 +414,18 @@
       "id": "audit.webgl_guard",
       "title": "WebGL используется без проверки результата",
       "review": true,
-      "completed": 8,
-      "skipped": 69,
+      "completed": 14,
+      "skipped": 80,
       "timed_out": 0,
       "interrupted": 0,
-      "withFindings": 1
+      "withFindings": 5
     },
     {
       "id": "audit.network",
       "title": "Внешний адрес в коде игры",
       "review": true,
-      "completed": 8,
-      "skipped": 69,
+      "completed": 14,
+      "skipped": 80,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -434,8 +434,8 @@
       "id": "behavior.signin",
       "title": "Возможен обязательный сторонний вход",
       "review": true,
-      "completed": 8,
-      "skipped": 69,
+      "completed": 14,
+      "skipped": 80,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -444,18 +444,18 @@
       "id": "behavior.storage",
       "title": "Изменение сохранения при запуске",
       "review": true,
-      "completed": 4,
-      "skipped": 73,
+      "completed": 10,
+      "skipped": 84,
       "timed_out": 0,
       "interrupted": 0,
-      "withFindings": 2
+      "withFindings": 7
     },
     {
       "id": "behavior.pause",
       "title": "Пауза в фоне не подтверждена",
       "review": true,
-      "completed": 7,
-      "skipped": 70,
+      "completed": 13,
+      "skipped": 81,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -465,7 +465,7 @@
       "title": "Аудио остаётся активным в фоне",
       "review": true,
       "completed": 3,
-      "skipped": 74,
+      "skipped": 91,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -474,8 +474,8 @@
       "id": "behavior.rotation",
       "title": "Элемент ушёл за край после поворота",
       "review": true,
-      "completed": 8,
-      "skipped": 69,
+      "completed": 14,
+      "skipped": 80,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -484,8 +484,8 @@
       "id": "behavior.language",
       "title": "Язык меню отличается от языка SDK",
       "review": true,
-      "completed": 8,
-      "skipped": 69,
+      "completed": 14,
+      "skipped": 80,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -495,7 +495,7 @@
       "title": "GameplayAPI активен во время рекламы",
       "review": true,
       "completed": 3,
-      "skipped": 74,
+      "skipped": 91,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 1
@@ -505,7 +505,7 @@
       "title": "Обход меню",
       "review": true,
       "completed": 7,
-      "skipped": 70,
+      "skipped": 87,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 0
@@ -515,7 +515,7 @@
       "title": "Повтор прошлых путей",
       "review": true,
       "completed": 6,
-      "skipped": 71,
+      "skipped": 88,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 0
@@ -525,10 +525,320 @@
       "title": "Сравнение снимков",
       "review": true,
       "completed": 6,
-      "skipped": 71,
+      "skipped": 88,
       "timed_out": 0,
       "interrupted": 0,
       "withFindings": 0
+    },
+    {
+      "id": "publication.manifest",
+      "title": "Не удалось прочитать комплект",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.rating",
+      "title": "Возрастная маркировка",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.catalog",
+      "title": "Категории, теги и ключевые слова",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.locales",
+      "title": "Языки и локализации",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.title",
+      "title": "Длина поля «Название»",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.about",
+      "title": "Длина поля «Об игре»",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.howto",
+      "title": "Длина поля «Как играть»",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.seo",
+      "title": "Длина поля «Описание для SEO»",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.short",
+      "title": "Длина поля «Короткое описание»",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.case",
+      "title": "Регистр названия",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.wording",
+      "title": "Ссылки и формулировки в описании",
+      "review": true,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.language",
+      "title": "Язык описания",
+      "review": true,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.platforms",
+      "title": "Платформы и скриншоты",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.files",
+      "title": "Материал не найден",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.decode",
+      "title": "Файл не читается",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.icon",
+      "title": "Иконка · формат и размер",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.cover",
+      "title": "Обложка · формат и размер",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 3
+    },
+    {
+      "id": "publication.showcase",
+      "title": "Обложка для витрины · формат и размер",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.screens",
+      "title": "Параметры скриншота",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.duplicates",
+      "title": "Похожие скриншоты",
+      "review": true,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.quality",
+      "title": "Резкость и чёрные полосы",
+      "review": true,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.video",
+      "title": "Видео геймплея",
+      "review": false,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.motion",
+      "title": "Тёмные и неподвижные кадры",
+      "review": true,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "publication.ocr",
+      "title": "Контакты на изображении",
+      "review": true,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 0
+    },
+    {
+      "id": "publication.similarity",
+      "title": "Сходство с кадром игры",
+      "review": true,
+      "completed": 7,
+      "skipped": 87,
+      "timed_out": 0,
+      "interrupted": 0,
+      "withFindings": 1
+    },
+    {
+      "id": "context.storage",
+      "title": "Запись прогресса · гипотеза ИИ",
+      "review": true,
+      "completed": 5,
+      "skipped": 88,
+      "timed_out": 0,
+      "interrupted": 1,
+      "withFindings": 0
+    },
+    {
+      "id": "context.redirect",
+      "title": "Переход на другой сайт · гипотеза ИИ",
+      "review": true,
+      "completed": 5,
+      "skipped": 88,
+      "timed_out": 0,
+      "interrupted": 1,
+      "withFindings": 4
+    },
+    {
+      "id": "context.login",
+      "title": "Сторонний вход · гипотеза ИИ",
+      "review": true,
+      "completed": 5,
+      "skipped": 88,
+      "timed_out": 0,
+      "interrupted": 1,
+      "withFindings": 4
+    },
+    {
+      "id": "context.webgl",
+      "title": "Обработка WebGL · гипотеза ИИ",
+      "review": true,
+      "completed": 5,
+      "skipped": 88,
+      "timed_out": 0,
+      "interrupted": 1,
+      "withFindings": 4
+    },
+    {
+      "id": "context.ads",
+      "title": "Реклама и пауза · гипотеза ИИ",
+      "review": true,
+      "completed": 5,
+      "skipped": 88,
+      "timed_out": 0,
+      "interrupted": 1,
+      "withFindings": 0
+    },
+    {
+      "id": "context.audio",
+      "title": "Фоновый звук · гипотеза ИИ",
+      "review": true,
+      "completed": 5,
+      "skipped": 88,
+      "timed_out": 0,
+      "interrupted": 1,
+      "withFindings": 3
     }
   ],
   "suites": [
@@ -537,20 +847,26 @@
       "label": "Основная серия и мутации",
       "metrics": {
         "key": "base",
-        "startedAt": "2026-12-12T22:34:29.150371+00:00",
-        "elapsedMs": 138844,
+        "startedAt": "2026-12-13T07:37:44.134625+00:00",
+        "elapsedMs": 164891,
         "exitCode": 0,
-        "samples": 632,
+        "samples": 742,
         "peakProcesses": 7,
-        "peakRssMiB": 515.5,
-        "cpuSeconds": 85.92,
-        "meanCores": 0.62,
+        "peakRssMiB": 646.9,
+        "cpuSeconds": 129.5,
+        "meanCores": 0.79,
         "platform": "Windows",
         "logicalCPUs": 12,
         "ramMiB": 7564,
         "psutil": "7.2.2",
         "node": "v24.24.0",
-        "intervalMs": 200
+        "intervalMs": 200,
+        "concurrentWrites": {
+          "paths-guard.json": {
+            "other": "paths",
+            "hash": "fdd97b19da5b723dbb010a106a9f43cbe5eea2a5eda5af5249276f0d43ff0757"
+          }
+        }
       },
       "totals": {
         "runs": 27,
@@ -574,20 +890,20 @@
           "timed_out": 2,
           "interrupted": 0
         },
-        "durationMs": 134143,
-        "queueMs": 13003,
-        "p50Ms": 5625,
-        "p95Ms": 5810
+        "durationMs": 159425,
+        "queueMs": 15883,
+        "p50Ms": 6607,
+        "p95Ms": 7029
       },
       "rows": [
         {
           "name": "01-good",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "74ac7c43-948f-4cb1-bfb9-12152fb0655e",
+          "runId": "c921d4a4-bf40-469c-bfd9-6346e8c7ed81",
           "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155",
-          "durationMs": 5703,
-          "queueMs": 5,
+          "durationMs": 6724,
+          "queueMs": 25,
           "expected": [],
           "live": [],
           "manual": [],
@@ -615,16 +931,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "02-no-index",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "2456f159-efef-42fc-9d3f-01db19ab2f0c",
+          "runId": "5be5d77d-fc6f-4980-865a-c6a7ffa2505b",
           "sha256": "38ce3c967ac09debce5b0d3bf2db06d94af643d27b3e2baa50543e06560e8e4a",
-          "durationMs": 1018,
-          "queueMs": 5671,
+          "durationMs": 1635,
+          "queueMs": 6681,
           "expected": [
             "archive.root_index"
           ],
@@ -656,16 +973,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "03-missing",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "21120f78-4293-4b1a-85df-194c3c085059",
+          "runId": "74142b46-5c20-40ef-9300-2808b72916cd",
           "sha256": "d469199253ad5b2e3d4f140eb664fcf233e0586a3d1c5e5d00413bc876422950",
-          "durationMs": 5662,
-          "queueMs": 6678,
+          "durationMs": 6684,
+          "queueMs": 8305,
           "expected": [
             "resource.http"
           ],
@@ -697,16 +1015,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "04-throw",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "30e4f142-51a6-45eb-8892-a004706d31b9",
+          "runId": "7d57cc62-c8dc-4dc7-be26-d5055a6594bc",
           "sha256": "3993a733f7bb9a2ec460c27002cf15f250344818d42e1e334ccf7f9f90e8d856",
-          "durationMs": 5608,
-          "queueMs": 9,
+          "durationMs": 6587,
+          "queueMs": 14,
           "expected": [
             "js.uncaught"
           ],
@@ -738,16 +1057,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "05-sdk-order",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "1fa6df6e-b042-4c0e-9b6a-1f7415819068",
+          "runId": "bdd07c9b-fa77-4fc9-be8f-50c4c0808606",
           "sha256": "4e0b4f6b1966e4c974b87ace948c25dfd2215d104c53305b43ec245c243effcb",
-          "durationMs": 5615,
-          "queueMs": 3,
+          "durationMs": 6692,
+          "queueMs": 15,
           "expected": [
             "sdk.init_order"
           ],
@@ -779,16 +1099,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "06-promise",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "874af8c5-1b7e-4a0a-8487-2677cd56534e",
+          "runId": "5a6d89c8-0bac-4a96-9880-57cb4d5fae50",
           "sha256": "0ccfae367adbe6c60875505c04be1e48df8ffdf67ece3fc0b57d3211c6d08bb6",
-          "durationMs": 5628,
-          "queueMs": 4,
+          "durationMs": 6607,
+          "queueMs": 5,
           "expected": [
             "js.unhandled_rejection"
           ],
@@ -820,16 +1141,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "07-no-ready",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "f569919c-f7a5-43cd-b55f-9d55e554c37b",
+          "runId": "9a1d208b-354c-4b20-9944-90b288abddbc",
           "sha256": "c8f61864b0bd7cecf95e637fc68c0d2c1de8795fbaeeaad0e7c1002fe1ae3f05",
-          "durationMs": 5668,
-          "queueMs": 4,
+          "durationMs": 6555,
+          "queueMs": 7,
           "expected": [],
           "live": [],
           "manual": [],
@@ -857,16 +1179,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "08-case",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "f83f6ab7-4984-483a-982d-403d108e9cb7",
+          "runId": "abe15dc0-628a-47c6-9fd9-5de40978609e",
           "sha256": "e9827dc5119c8ea49c07f5f72e7ea1a8e341a09b0aee32c1cef9c18866fddbdc",
-          "durationMs": 5798,
-          "queueMs": 10,
+          "durationMs": 6576,
+          "queueMs": 4,
           "expected": [
             "resource.http"
           ],
@@ -898,16 +1221,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "09-two-names",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "aaeef2a4-a38d-4689-b937-d987ec819102",
+          "runId": "03a2506c-967f-4092-b4d1-b579e254cadf",
           "sha256": "b7c936bfa2193ab97b994c82d4efe0c461f9a93308f530202721d6036e7ebe5c",
-          "durationMs": 5710,
-          "queueMs": 5,
+          "durationMs": 6673,
+          "queueMs": 4,
           "expected": [
             "archive.name",
             "archive.name"
@@ -941,16 +1265,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "10-duplicates",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "494f076b-f678-4938-b2d9-08f3c9f4963f",
+          "runId": "44516381-95b3-4cd5-8851-b735c56c99d4",
           "sha256": "e9e1f7643e17d11f6e248cb9f483673d2087f4318da893dcc9ddf6dcefdab592",
-          "durationMs": 5608,
-          "queueMs": 6,
+          "durationMs": 6624,
+          "queueMs": 4,
           "expected": [
             "js.uncaught"
           ],
@@ -982,16 +1307,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "11-handled",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "07561c8e-2ffd-4df6-a5fa-5dc72fb37ac0",
+          "runId": "53cd38df-f90f-4b7c-ad7e-1be398d9f8dd",
           "sha256": "8ccabf0b2f51767c035906876c7e490d81dbfd206a11052a65373fb71165551e",
-          "durationMs": 5661,
-          "queueMs": 4,
+          "durationMs": 6645,
+          "queueMs": 5,
           "expected": [],
           "live": [],
           "manual": [],
@@ -1019,16 +1345,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "12-after-click",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "c6fa5456-0509-4e68-91d7-da908673fb01",
+          "runId": "be136b57-293a-4985-a853-9bd56955d062",
           "sha256": "0be7ea9fd2b9a8e47a52767db9297ad3154a646aece8975890427919aed52224",
-          "durationMs": 5637,
-          "queueMs": 11,
+          "durationMs": 6569,
+          "queueMs": 5,
           "expected": [],
           "live": [],
           "manual": [],
@@ -1056,16 +1383,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "v1",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "81888c57-2517-45ab-bb6d-0ef1d942005b",
+          "runId": "789517c9-70b3-4efd-a17c-105d1fb7651d",
           "sha256": "728d9b2c89e90a13b18bcb09bfe435ab15a54268ab3e16cdc79d1c1f8c027780",
-          "durationMs": 5620,
-          "queueMs": 11,
+          "durationMs": 6490,
+          "queueMs": 5,
           "expected": [
             "resource.http",
             "js.uncaught"
@@ -1099,16 +1427,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "v2",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "dcc92e48-629a-4ad7-bf6e-8edd90c39c53",
+          "runId": "52a0b448-0aa5-4932-8a0d-28442f16810d",
           "sha256": "837b46fa6b5ee736e8ac7833a1178e4858090948c71e2f0830c35e7214015a4d",
-          "durationMs": 5548,
-          "queueMs": 4,
+          "durationMs": 6674,
+          "queueMs": 6,
           "expected": [
             "js.uncaught",
             "js.unhandled_rejection"
@@ -1147,16 +1476,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "v3",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "fa6c920c-5fc4-4404-aa13-ca3db1d9d478",
+          "runId": "ee380322-2fd7-4050-88e9-cf990a6b6fe6",
           "sha256": "38ce3c967ac09debce5b0d3bf2db06d94af643d27b3e2baa50543e06560e8e4a",
-          "durationMs": 1005,
-          "queueMs": 11,
+          "durationMs": 1848,
+          "queueMs": 5,
           "expected": [
             "archive.root_index"
           ],
@@ -1197,16 +1527,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "v4",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "fb68eaab-5596-43e1-855b-c6fc4095d2ff",
+          "runId": "b725ae5b-a790-422c-b0da-721b3a9b524f",
           "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155",
-          "durationMs": 5681,
-          "queueMs": 5,
+          "durationMs": 6584,
+          "queueMs": 7,
           "expected": [],
           "live": [],
           "manual": [],
@@ -1247,16 +1578,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "v5",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "8eaca426-d820-4506-8c39-7ced27b15791",
+          "runId": "d827ce34-9acf-4468-a05e-bb74b77ee8f3",
           "sha256": "e9827dc5119c8ea49c07f5f72e7ea1a8e341a09b0aee32c1cef9c18866fddbdc",
-          "durationMs": 5567,
-          "queueMs": 4,
+          "durationMs": 6637,
+          "queueMs": 5,
           "expected": [
             "resource.http"
           ],
@@ -1290,16 +1622,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "v5-repeat",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "238555ff-9d9b-4d50-87d3-7a688963ed6c",
+          "runId": "cd15c522-f895-4ec0-863c-fcee559d41a6",
           "sha256": "e9827dc5119c8ea49c07f5f72e7ea1a8e341a09b0aee32c1cef9c18866fddbdc",
-          "durationMs": 5810,
-          "queueMs": 10,
+          "durationMs": 7029,
+          "queueMs": 12,
           "expected": [
             "resource.http"
           ],
@@ -1331,15 +1664,16 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "v5-independent",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "3bf4ec0d-9b01-409a-bf2f-648d2e2051d9",
+          "runId": "3c566c81-b412-44f5-a7ed-b8ea97b8c86a",
           "sha256": "e9827dc5119c8ea49c07f5f72e7ea1a8e341a09b0aee32c1cef9c18866fddbdc",
-          "durationMs": 5731,
+          "durationMs": 6859,
           "queueMs": 4,
           "expected": [
             "resource.http"
@@ -1372,16 +1706,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "click",
           "scope": "start",
           "profile": "fixture-adapter",
-          "runId": "6d6eb1f3-183f-4320-b898-2a1c2fa876c6",
+          "runId": "5482d611-5c0d-426d-8c39-b0dbb60fdb9c",
           "sha256": "0be7ea9fd2b9a8e47a52767db9297ad3154a646aece8975890427919aed52224",
-          "durationMs": 5830,
-          "queueMs": 4,
+          "durationMs": 7110,
+          "queueMs": 5,
           "expected": [
             "js.uncaught"
           ],
@@ -1413,16 +1748,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "no-sdk",
           "scope": "menu",
           "profile": "trusted",
-          "runId": "a54e68c4-ceae-4000-a1b6-aa4b7886267e",
+          "runId": "38293b64-1c16-42d4-9ab2-bea8ffb885e9",
           "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155",
-          "durationMs": 5613,
-          "queueMs": 10,
+          "durationMs": 6640,
+          "queueMs": 6,
           "expected": [],
           "live": [],
           "manual": [],
@@ -1450,16 +1786,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "no-av",
           "scope": "menu",
           "profile": "local",
-          "runId": "17d42043-d293-45e8-8717-232267bb447d",
+          "runId": "4ec3e06c-7ea3-4b2f-83f8-12a765c002b5",
           "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155",
-          "durationMs": 1023,
-          "queueMs": 5,
+          "durationMs": 1534,
+          "queueMs": 9,
           "expected": [],
           "live": [],
           "manual": [],
@@ -1487,16 +1824,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "blocked",
           "scope": "menu",
           "profile": "trusted",
-          "runId": "68ff43ab-ec11-49f8-a10f-453ac467fc84",
-          "sha256": "369559c513b9cee1338eaa576f2b12bc7ca3bf6a07623569e6092e7a029be6f4",
-          "durationMs": 5436,
-          "queueMs": 5,
+          "runId": "0b49bde5-85d0-4ead-a853-619f1c89ea3d",
+          "sha256": "574f9552b5e6879b03398b53b6b8287e3b0989646de418bf3a1eb052f615cfa5",
+          "durationMs": 6281,
+          "queueMs": 7,
           "expected": [],
           "live": [],
           "manual": [
@@ -1526,16 +1864,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "mutation-a",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "8a38e1dc-bb4c-4759-bb5c-76475cb16c85",
-          "sha256": "fefabe6d45d6c8f1052c4960c5964e92e9840bccc1b0c7e81cefee44483afc4f",
-          "durationMs": 5610,
-          "queueMs": 4,
+          "runId": "5e146bfd-ff61-4e39-99d3-201aa8c51e54",
+          "sha256": "2e85e7f6492cf80aa3a98e1123f257ae2459f00a2572457ae40ab1461f75f1e3",
+          "durationMs": 6577,
+          "queueMs": 5,
           "expected": [
             "resource.http",
             "js.uncaught"
@@ -1569,16 +1908,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "mutation-b",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "49f6af7b-0cd0-4e4e-ae78-b2bf4e1acb18",
-          "sha256": "56362d1e4df640016618b9f2e35d3da729ab805fecbad51011d9d1c8bd9530ee",
-          "durationMs": 5717,
-          "queueMs": 4,
+          "runId": "3803ce69-607b-44e3-8aef-2075f8477304",
+          "sha256": "d18f05ff463cb360d3f7578e0a2348d9e047a603db66fc7d394eaa90cb21a627",
+          "durationMs": 6591,
+          "queueMs": 5,
           "expected": [
             "js.uncaught"
           ],
@@ -1615,16 +1955,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "mutation-c",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "b4bef1b7-0a3a-4e60-a5a9-3ff882b16f6e",
+          "runId": "e8a1fdce-cd28-4626-8b17-02bcdc68b623",
           "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155",
-          "durationMs": 5625,
-          "queueMs": 4,
+          "durationMs": 6614,
+          "queueMs": 6,
           "expected": [],
           "live": [],
           "manual": [],
@@ -1657,16 +1998,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "recovered",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "e72544ab-33d6-4e91-9341-95e6a9d5cc80",
+          "runId": "8d767eb5-0b6a-42b6-a0ba-f19cf371830d",
           "sha256": "38ce3c967ac09debce5b0d3bf2db06d94af643d27b3e2baa50543e06560e8e4a",
-          "durationMs": 1011,
-          "queueMs": 508,
+          "durationMs": 1386,
+          "queueMs": 722,
           "expected": [
             "archive.root_index"
           ],
@@ -1698,7 +2040,8 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         }
       ]
     },
@@ -1707,14 +2050,14 @@
       "label": "Код и вёрстка",
       "metrics": {
         "key": "audit",
-        "startedAt": "2026-12-12T22:36:48.136842+00:00",
-        "elapsedMs": 47281,
+        "startedAt": "2026-12-13T07:23:05.653318+00:00",
+        "elapsedMs": 50859,
         "exitCode": 0,
-        "samples": 215,
+        "samples": 229,
         "peakProcesses": 7,
-        "peakRssMiB": 501,
-        "cpuSeconds": 27.7,
-        "meanCores": 0.59,
+        "peakRssMiB": 585.6,
+        "cpuSeconds": 32.27,
+        "meanCores": 0.63,
         "platform": "Windows",
         "logicalCPUs": 12,
         "ramMiB": 7564,
@@ -1744,19 +2087,19 @@
           "timed_out": 1,
           "interrupted": 0
         },
-        "durationMs": 45291,
-        "queueMs": 60,
-        "p50Ms": 5570,
-        "p95Ms": 6271
+        "durationMs": 48384,
+        "queueMs": 35,
+        "p50Ms": 5879,
+        "p95Ms": 6656
       },
       "rows": [
         {
           "name": "audit1",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "bd3a8ac0-06b4-402a-8d57-5bcc41359b8e",
+          "runId": "726e0fb5-25ac-485a-a05a-7d6379a36b6c",
           "sha256": "3ada4be923e51c885c081fa61174807806cce58ada74c40d7cae2975ba6b7a2f",
-          "durationMs": 5553,
+          "durationMs": 6606,
           "queueMs": 5,
           "expected": [
             "html.duplicate_id",
@@ -1793,16 +2136,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "audit2",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "22289a90-8978-4088-a7db-7876a6cfd1a5",
+          "runId": "dd142e3a-9fe1-4b68-b3de-0552e8431eea",
           "sha256": "a7132768bde9d823dc2ef27a633867661652ba7f425a8e60f9e80ca29e34997e",
-          "durationMs": 5545,
-          "queueMs": 11,
+          "durationMs": 5510,
+          "queueMs": 4,
           "expected": [
             "layout.clipped"
           ],
@@ -1845,16 +2189,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "audit3",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "776a33f1-349a-4790-8d44-468a27c3d6b3",
+          "runId": "8c441c9c-3102-43c2-afb0-bf600847ecd1",
           "sha256": "7245bb75039574ef965031e077d1c2bc793e60924a39ac413dd6e8b2588be423",
-          "durationMs": 5573,
-          "queueMs": 10,
+          "durationMs": 5809,
+          "queueMs": 4,
           "expected": [],
           "live": [],
           "manual": [],
@@ -1887,15 +2232,16 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "audit4",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "81c91b2a-0059-45c2-9f74-ba8d41405452",
+          "runId": "440ac2c2-971b-4ec7-bd15-e7b46bf7bda4",
           "sha256": "cd6f5b61f186e03599463621d9dd735af4ae30a0abb46091d1443362ff7c1cbc",
-          "durationMs": 5570,
+          "durationMs": 5834,
           "queueMs": 4,
           "expected": [
             "layout.covered"
@@ -1930,16 +2276,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "audit-code",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "4b53be29-34ef-4571-982a-c492d0b50bff",
+          "runId": "e4a03480-a616-48db-9e35-425ada6ba6fe",
           "sha256": "ea62aff864814ef0894ab39bb3f0d99753a39251dffba92a4acd0adf571d6db7",
-          "durationMs": 5555,
-          "queueMs": 9,
+          "durationMs": 6072,
+          "queueMs": 4,
           "expected": [
             "html.sdk_url"
           ],
@@ -1976,16 +2323,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "audit-scroll",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "7ea6c472-128d-4240-88f4-f8c426b7c640",
+          "runId": "7987d112-2dfb-4fc2-be47-74a12cd6da41",
           "sha256": "add7ea213588ddc89645defa6f811e887711db77f37714314de1bb5a342aa839",
-          "durationMs": 5604,
-          "queueMs": 11,
+          "durationMs": 5879,
+          "queueMs": 6,
           "expected": [
             "layout.scroll"
           ],
@@ -2017,16 +2365,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "audit-canvas",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "0d621bd0-cbfb-452f-b6b6-bd138288d8d7",
+          "runId": "b7ac96b8-c727-4f10-ae55-fb0d9560e08c",
           "sha256": "ada10bc0a9723d8780aaec09e06e8ee30ec3f9a19f7093491b8511995bcb0262",
-          "durationMs": 6271,
-          "queueMs": 5,
+          "durationMs": 6656,
+          "queueMs": 4,
           "expected": [],
           "live": [],
           "manual": [
@@ -2062,16 +2411,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "audit-partial",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "0c188100-4b16-4c9b-8f55-42f6ddb3f84a",
+          "runId": "9ca636b7-86bb-420a-bfb5-27cfa2e74d37",
           "sha256": "a959f7e2fb67486c162f85f8b442250cd4f8181edca12390fefd06f0a91b3759",
-          "durationMs": 5620,
-          "queueMs": 5,
+          "durationMs": 6018,
+          "queueMs": 4,
           "expected": [
             "js.uncaught"
           ],
@@ -2108,7 +2458,8 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         }
       ]
     },
@@ -2117,14 +2468,14 @@
       "label": "Canvas и WebGL",
       "metrics": {
         "key": "graphics",
-        "startedAt": "2026-12-12T22:37:35.474723+00:00",
-        "elapsedMs": 104891,
+        "startedAt": "2026-12-13T07:23:56.587196+00:00",
+        "elapsedMs": 115157,
         "exitCode": 0,
-        "samples": 472,
+        "samples": 508,
         "peakProcesses": 7,
-        "peakRssMiB": 764.7,
-        "cpuSeconds": 211.34,
-        "meanCores": 2.01,
+        "peakRssMiB": 825.4,
+        "cpuSeconds": 203.89,
+        "meanCores": 1.77,
         "platform": "Windows",
         "logicalCPUs": 12,
         "ramMiB": 7564,
@@ -2154,20 +2505,20 @@
           "timed_out": 0,
           "interrupted": 0
         },
-        "durationMs": 102108,
-        "queueMs": 82,
-        "p50Ms": 6587,
-        "p95Ms": 9748
+        "durationMs": 112345,
+        "queueMs": 190,
+        "p50Ms": 7086,
+        "p95Ms": 11766
       },
       "rows": [
         {
           "name": "canvas-good",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "53660512-d631-4e90-8ba2-5d55624e7b06",
+          "runId": "958ee28e-1d52-443d-89c0-f0c0ebf30081",
           "sha256": "65bfac63802a02c2aef1bd069cabbd13201184812129974e4066ef641ee7eb9c",
-          "durationMs": 6643,
-          "queueMs": 6,
+          "durationMs": 8037,
+          "queueMs": 7,
           "expected": [],
           "live": [],
           "manual": [],
@@ -2195,15 +2546,16 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "webgl-good",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "fd85df6c-f3d1-44c2-8429-aa6e910ff38f",
+          "runId": "30bb2006-7d91-4dca-aefd-de2962146a57",
           "sha256": "83207430af802211b06938422dcee7c923c6a6bced965cbd0fedd13f2bc5af99",
-          "durationMs": 9748,
+          "durationMs": 9835,
           "queueMs": 5,
           "expected": [],
           "live": [],
@@ -2234,16 +2586,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "canvas-text-overflow",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "0ff7ea65-b980-483c-ad09-f8380c5e7caa",
+          "runId": "21eece90-7878-4743-b5cf-9dcef5c2b8a7",
           "sha256": "d04cc6e7d3a1d0444d2c85ef4c0909108247b162d0da7b5650b971259df89c65",
-          "durationMs": 6254,
-          "queueMs": 4,
+          "durationMs": 6715,
+          "queueMs": 12,
           "expected": [],
           "live": [],
           "manual": [
@@ -2273,16 +2626,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "canvas-fixed",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "4d00adad-1a13-455a-a9df-d77816aababe",
+          "runId": "2e009bc8-11d7-43a8-ae19-499d7d044d77",
           "sha256": "68aceff78cf7b7a6cd8173229cd0823578d70683f8c0f877271c52d2757fe364",
-          "durationMs": 6628,
-          "queueMs": 4,
+          "durationMs": 6906,
+          "queueMs": 36,
           "expected": [],
           "live": [],
           "manual": [],
@@ -2310,16 +2664,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "webgl-context-lost",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "af7fff7c-44be-4691-9c0e-7b021b89a48d",
+          "runId": "1df14ffd-b453-4bff-b83e-cef576fbb5d3",
           "sha256": "2ad8b668f4f2d4281a5847b57dbc1320e19ac71186f8d96bc8780fb1bafba737",
-          "durationMs": 8975,
-          "queueMs": 10,
+          "durationMs": 10017,
+          "queueMs": 12,
           "expected": [
             "webgl.context_lost"
           ],
@@ -2353,16 +2708,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "webgl-fixed",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "7dde8ff8-c839-48ae-82eb-05598aaef979",
+          "runId": "ebf95627-6122-4a76-99b1-660693bedc60",
           "sha256": "5e0fe9dfb4a47c192a5e54cb5631c32993a59ff4f30880345f627724b5ec3506",
-          "durationMs": 9299,
-          "queueMs": 11,
+          "durationMs": 10466,
+          "queueMs": 14,
           "expected": [],
           "live": [],
           "manual": [
@@ -2397,16 +2753,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "canvas-clipped",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "c91c2586-f33c-473a-abc5-6dbf55c03c70",
+          "runId": "f47c86c4-0afc-4d7e-8621-0329512ab2fd",
           "sha256": "1cfd0c7580db3ef2d2416f81e4a3c8aa8e29f56ab1e3b0a240237d08c6377c84",
-          "durationMs": 6322,
-          "queueMs": 5,
+          "durationMs": 6808,
+          "queueMs": 12,
           "expected": [
             "canvas.clipped"
           ],
@@ -2438,16 +2795,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "canvas-overlay",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "259bbec9-1010-4f1a-8dd0-e28a40183257",
+          "runId": "112e0937-1f7c-403e-a157-1e2952dc144a",
           "sha256": "ea57b4d3442451d1d849e30fc91f511ba54b9f1bff966ff059020e3d6e72ea94",
-          "durationMs": 6581,
-          "queueMs": 5,
+          "durationMs": 7086,
+          "queueMs": 4,
           "expected": [],
           "live": [],
           "manual": [
@@ -2477,15 +2835,16 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "canvas-blank",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "986bf681-e2dc-49d0-8a4a-79e04b6f080a",
+          "runId": "699c2116-a55d-4377-b46e-48d1e25a3a79",
           "sha256": "860afaff01720349643606781063f89f52f1f47357ae635578dcd14e8597f7ed",
-          "durationMs": 6546,
+          "durationMs": 6492,
           "queueMs": 4,
           "expected": [],
           "live": [],
@@ -2516,16 +2875,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "canvas-hidden",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "0618de29-ea9a-485c-a043-a1dd8c51f01c",
+          "runId": "0650e392-0f5c-4a8e-baab-78fe820e9549",
           "sha256": "f1fb6b9909be500080a5fcef9e4d347b84f4ee0ffea553a0b4513ccf796001bc",
-          "durationMs": 6411,
-          "queueMs": 4,
+          "durationMs": 6587,
+          "queueMs": 15,
           "expected": [],
           "live": [],
           "manual": [
@@ -2555,16 +2915,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "canvas-aspect",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "08246db2-5e50-46ed-892f-593fd2e73f12",
+          "runId": "61de6a90-5e6d-4143-81e1-2cba21cf2d51",
           "sha256": "51a045a20bc69866c0e590a36e2b656f170bde93ac9898b80e1c4431711503d7",
-          "durationMs": 6614,
-          "queueMs": 4,
+          "durationMs": 6907,
+          "queueMs": 18,
           "expected": [],
           "live": [],
           "manual": [
@@ -2594,16 +2955,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "canvas-animation",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "70963b3b-8b82-4246-ac2f-62c6f2205331",
+          "runId": "666f9d1e-1f55-4218-99f2-194f0b4981a5",
           "sha256": "f10cbc42f7e7c89ae00deebbc79883f2468f4c6fc4030630439cc88640dd0805",
-          "durationMs": 6587,
-          "queueMs": 11,
+          "durationMs": 7211,
+          "queueMs": 18,
           "expected": [],
           "live": [],
           "manual": [],
@@ -2631,16 +2993,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "webgl-overlay",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "6b7079d4-ee2b-41a2-83d3-30b502b14029",
+          "runId": "05622a32-d052-4c03-a8ef-f6ac49b961d3",
           "sha256": "072ec9a1e30ccd191bddfb9e3674edd88aabc6d8f19544a139178d9d62b0b57d",
-          "durationMs": 9136,
-          "queueMs": 5,
+          "durationMs": 11766,
+          "queueMs": 19,
           "expected": [],
           "live": [],
           "manual": [
@@ -2671,16 +3034,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "canvas-returned",
           "scope": "menu",
           "profile": "fixture-adapter",
-          "runId": "8bc486e3-914c-479d-b65d-b5e8124e9085",
+          "runId": "9196803d-6bbe-4f2b-8182-da988650d7f6",
           "sha256": "d04cc6e7d3a1d0444d2c85ef4c0909108247b162d0da7b5650b971259df89c65",
-          "durationMs": 6364,
-          "queueMs": 4,
+          "durationMs": 7512,
+          "queueMs": 14,
           "expected": [],
           "live": [],
           "manual": [
@@ -2710,7 +3074,8 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         }
       ]
     },
@@ -2719,14 +3084,14 @@
       "label": "Поиск кнопок и OCR",
       "metrics": {
         "key": "explore",
-        "startedAt": "2026-12-12T22:39:20.404927+00:00",
-        "elapsedMs": 135703,
+        "startedAt": "2026-12-13T07:27:48.500586+00:00",
+        "elapsedMs": 188094,
         "exitCode": 0,
-        "samples": 610,
+        "samples": 813,
         "peakProcesses": 7,
-        "peakRssMiB": 956.7,
-        "cpuSeconds": 431.06,
-        "meanCores": 3.18,
+        "peakRssMiB": 969.4,
+        "cpuSeconds": 670.92,
+        "meanCores": 3.57,
         "platform": "Windows",
         "logicalCPUs": 12,
         "ramMiB": 7564,
@@ -2756,20 +3121,20 @@
           "timed_out": 0,
           "interrupted": 0
         },
-        "durationMs": 133732,
-        "queueMs": 62,
-        "p50Ms": 10277,
-        "p95Ms": 21116
+        "durationMs": 185504,
+        "queueMs": 59,
+        "p50Ms": 13492,
+        "p95Ms": 32848
       },
       "rows": [
         {
           "name": "explore-broken",
           "scope": "explore",
           "profile": "fixture-adapter",
-          "runId": "5954f602-1cad-48ae-aaad-13005e1e74c3",
+          "runId": "a2c3e6d8-faaa-4824-ae10-dea35e4c8e45",
           "sha256": "1f0e50fec9d169be706f0a2e45919ab276c54adeb60c6ebb46eb4f912dbd97b1",
-          "durationMs": 17586,
-          "queueMs": 4,
+          "durationMs": 27459,
+          "queueMs": 8,
           "expected": [],
           "live": [],
           "manual": [
@@ -2801,16 +3166,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "explore-fixed",
           "scope": "explore",
           "profile": "fixture-adapter",
-          "runId": "6490dfb3-1921-4a2f-8eb0-f3177aa899bd",
+          "runId": "d68443bf-d346-45b8-a9ea-5f3379b50ca3",
           "sha256": "04a9d3452b9f502bc51d2439a0c4187870f1e68fe2e706f0b0c719e0e3e95ba5",
-          "durationMs": 20820,
-          "queueMs": 4,
+          "durationMs": 32848,
+          "queueMs": 6,
           "expected": [],
           "live": [],
           "manual": [
@@ -2840,16 +3206,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "explore-webgl-good",
           "scope": "explore",
           "profile": "fixture-adapter",
-          "runId": "8a176b0d-c6fb-4490-a5f0-440e24004a88",
+          "runId": "2f6cfe20-d657-4212-b6c6-f77b70842d84",
           "sha256": "83207430af802211b06938422dcee7c923c6a6bced965cbd0fedd13f2bc5af99",
-          "durationMs": 21116,
-          "queueMs": 4,
+          "durationMs": 32034,
+          "queueMs": 6,
           "expected": [],
           "live": [],
           "manual": [
@@ -2879,16 +3246,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "explore-canvas-good",
           "scope": "explore",
           "profile": "fixture-adapter",
-          "runId": "b596301d-7427-42a7-b439-bd3c86a0f7e2",
+          "runId": "945a5989-6da8-4286-9bbd-1b7c3183ca28",
           "sha256": "65bfac63802a02c2aef1bd069cabbd13201184812129974e4066ef641ee7eb9c",
-          "durationMs": 15784,
-          "queueMs": 10,
+          "durationMs": 19611,
+          "queueMs": 5,
           "expected": [],
           "live": [],
           "manual": [],
@@ -2916,16 +3284,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "explore-pixi",
           "scope": "explore",
           "profile": "fixture-adapter",
-          "runId": "fa1ae2d0-6a73-45a6-92e2-3d470f40fb4d",
+          "runId": "fc20b019-7c29-4b4c-bf65-b1d8c14864ca",
           "sha256": "04d4eb3d525391d082913cb107a44e875aec2f5723600241031b7604efc16ae2",
-          "durationMs": 13658,
-          "queueMs": 10,
+          "durationMs": 16937,
+          "queueMs": 6,
           "expected": [],
           "live": [],
           "manual": [
@@ -2955,16 +3324,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "explore-idle",
           "scope": "explore",
           "profile": "fixture-adapter",
-          "runId": "8db04199-a85f-4d46-b9e0-35c17a8ccf35",
+          "runId": "361240e3-a505-4c72-b0ea-b547710cdf3f",
           "sha256": "f470a4e336d1a3b8e4096ad11cefd05abf0ed484e1ee5905927384756192df1f",
-          "durationMs": 10118,
-          "queueMs": 4,
+          "durationMs": 12055,
+          "queueMs": 5,
           "expected": [],
           "live": [],
           "manual": [
@@ -2995,15 +3365,16 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "explore-error",
           "scope": "explore",
           "profile": "fixture-adapter",
-          "runId": "b7027271-5025-4058-b649-11bc93898e72",
+          "runId": "9faefeb4-b201-4c44-b860-bdd54a905474",
           "sha256": "e649983ca54d76ea1890ccd078140af3ce8ea6c03681645b99da388202c95870",
-          "durationMs": 10019,
+          "durationMs": 11774,
           "queueMs": 5,
           "expected": [
             "js.uncaught"
@@ -3036,16 +3407,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "explore-contrast",
           "scope": "explore",
           "profile": "fixture-adapter",
-          "runId": "b048c3f7-d641-4abb-938d-75615b8caa58",
+          "runId": "33e25188-ab8f-4fa6-a97c-7e660b2bb379",
           "sha256": "0e18eaf6d62a5d286fbac5b261f1c0b7a09f74c77d779bc72c86db4888ed9d77",
-          "durationMs": 10277,
-          "queueMs": 5,
+          "durationMs": 13492,
+          "queueMs": 4,
           "expected": [],
           "live": [],
           "manual": [
@@ -3078,15 +3450,16 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "explore-unsafe",
           "scope": "explore",
           "profile": "fixture-adapter",
-          "runId": "8ab48974-bb75-492c-beeb-8d96442a95a4",
+          "runId": "e8695992-20a1-42dd-92d6-aecddbad209a",
           "sha256": "f5427d3b7037d38bcf4eebe68811c007a353f81a9a64e60b2739d77664a72f10",
-          "durationMs": 7316,
+          "durationMs": 10583,
           "queueMs": 6,
           "expected": [],
           "live": [],
@@ -3115,16 +3488,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "explore-ambiguous",
           "scope": "explore",
           "profile": "fixture-adapter",
-          "runId": "628500bf-4b7f-4460-854d-00a1748d3f6f",
+          "runId": "7bfae177-b365-4090-a586-2df6fd04aa19",
           "sha256": "991dac9af4deb03e596ae9022c3e9dbad06e95abffe4c014282077b30ce7a819",
-          "durationMs": 7038,
-          "queueMs": 10,
+          "durationMs": 8711,
+          "queueMs": 8,
           "expected": [],
           "live": [],
           "manual": [],
@@ -3152,7 +3526,8 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         }
       ]
     },
@@ -3161,14 +3536,14 @@
       "label": "Поведение и код",
       "metrics": {
         "key": "behavior",
-        "startedAt": "2026-12-12T22:41:36.173436+00:00",
-        "elapsedMs": 118656,
+        "startedAt": "2026-12-13T07:30:56.812146+00:00",
+        "elapsedMs": 147703,
         "exitCode": 0,
-        "samples": 538,
+        "samples": 664,
         "peakProcesses": 8,
-        "peakRssMiB": 793.8,
-        "cpuSeconds": 81.94,
-        "meanCores": 0.69,
+        "peakRssMiB": 887.8,
+        "cpuSeconds": 127.44,
+        "meanCores": 0.86,
         "platform": "Windows",
         "logicalCPUs": 12,
         "ramMiB": 7564,
@@ -3198,20 +3573,20 @@
           "timed_out": 0,
           "interrupted": 0
         },
-        "durationMs": 117127,
-        "queueMs": 49,
-        "p50Ms": 14595,
-        "p95Ms": 16244
+        "durationMs": 145543,
+        "queueMs": 41,
+        "p50Ms": 18166,
+        "p95Ms": 20660
       },
       "rows": [
         {
           "name": "behavior-code",
           "scope": "behavior",
           "profile": "fixture-adapter",
-          "runId": "bf2a5456-b6d5-4bcb-82a2-cffe544e2eb1",
+          "runId": "d410fc95-2b4a-4f2f-855a-d6179f4a0a51",
           "sha256": "0bab1c791fdf198a571f745cee2af8286f736d577bd41d4af5445c110e045e0e",
-          "durationMs": 14595,
-          "queueMs": 4,
+          "durationMs": 17889,
+          "queueMs": 6,
           "expected": [],
           "live": [],
           "manual": [
@@ -3244,16 +3619,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "behavior-clean",
           "scope": "behavior",
           "profile": "fixture-adapter",
-          "runId": "f2aa6f25-6ac5-4b67-bc3f-fd80ff833063",
+          "runId": "f2a393c4-8a01-45f8-bd75-e0ce23d9ad58",
           "sha256": "6c7570c0ef5af2930ee8f2a6bf5862e1e9a974cd6bd5ee9b0376cae99789ea96",
-          "durationMs": 14192,
-          "queueMs": 5,
+          "durationMs": 18166,
+          "queueMs": 4,
           "expected": [],
           "live": [],
           "manual": [],
@@ -3281,16 +3657,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "behavior-broken",
           "scope": "behavior",
           "profile": "fixture-adapter",
-          "runId": "cdf9956a-7ac4-4950-9458-e3a398fb27f2",
+          "runId": "728abf98-bf77-4ad3-a15e-39e4d6a01d85",
           "sha256": "683e33e935a5ea394bcbfc71eca3d833c2beb9addb9c8c7e49874927150b8392",
-          "durationMs": 16244,
-          "queueMs": 11,
+          "durationMs": 20660,
+          "queueMs": 6,
           "expected": [],
           "live": [],
           "manual": [
@@ -3325,16 +3702,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "behavior-fixed",
           "scope": "behavior",
           "profile": "fixture-adapter",
-          "runId": "b5192d30-225a-43cc-beb4-12ad3c39e0ad",
+          "runId": "bc98f588-43d7-484b-ba60-7fbc75bad2ba",
           "sha256": "4cd7e7093fb3ec6b0a1062c52091e69b06e4d0fd33682c6efcd5b636e935b139",
-          "durationMs": 15889,
-          "queueMs": 4,
+          "durationMs": 20065,
+          "queueMs": 7,
           "expected": [],
           "live": [],
           "manual": [],
@@ -3362,16 +3740,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "behavior-reset",
           "scope": "behavior",
           "profile": "fixture-adapter",
-          "runId": "9c4a7b42-8414-41d2-9d62-f65e53705a08",
+          "runId": "a0be9710-32c3-4626-9729-1176ce272535",
           "sha256": "44d188a69f525f263cd69c8bd65d353cd66f03c956ee03b4d3f5ac49187929b3",
-          "durationMs": 15934,
-          "queueMs": 3,
+          "durationMs": 19377,
+          "queueMs": 4,
           "expected": [],
           "live": [],
           "manual": [
@@ -3402,16 +3781,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "behavior-sdk",
           "scope": "behavior",
           "profile": "yandex-dev",
-          "runId": "ac96e931-4f9f-41e6-9825-960db235ab62",
+          "runId": "aa73f97c-0a03-46eb-8aaf-23177b2c3ae2",
           "sha256": "5120fc69625d3d5ab516085ccd504fecb81cb7d88e8c737d00eef10c69b68715",
-          "durationMs": 15447,
-          "queueMs": 5,
+          "durationMs": 18935,
+          "queueMs": 4,
           "expected": [],
           "live": [],
           "manual": [],
@@ -3439,16 +3819,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "behavior-login",
           "scope": "behavior",
           "profile": "fixture-adapter",
-          "runId": "fe8fac1a-d543-4dfc-87df-2ee612e74d00",
+          "runId": "e7d8fb6a-ace7-4919-a51f-dd6979b00eb8",
           "sha256": "74998e639c56648d44c9440f7d5cd35f3a704b0f5b5e524afa7c74256f36446e",
-          "durationMs": 10652,
-          "queueMs": 12,
+          "durationMs": 13443,
+          "queueMs": 5,
           "expected": [],
           "live": [],
           "manual": [
@@ -3478,15 +3859,16 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "behavior-map",
           "scope": "behavior",
           "profile": "fixture-adapter",
-          "runId": "c77dc996-b45d-4991-9228-084100173b4a",
+          "runId": "879f6621-f30a-49fe-a87b-803ab33b63c8",
           "sha256": "59c3c52efb2f613176ad13a72adff5c2001bee8b728737a8458ba7b23fa74c76",
-          "durationMs": 14174,
+          "durationMs": 17008,
           "queueMs": 5,
           "expected": [
             "js.uncaught"
@@ -3519,7 +3901,8 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         }
       ]
     },
@@ -3528,20 +3911,21 @@
       "label": "Повтор маршрутов",
       "metrics": {
         "key": "paths",
-        "startedAt": "2026-12-12T22:43:34.878497+00:00",
-        "elapsedMs": 220750,
+        "startedAt": "2026-12-13T07:33:24.604548+00:00",
+        "elapsedMs": 262718,
         "exitCode": 0,
-        "samples": 1004,
-        "peakProcesses": 7,
-        "peakRssMiB": 611.4,
-        "cpuSeconds": 108.44,
-        "meanCores": 0.49,
+        "samples": 1186,
+        "peakProcesses": 8,
+        "peakRssMiB": 743.9,
+        "cpuSeconds": 158.77,
+        "meanCores": 0.6,
         "platform": "Windows",
         "logicalCPUs": 12,
         "ramMiB": 7564,
         "psutil": "7.2.2",
         "node": "v24.24.0",
-        "intervalMs": 200
+        "intervalMs": 200,
+        "aggregateHash": "73646ac897f0a54d212394c13fce022939576b3ad4dc2090c1fd7834f52de114"
       },
       "totals": {
         "runs": 7,
@@ -3565,20 +3949,20 @@
           "timed_out": 0,
           "interrupted": 0
         },
-        "durationMs": 218338,
-        "queueMs": 62,
-        "p50Ms": 32040,
-        "p95Ms": 34518
+        "durationMs": 259064,
+        "queueMs": 94,
+        "p50Ms": 36948,
+        "p95Ms": 42271
       },
       "rows": [
         {
           "name": "paths-1",
           "scope": "paths",
           "profile": "fixture-adapter",
-          "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+          "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
           "sha256": "8fdce00478fea9ef8db585a9c6c8e8f6b5a002f962abb6841d3f113aac34c41d",
-          "durationMs": 31297,
-          "queueMs": 11,
+          "durationMs": 35004,
+          "queueMs": 5,
           "expected": [
             "js.uncaught",
             "resource.http"
@@ -3612,16 +3996,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "paths-2",
           "scope": "paths",
           "profile": "fixture-adapter",
-          "runId": "de8e59fa-a8f0-4131-a235-30ac160c27c2",
+          "runId": "b55d099c-ea2e-44ed-938c-e33c45ad9add",
           "sha256": "f552e8dea131cfb0aec3285ab825416bd23da7938081801df26496cddc0e7c8d",
-          "durationMs": 32040,
-          "queueMs": 11,
+          "durationMs": 36210,
+          "queueMs": 4,
           "expected": [
             "resource.http",
             "js.unhandled_rejection"
@@ -3669,16 +4054,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "paths-3",
           "scope": "paths",
           "profile": "fixture-adapter",
-          "runId": "3406f22d-ea3c-43fc-9f82-603d6cb7c8ed",
+          "runId": "6c3c8c82-c23d-439f-88cc-79ab0c4e7c89",
           "sha256": "7e15405648ec9ccb0536257b0345b281286c762951e67f35a8ff4a2c299136f4",
-          "durationMs": 28951,
-          "queueMs": 6,
+          "durationMs": 36948,
+          "queueMs": 5,
           "expected": [],
           "live": [],
           "manual": [],
@@ -3730,16 +4116,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "paths-4",
           "scope": "paths",
           "profile": "fixture-adapter",
-          "runId": "51097764-0ea5-4f52-8469-cd2788fee1c6",
+          "runId": "4f33f232-09d4-435f-9b0e-eec45e82135b",
           "sha256": "8bd42da4bffdd1973a3c70c3808066f075ec08de94ef4d8ac1e12fa8449aa522",
-          "durationMs": 34518,
-          "queueMs": 11,
+          "durationMs": 42229,
+          "queueMs": 7,
           "expected": [],
           "live": [],
           "manual": [],
@@ -3785,16 +4172,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "paths-5",
           "scope": "paths",
           "profile": "fixture-adapter",
-          "runId": "d3310a1f-a72c-4205-8093-1b70a258fbcd",
+          "runId": "4d2d6267-9a81-475b-b562-fc4a6123a166",
           "sha256": "f953abb0aed65c65c4cc38738e3cf17e35e324fdfe885f0b41e09a637d9d4caf",
-          "durationMs": 32964,
-          "queueMs": 4,
+          "durationMs": 39256,
+          "queueMs": 20,
           "expected": [
             "js.uncaught"
           ],
@@ -3841,16 +4229,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "paths-drift",
           "scope": "paths",
           "profile": "fixture-adapter",
-          "runId": "b3327ea1-f07c-45c0-824e-7fb228d215b9",
+          "runId": "85c03236-2c95-4c12-87c3-788eb6a9a255",
           "sha256": "d2b448d0e16686e08602a8db9402f97e37a746f5c924863217e961b741150538",
-          "durationMs": 34319,
-          "queueMs": 9,
+          "durationMs": 42271,
+          "queueMs": 14,
           "expected": [],
           "live": [],
           "manual": [],
@@ -3898,16 +4287,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "paths-guard",
           "scope": "paths",
           "profile": "fixture-adapter",
-          "runId": "0dfb7184-3b84-4412-b437-d6aae1b5b531",
+          "runId": "c659fa67-c42f-423f-847e-5e54c46d7f29",
           "sha256": "1ba2276d41bf417542ec9d1929e383a6560ab538e5be1e9bc2346f8850b83669",
-          "durationMs": 24249,
-          "queueMs": 10,
+          "durationMs": 27146,
+          "queueMs": 39,
           "expected": [],
           "live": [],
           "manual": [],
@@ -3956,7 +4346,8 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         }
       ]
     },
@@ -3965,14 +4356,14 @@
       "label": "ClamAV",
       "metrics": {
         "key": "av",
-        "startedAt": "2026-12-12T22:47:15.692985+00:00",
-        "elapsedMs": 62484,
+        "startedAt": "2026-12-13T07:25:51.814119+00:00",
+        "elapsedMs": 114812,
         "exitCode": 0,
-        "samples": 283,
+        "samples": 507,
         "peakProcesses": 8,
-        "peakRssMiB": 1303.6,
-        "cpuSeconds": 57.83,
-        "meanCores": 0.93,
+        "peakRssMiB": 1302.7,
+        "cpuSeconds": 108.42,
+        "meanCores": 0.94,
         "platform": "Windows",
         "logicalCPUs": 12,
         "ramMiB": 7564,
@@ -4002,20 +4393,20 @@
           "timed_out": 0,
           "interrupted": 0
         },
-        "durationMs": 60940,
-        "queueMs": 11,
-        "p50Ms": 19831,
-        "p95Ms": 23125
+        "durationMs": 112780,
+        "queueMs": 33,
+        "p50Ms": 36817,
+        "p95Ms": 39472
       },
       "rows": [
         {
           "name": "av-clean",
           "scope": "menu",
           "profile": "local",
-          "runId": "6407f9fa-f6cc-472c-857a-d089d638bd6f",
+          "runId": "a5900391-d3b0-4df4-a6bd-c3c70fb22199",
           "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155",
-          "durationMs": 23125,
-          "queueMs": 4,
+          "durationMs": 39472,
+          "queueMs": 16,
           "expected": [],
           "live": [],
           "manual": [],
@@ -4043,16 +4434,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "av-marker",
           "scope": "menu",
           "profile": "local",
-          "runId": "4562d819-ff2d-4197-ad2d-7f778cbb9f3e",
-          "sha256": "acb8a8c12e811504560fec20a9bd7e7455e864ccbde19cbc6fa018f6d45c8696",
-          "durationMs": 17984,
-          "queueMs": 4,
+          "runId": "c8b18247-7b39-4657-850a-764f5557aab4",
+          "sha256": "8d29e37912613e6059491750f4197e12043d3fe23e20fc1017a04de094e2a57c",
+          "durationMs": 36817,
+          "queueMs": 11,
           "expected": [
             "security.clamav"
           ],
@@ -4084,16 +4476,17 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
         },
         {
           "name": "av-fixed",
           "scope": "menu",
           "profile": "local",
-          "runId": "5b4051cb-b7e1-4d68-b894-9f28fee595a3",
+          "runId": "b3232ba7-bcfc-4b75-b99b-7d465f23624d",
           "sha256": "f78bc74d898e426e7d635e042bd9ef574435b2f589ce9d117d0e4833fce1a155",
-          "durationMs": 19831,
-          "queueMs": 3,
+          "durationMs": 36491,
+          "queueMs": 6,
           "expected": [],
           "live": [],
           "manual": [],
@@ -4126,7 +4519,930 @@
           "FP": 0,
           "FN": 0,
           "missing": [],
-          "unexpected": []
+          "unexpected": [],
+          "folder": ""
+        }
+      ]
+    },
+    {
+      "key": "publication",
+      "label": "Карточки, медиа и контекст JS",
+      "metrics": {
+        "key": "publication",
+        "startedAt": "2026-12-13T07:50:50.655216+00:00",
+        "elapsedMs": 332016,
+        "exitCode": 0,
+        "samples": 1494,
+        "peakProcesses": 8,
+        "peakRssMiB": 1859.1,
+        "cpuSeconds": 370.08,
+        "meanCores": 1.11,
+        "platform": "Windows",
+        "logicalCPUs": 12,
+        "ramMiB": 7564,
+        "psutil": "7.2.2",
+        "node": "v24.24.0",
+        "intervalMs": 200
+      },
+      "totals": {
+        "runs": 12,
+        "TP": 14,
+        "FP": 0,
+        "FN": 0,
+        "manual": 39,
+        "history": {
+          "resolved": 11,
+          "unknown": 3,
+          "returned": 1
+        },
+        "statuses": {
+          "passed": 44,
+          "problem": 2,
+          "inconclusive": 2
+        },
+        "execution": {
+          "completed": 48,
+          "skipped": 0,
+          "timed_out": 0,
+          "interrupted": 0
+        },
+        "durationMs": 327289,
+        "queueMs": 55,
+        "p50Ms": 17740,
+        "p95Ms": 52224
+      },
+      "rows": [
+        {
+          "name": "release-1",
+          "scope": "explore",
+          "profile": "fixture-adapter",
+          "runId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
+          "sha256": "d9f216f8440312f1043025396bdf3e44a0bb3efbb6621b7e7e61e44a371b8685",
+          "durationMs": 16607,
+          "queueMs": 4,
+          "expected": [
+            "publication.rating",
+            "publication.catalog",
+            "publication.locales",
+            "publication.about",
+            "publication.case",
+            "publication.platforms",
+            "publication.cover",
+            "publication.video"
+          ],
+          "live": [
+            "publication.rating",
+            "publication.catalog",
+            "publication.locales",
+            "publication.about",
+            "publication.case",
+            "publication.platforms",
+            "publication.cover",
+            "publication.video"
+          ],
+          "manual": [
+            "publication.wording",
+            "publication.duplicates",
+            "publication.motion"
+          ],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [],
+          "prior": [],
+          "replays": [],
+          "TP": 8,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "release-2",
+          "scope": "explore",
+          "profile": "fixture-adapter",
+          "runId": "23806e39-c44b-4236-bb98-62329106d226",
+          "sha256": "c73e315c529a9e9595daee06e3071e97d23dd414ba42161aa07950e149e36b2a",
+          "durationMs": 15460,
+          "queueMs": 4,
+          "expected": [
+            "js.uncaught",
+            "publication.short",
+            "publication.cover",
+            "publication.screens"
+          ],
+          "live": [
+            "js.uncaught",
+            "publication.short",
+            "publication.cover",
+            "publication.screens"
+          ],
+          "manual": [],
+          "history": {
+            "resolved": 7,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 3,
+            "problem": 1,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPFP",
+          "returnedIds": [],
+          "prior": [
+            {
+              "id": "publication.rating",
+              "change": "resolved"
+            },
+            {
+              "id": "publication.catalog",
+              "change": "resolved"
+            },
+            {
+              "id": "publication.locales",
+              "change": "resolved"
+            },
+            {
+              "id": "publication.about",
+              "change": "resolved"
+            },
+            {
+              "id": "publication.case",
+              "change": "resolved"
+            },
+            {
+              "id": "publication.platforms",
+              "change": "resolved"
+            },
+            {
+              "id": "publication.video",
+              "change": "resolved"
+            }
+          ],
+          "replays": [],
+          "TP": 4,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "omitted",
+          "scope": "explore",
+          "profile": "fixture-adapter",
+          "runId": "fcd33a27-efdd-49a2-8404-1caa4d1ed3b6",
+          "sha256": "c73e315c529a9e9595daee06e3071e97d23dd414ba42161aa07950e149e36b2a",
+          "durationMs": 13095,
+          "queueMs": 5,
+          "expected": [
+            "js.uncaught"
+          ],
+          "live": [
+            "js.uncaught"
+          ],
+          "manual": [],
+          "history": {
+            "resolved": 0,
+            "unknown": 3,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 3,
+            "problem": 1,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPFP",
+          "returnedIds": [],
+          "prior": [
+            {
+              "id": "publication.cover",
+              "change": "unknown"
+            },
+            {
+              "id": "publication.short",
+              "change": "unknown"
+            },
+            {
+              "id": "publication.screens",
+              "change": "unknown"
+            }
+          ],
+          "replays": [],
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "release-3",
+          "scope": "explore",
+          "profile": "fixture-adapter",
+          "runId": "1381976d-9b17-44dc-9e6d-7b3b2daa6a31",
+          "sha256": "d194199392289ee750a7012440c29fd6da3a8c09e37e835fb1118ce2f6586b1e",
+          "durationMs": 15641,
+          "queueMs": 5,
+          "expected": [],
+          "live": [],
+          "manual": [],
+          "history": {
+            "resolved": 4,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [],
+          "prior": [
+            {
+              "id": "publication.cover",
+              "change": "resolved"
+            },
+            {
+              "id": "js.uncaught",
+              "change": "resolved"
+            },
+            {
+              "id": "publication.short",
+              "change": "resolved"
+            },
+            {
+              "id": "publication.screens",
+              "change": "resolved"
+            }
+          ],
+          "replays": [],
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "release-4",
+          "scope": "explore",
+          "profile": "fixture-adapter",
+          "runId": "435ec467-6bd8-4c3b-9900-84b8a9914547",
+          "sha256": "8840d77e3499fe72d13a4c9098346307c5909ace9025f87ac345355d258199d4",
+          "durationMs": 15548,
+          "queueMs": 5,
+          "expected": [
+            "publication.cover"
+          ],
+          "live": [
+            "publication.cover"
+          ],
+          "manual": [],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 1
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [
+            "publication.cover"
+          ],
+          "prior": [],
+          "replays": [],
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "context-broken",
+          "scope": "behavior",
+          "profile": "fixture-adapter",
+          "runId": "0cbbcdd7-5a4a-4eb3-a957-17d1b08d6c98",
+          "sha256": "753af6b3236286843b3a1d7ddc1962ef54852030e97c1a2a09edec57d9cd609d",
+          "durationMs": 38804,
+          "queueMs": 3,
+          "expected": [],
+          "live": [],
+          "manual": [
+            "audit.webgl_guard",
+            "behavior.storage",
+            "js.external_auth",
+            "code.external_link",
+            "context.redirect",
+            "context.login",
+            "context.webgl",
+            "context.audio"
+          ],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [],
+          "prior": [],
+          "replays": [],
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "context-fixed",
+          "scope": "behavior",
+          "profile": "fixture-adapter",
+          "runId": "09ee6995-0579-4154-ae29-458782e02f90",
+          "sha256": "70f0aef582edc92142bd648f0b341e4bdbcc4acd42e502c793b2610e503b87ed",
+          "durationMs": 30264,
+          "queueMs": 5,
+          "expected": [],
+          "live": [],
+          "manual": [
+            "js.external_auth",
+            "code.external_link",
+            "context.redirect"
+          ],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [],
+          "prior": [],
+          "replays": [],
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "context-unclear",
+          "scope": "behavior",
+          "profile": "fixture-adapter",
+          "runId": "f76642d2-2bd9-49eb-8bc5-98a3479345f0",
+          "sha256": "66c8ef749a906ae75d92cf47072caaab8ff55e6018940176e047a9f997cbcbd9",
+          "durationMs": 52224,
+          "queueMs": 5,
+          "expected": [],
+          "live": [],
+          "manual": [
+            "behavior.storage",
+            "js.external_auth",
+            "context.login",
+            "context.webgl"
+          ],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [],
+          "prior": [],
+          "replays": [],
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "context-returned",
+          "scope": "behavior",
+          "profile": "fixture-adapter",
+          "runId": "53b023b4-7ffd-4249-ba91-f3f9b15d4f20",
+          "sha256": "440994072a6ca9e79ad8fa54bb4a59e4678c0a315c56eb88e518cc182b9ad645",
+          "durationMs": 41097,
+          "queueMs": 6,
+          "expected": [],
+          "live": [],
+          "manual": [
+            "audit.webgl_guard",
+            "behavior.storage",
+            "js.external_auth",
+            "code.external_link",
+            "context.redirect",
+            "context.login",
+            "context.webgl",
+            "context.audio"
+          ],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [],
+          "prior": [],
+          "replays": [],
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "combined",
+          "scope": "behavior",
+          "profile": "fixture-adapter",
+          "runId": "81e8a973-0441-4cf3-a1c1-21cdd87ffe35",
+          "sha256": "753af6b3236286843b3a1d7ddc1962ef54852030e97c1a2a09edec57d9cd609d",
+          "durationMs": 46851,
+          "queueMs": 3,
+          "expected": [],
+          "live": [],
+          "manual": [
+            "audit.webgl_guard",
+            "behavior.storage",
+            "js.external_auth",
+            "code.external_link",
+            "context.redirect",
+            "context.login",
+            "context.webgl",
+            "context.audio"
+          ],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [],
+          "prior": [],
+          "replays": [],
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "offline",
+          "scope": "behavior",
+          "profile": "fixture-adapter",
+          "runId": "694e5ab8-7eb1-48c6-a4f0-604b56576ba8",
+          "sha256": "753af6b3236286843b3a1d7ddc1962ef54852030e97c1a2a09edec57d9cd609d",
+          "durationMs": 17740,
+          "queueMs": 5,
+          "expected": [],
+          "live": [],
+          "manual": [
+            "audit.webgl_guard",
+            "behavior.storage",
+            "js.external_auth",
+            "code.external_link"
+          ],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [],
+          "prior": [],
+          "replays": [],
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        },
+        {
+          "name": "av",
+          "scope": "menu",
+          "profile": "local",
+          "runId": "281733be-7a89-4229-9e63-20d7e2ae4007",
+          "sha256": "d194199392289ee750a7012440c29fd6da3a8c09e37e835fb1118ce2f6586b1e",
+          "durationMs": 23958,
+          "queueMs": 5,
+          "expected": [],
+          "live": [],
+          "manual": [
+            "publication.similarity"
+          ],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 2,
+            "problem": 0,
+            "inconclusive": 2
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PUPU",
+          "returnedIds": [],
+          "prior": [],
+          "replays": [],
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "publication/"
+        }
+      ]
+    },
+    {
+      "key": "puzzle",
+      "label": "Числовая тропа",
+      "metrics": {
+        "key": "puzzle",
+        "startedAt": "2026-12-13T07:37:47.421420+00:00",
+        "elapsedMs": 35922,
+        "exitCode": 0,
+        "samples": 162,
+        "peakProcesses": 7,
+        "peakRssMiB": 609.2,
+        "cpuSeconds": 26.8,
+        "meanCores": 0.75,
+        "platform": "Windows",
+        "logicalCPUs": 12,
+        "ramMiB": 7564,
+        "psutil": "7.2.2",
+        "node": "v24.24.0",
+        "intervalMs": 200
+      },
+      "totals": {
+        "runs": 5,
+        "TP": 5,
+        "FP": 0,
+        "FN": 0,
+        "manual": 0,
+        "history": {
+          "resolved": 3,
+          "unknown": 0,
+          "returned": 1
+        },
+        "statuses": {
+          "passed": 16,
+          "problem": 4,
+          "inconclusive": 0
+        },
+        "execution": {
+          "completed": 20,
+          "skipped": 0,
+          "timed_out": 0,
+          "interrupted": 0
+        },
+        "durationMs": 34235,
+        "queueMs": 76,
+        "p50Ms": 6809,
+        "p95Ms": 6982
+      },
+      "rows": [
+        {
+          "name": "trail-1",
+          "scope": "menu",
+          "profile": "fixture-adapter",
+          "runId": "9e157821-97be-484b-8061-908304c6ea0b",
+          "sha256": "98e3657aca33f89100c24b33d16f08082af714a054411a767428efd8f51c14cf",
+          "durationMs": 6982,
+          "queueMs": 20,
+          "expected": [],
+          "live": [],
+          "manual": [],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [],
+          "prior": [],
+          "replays": [],
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "puzzle/"
+        },
+        {
+          "name": "trail-2",
+          "scope": "menu",
+          "profile": "fixture-adapter",
+          "runId": "5a02badf-f224-467c-959c-41a660ba2165",
+          "sha256": "fc388afcc628a49dffa0995ab5187281c5a69f359b2c70736906dd0cd5306133",
+          "durationMs": 6913,
+          "queueMs": 26,
+          "expected": [
+            "resource.http",
+            "js.unhandled_rejection"
+          ],
+          "live": [
+            "resource.http",
+            "js.unhandled_rejection"
+          ],
+          "manual": [],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 2,
+            "problem": 2,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PFFP",
+          "returnedIds": [],
+          "prior": [],
+          "replays": [],
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "puzzle/"
+        },
+        {
+          "name": "trail-3",
+          "scope": "menu",
+          "profile": "fixture-adapter",
+          "runId": "b7638cda-6399-4f90-a11a-382b5c9ab900",
+          "sha256": "8ff83277651da1886c6ada9e494b4046d32333bd7f870d3937cec3f8f526375a",
+          "durationMs": 6735,
+          "queueMs": 11,
+          "expected": [
+            "js.unhandled_rejection",
+            "js.uncaught"
+          ],
+          "live": [
+            "js.unhandled_rejection",
+            "js.uncaught"
+          ],
+          "manual": [],
+          "history": {
+            "resolved": 1,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 3,
+            "problem": 1,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPFP",
+          "returnedIds": [],
+          "prior": [
+            {
+              "id": "resource.http",
+              "change": "resolved"
+            }
+          ],
+          "replays": [],
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "puzzle/"
+        },
+        {
+          "name": "trail-4",
+          "scope": "menu",
+          "profile": "fixture-adapter",
+          "runId": "d4ef0bb0-9116-4f45-8499-9226b6ca1695",
+          "sha256": "d099e1c981a2cc4819b09734be288791b1b265c3527ff5dc4ed32652051d6988",
+          "durationMs": 6809,
+          "queueMs": 4,
+          "expected": [],
+          "live": [],
+          "manual": [],
+          "history": {
+            "resolved": 2,
+            "unknown": 0,
+            "returned": 0
+          },
+          "statuses": {
+            "passed": 4,
+            "problem": 0,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PPPP",
+          "returnedIds": [],
+          "prior": [
+            {
+              "id": "js.unhandled_rejection",
+              "change": "resolved"
+            },
+            {
+              "id": "js.uncaught",
+              "change": "resolved"
+            }
+          ],
+          "replays": [],
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "puzzle/"
+        },
+        {
+          "name": "trail-5",
+          "scope": "menu",
+          "profile": "fixture-adapter",
+          "runId": "1c46fee6-bf6e-4c8a-840a-c2b35f84ad77",
+          "sha256": "71d1fb321b7dbf5ecf23bff56f3f7e03bcbfc4001ae665fcbfeb488cf011df8b",
+          "durationMs": 6796,
+          "queueMs": 15,
+          "expected": [
+            "resource.http"
+          ],
+          "live": [
+            "resource.http"
+          ],
+          "manual": [],
+          "history": {
+            "resolved": 0,
+            "unknown": 0,
+            "returned": 1
+          },
+          "statuses": {
+            "passed": 3,
+            "problem": 1,
+            "inconclusive": 0
+          },
+          "execution": {
+            "completed": 4,
+            "skipped": 0,
+            "timed_out": 0,
+            "interrupted": 0
+          },
+          "pattern": "PFPP",
+          "returnedIds": [
+            "resource.http"
+          ],
+          "prior": [],
+          "replays": [],
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "missing": [],
+          "unexpected": [],
+          "folder": "puzzle/"
         }
       ]
     }

@@ -20,6 +20,23 @@ for(const [key,expected] of Object.entries(spec)){
   if(!folder)for(const name of Object.keys(expected))rootCases.add(name);
   const raw=new Map(Object.keys(expected).map(name=>[name,readFileSync('reports/'+folder+name+'.json')]));
   const measurement=read(dir+key+'.json');
+  // summary.json is an aggregate written by the independent baseline scorer, not a run.
+  // Preserve its observed hash separately if captured by an earlier directory-level sampler.
+  if(Object.hasOwn(measurement.reports,'summary.json')){
+    measurement.aggregateHash=measurement.reports['summary.json'];
+    delete measurement.reports['summary.json'];
+  }
+  // When two isolated test processes overlap, a shared report directory can also
+  // contain a write from another suite. Attribute only independently verified hashes.
+  for(const [file,hash] of Object.entries(measurement.reports)){
+    const name=file.replace(/\.json$/,'');
+    if(folder||Object.hasOwn(expected,name))continue;
+    const other=Object.keys(spec).find(k=>!nested.has(k)&&Object.hasOwn(spec[k],name));
+    assert.ok(other,'Unattributed report '+file);
+    assert.equal(read(dir+other+'.json').reports[file],hash,'Cross-suite checksum mismatch '+file);
+    (measurement.concurrentWrites??={})[file]={other,hash};
+    delete measurement.reports[file];
+  }
   verifyRun(key,expected,measurement,raw);
   const rows=[];
   for(const [name,bytes] of raw){

@@ -6,12 +6,12 @@
   "projectId": "Карточка",
   "profile": "fixture-adapter",
   "scope": "explore",
-  "previousRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
-  "runId": "c6511185-b671-4c27-9f99-4dca8f04ae66",
+  "previousRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
+  "runId": "23806e39-c44b-4236-bb98-62329106d226",
   "fileName": "release-2.zip",
   "sha256": "c73e315c529a9e9595daee06e3071e97d23dd414ba42161aa07950e149e36b2a",
-  "startedAt": 1797144674130,
-  "queuedAt": 1797144674125,
+  "startedAt": 1797148268250,
+  "queuedAt": 1797148268246,
   "archive": {
     "paths": [
       "index.html",
@@ -58,7 +58,7 @@
         "kind": "document",
         "url": "/",
         "status": 200,
-        "atMs": 35
+        "atMs": 33
       },
       {
         "type": "http",
@@ -66,7 +66,7 @@
         "url": "/style.css",
         "status": 200,
         "location": "index.html:8:26",
-        "atMs": 61
+        "atMs": 77
       },
       {
         "type": "http",
@@ -74,12 +74,12 @@
         "url": "/sdk.js",
         "status": 200,
         "location": "index.html:9:11",
-        "atMs": 63
+        "atMs": 87
       },
       {
         "type": "sdk",
         "phase": "loaded",
-        "atMs": 70
+        "atMs": 90
       },
       {
         "type": "http",
@@ -88,7 +88,7 @@
         "status": 200,
         "location": "index.html:45:24",
         "target": "img#hero[src]",
-        "atMs": 70
+        "atMs": 91
       },
       {
         "type": "http",
@@ -96,45 +96,45 @@
         "url": "/game.js",
         "status": 200,
         "location": "index.html:10:17",
-        "atMs": 90
+        "atMs": 116
       },
       {
         "type": "http",
         "kind": "image",
         "url": "/assets/meadow.svg",
         "status": 200,
-        "atMs": 102
+        "atMs": 128
       },
       {
         "type": "sdk",
         "phase": "init",
-        "atMs": 102
+        "atMs": 129
       },
       {
         "type": "sdk",
         "phase": "resolved",
-        "atMs": 105
+        "atMs": 130
       },
       {
         "type": "sdk",
         "phase": "ready",
-        "atMs": 106
+        "atMs": 134
       },
       {
         "type": "exception",
         "message": "Badger preview unavailable",
         "stack": "Error: Badger preview unavailable\n    at /game.js:130:23",
-        "atMs": 130
+        "atMs": 160
       },
       {
         "type": "action",
         "message": "Нажатие · Играть",
-        "atMs": 4549
+        "atMs": 4081
       },
       {
         "type": "action",
         "message": "Нажатие · Пауза",
-        "atMs": 6411
+        "atMs": 5745
       }
     ],
     "windowMs": 1700,
@@ -246,7 +246,7 @@
                 "y": 511.1875
               },
               "noise": 0,
-              "change": 53.66,
+              "change": 54.11,
               "localNoise": 0,
               "localChange": 79.12,
               "reaction": "changed",
@@ -260,7 +260,7 @@
                 "x": 480,
                 "y": 585.9765625
               },
-              "noise": 1.28,
+              "noise": 1.13,
               "change": 15.46,
               "localNoise": 0,
               "localChange": 77.78,
@@ -460,10 +460,30 @@
     ],
     "issues": [],
     "limitations": [],
-    "runs": []
+    "runs": [],
+    "callGraph": {
+      "functions": 9,
+      "calls": 35,
+      "linked": 27,
+      "limited": false,
+      "routes": [
+        {
+          "api": "localStorage.setItem",
+          "location": "game.js:67:13",
+          "conditions": [
+            "если active !== -…",
+            "если caught",
+            "если score > best"
+          ],
+          "linked": true,
+          "entry": false,
+          "path": "callback@2654 (game.js:98:3) → advance (game.js:39:29) → hide (game.js:67:13) → localStorage.setItem"
+        }
+      ]
+    }
   },
   "publication": {
-    "durationMs": 3012,
+    "durationMs": 1864,
     "media": [
       {
         "role": "icon",
@@ -624,7 +644,7 @@
           "edges": 7.42,
           "bars": false,
           "distance": 18,
-          "ref": "frame-d2"
+          "ref": "frame-d1"
         },
         "preview": 7,
         "ocr": "Sr. о === 4"
@@ -2466,7 +2486,7 @@
         "fingerprint": "js.uncaught|/game.js||Badger preview unavailable",
         "location": "/game.js:130:23",
         "stack": "Error: Badger preview unavailable\n    at /game.js:130:23",
-        "atMs": 130,
+        "atMs": 160,
         "evidence": "Error: Badger preview unavailable\n    at /game.js:130:23",
         "group": "js",
         "checkId": "js.uncaught",
@@ -2509,7 +2529,7 @@
         "fingerprint": "[\"publication.cover\",\"cover\"]"
       },
       "change": "persistent",
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097"
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184"
     },
     {
       "issue": {
@@ -2543,7 +2563,7 @@
         "review": false,
         "fingerprint": "[\"publication.rating\",\"rating\"]"
       },
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
       "change": "resolved",
       "reason": "Проверено повторно · rating · условие выполнено."
     },
@@ -2562,7 +2582,7 @@
         "review": false,
         "fingerprint": "[\"publication.catalog\",\"categories\"]"
       },
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
       "change": "resolved",
       "reason": "Проверено повторно · categories · условие выполнено."
     },
@@ -2581,7 +2601,7 @@
         "review": false,
         "fingerprint": "[\"publication.locales\",\"texts.en\"]"
       },
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
       "change": "resolved",
       "reason": "Проверено повторно · texts.en · условие выполнено."
     },
@@ -2600,7 +2620,7 @@
         "review": false,
         "fingerprint": "[\"publication.about\",\"texts.ru.about\"]"
       },
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
       "change": "resolved",
       "reason": "Проверено повторно · texts.ru.about · условие выполнено."
     },
@@ -2619,7 +2639,7 @@
         "review": false,
         "fingerprint": "[\"publication.case\",\"texts.ru.title\"]"
       },
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
       "change": "resolved",
       "reason": "Проверено повторно · texts.ru.title · условие выполнено."
     },
@@ -2638,7 +2658,7 @@
         "review": true,
         "fingerprint": "[\"publication.wording\",\"texts.ru.about\"]"
       },
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
       "change": "resolved",
       "reason": "Проверено повторно · texts.ru.about · условие выполнено."
     },
@@ -2657,7 +2677,7 @@
         "review": false,
         "fingerprint": "[\"publication.platforms\",\"assets.mobile\"]"
       },
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
       "change": "resolved",
       "reason": "Проверено повторно · assets.mobile · условие выполнено."
     },
@@ -2676,7 +2696,7 @@
         "review": true,
         "fingerprint": "[\"publication.duplicates\",\"desktop[1]\"]"
       },
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
       "change": "resolved",
       "reason": "Проверено повторно · desktop[1] · условие выполнено."
     },
@@ -2695,7 +2715,7 @@
         "review": false,
         "fingerprint": "[\"publication.video\",\"video\"]"
       },
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
       "change": "resolved",
       "reason": "Проверено повторно · video · условие выполнено."
     },
@@ -2714,13 +2734,13 @@
         "review": true,
         "fingerprint": "[\"publication.motion\",\"video\"]"
       },
-      "sourceRunId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+      "sourceRunId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
       "change": "resolved",
       "reason": "Проверено повторно · video · условие выполнено."
     }
   ],
   "active": 4,
   "reviews": 0,
-  "durationMs": 18349,
-  "queueMs": 5
+  "durationMs": 15460,
+  "queueMs": 4
 }

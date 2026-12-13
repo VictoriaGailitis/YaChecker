@@ -4,7 +4,7 @@
 
 ## Основная серия
 
-Проверено 17 сборок в режиме fixture-adapter, сценарий открытия игры. Время работы 86,737 с суммарно без ожидания в очереди.
+Проверено 17 сборок в режиме fixture-adapter, сценарий открытия игры. Время работы 102,804 с суммарно без ожидания в очереди.
 
 | Метрика | Количество |
 | --- | ---: |
@@ -20,23 +20,23 @@
 
 | Экспорт | Ожидание | Факт | Активно | Исправлено | Не перепроверено | Работа | Очередь |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [01-good](01-good.json) | PPPP | PPPP | 0 | 0 | 0 | 5703 | 5 |
-| [02-no-index](02-no-index.json) | FUUU | FUUU | 1 | 0 | 0 | 1018 | 5671 |
-| [03-missing](03-missing.json) | PFPP | PFPP | 1 | 0 | 0 | 5662 | 6678 |
-| [04-throw](04-throw.json) | PPFP | PPFP | 1 | 0 | 0 | 5608 | 9 |
-| [05-sdk-order](05-sdk-order.json) | PPFF | PPFF | 1 | 0 | 0 | 5615 | 3 |
-| [06-promise](06-promise.json) | PPFP | PPFP | 1 | 0 | 0 | 5628 | 4 |
-| [07-no-ready](07-no-ready.json) | PPPU | PPPU | 0 | 0 | 0 | 5668 | 4 |
-| [08-case](08-case.json) | PFPP | PFPP | 1 | 0 | 0 | 5798 | 10 |
-| [09-two-names](09-two-names.json) | FPPP | FPPP | 2 | 0 | 0 | 5710 | 5 |
-| [10-duplicates](10-duplicates.json) | PPFP | PPFP | 1 | 0 | 0 | 5608 | 6 |
-| [11-handled](11-handled.json) | PPPP | PPPP | 0 | 0 | 0 | 5661 | 4 |
-| [12-after-click](12-after-click.json) | PPPP | PPPP | 0 | 0 | 0 | 5637 | 11 |
-| [v1](v1.json) | PFFP | PFFP | 2 | 0 | 0 | 5620 | 11 |
-| [v2](v2.json) | PPFU | PPFU | 2 | 1 | 0 | 5548 | 4 |
-| [v3](v3.json) | FUUU | FUUU | 1 | 0 | 2 | 1005 | 11 |
-| [v4](v4.json) | PPPP | PPPP | 0 | 3 | 0 | 5681 | 5 |
-| [v5](v5.json) | PFPP | PFPP | 1 | 0 | 0 | 5567 | 4 |
+| [01-good](01-good.json) | PPPP | PPPP | 0 | 0 | 0 | 6724 | 25 |
+| [02-no-index](02-no-index.json) | FUUU | FUUU | 1 | 0 | 0 | 1635 | 6681 |
+| [03-missing](03-missing.json) | PFPP | PFPP | 1 | 0 | 0 | 6684 | 8305 |
+| [04-throw](04-throw.json) | PPFP | PPFP | 1 | 0 | 0 | 6587 | 14 |
+| [05-sdk-order](05-sdk-order.json) | PPFF | PPFF | 1 | 0 | 0 | 6692 | 15 |
+| [06-promise](06-promise.json) | PPFP | PPFP | 1 | 0 | 0 | 6607 | 5 |
+| [07-no-ready](07-no-ready.json) | PPPU | PPPU | 0 | 0 | 0 | 6555 | 7 |
+| [08-case](08-case.json) | PFPP | PFPP | 1 | 0 | 0 | 6576 | 4 |
+| [09-two-names](09-two-names.json) | FPPP | FPPP | 2 | 0 | 0 | 6673 | 4 |
+| [10-duplicates](10-duplicates.json) | PPFP | PPFP | 1 | 0 | 0 | 6624 | 4 |
+| [11-handled](11-handled.json) | PPPP | PPPP | 0 | 0 | 0 | 6645 | 5 |
+| [12-after-click](12-after-click.json) | PPPP | PPPP | 0 | 0 | 0 | 6569 | 5 |
+| [v1](v1.json) | PFFP | PFFP | 2 | 0 | 0 | 6490 | 5 |
+| [v2](v2.json) | PPFU | PPFU | 2 | 1 | 0 | 6674 | 6 |
+| [v3](v3.json) | FUUU | FUUU | 1 | 0 | 2 | 1848 | 5 |
+| [v4](v4.json) | PPPP | PPPP | 0 | 3 | 0 | 6584 | 7 |
+| [v5](v5.json) | PFPP | PFPP | 1 | 0 | 0 | 6637 | 5 |
 
 В 02 и v3 отсутствует корневой index.html, поэтому пропущены по три браузерных этапа. В 07 и v2 отсутствует сигнал Game Ready за время наблюдения. Эти случаи не считаются доказанными ошибками SDK.
 

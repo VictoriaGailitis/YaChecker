@@ -1,5 +1,7 @@
 # Приемка по брифу жюри
 
+[Все девять серий](../reports/acceptance/index.html) · [Числовая тропа](puzzle/README.md) · [Карточка и контекст JS](../docs/publication.md) · [Видеозащита](../docs/defense.mp4)
+
 [Карта путей и семь ZIP](../docs/paths.md) · [Примеры переходов и исправлений](paths/build.mjs) · [Автопроверка](../tests/paths.ts)
 
 [Поведение и код](../docs/behavior.md) · [8 новых сборок](behavior/build.mjs) · [Пример Яндекс SDK Dev](../reports/behavior-sdk.json)

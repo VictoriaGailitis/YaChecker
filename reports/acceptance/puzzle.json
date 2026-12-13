@@ -1,0 +1,24 @@
+{
+  "key": "puzzle",
+  "startedAt": "2026-12-13T07:37:47.421420+00:00",
+  "elapsedMs": 35922,
+  "exitCode": 0,
+  "samples": 162,
+  "peakProcesses": 7,
+  "peakRssMiB": 609.2,
+  "cpuSeconds": 26.8,
+  "meanCores": 0.75,
+  "platform": "Windows",
+  "logicalCPUs": 12,
+  "ramMiB": 7564,
+  "psutil": "7.2.2",
+  "node": "v24.24.0",
+  "intervalMs": 200,
+  "reports": {
+    "trail-1.json": "be7607a975a2959c5fa350b09a502f7accdcddd3c7dbe718cc4825739d8be7a1",
+    "trail-2.json": "ee729ef0119caad49bc01c8a95234afad798aeb1bc9663939c61ad05e5ec3924",
+    "trail-3.json": "d83a26d613e1f5c2acd7ed6cd943a1bf479eaa6758505a916665f2a207b60c8d",
+    "trail-4.json": "28a2691e54aa08cdd0d6e252c6897f567f126bf89cb5679c69f197fd47d3f296",
+    "trail-5.json": "fb2eb0e54971a2b58b821ea0804c597725c1e1459b46f814a26c95b24104a48c"
+  }
+}

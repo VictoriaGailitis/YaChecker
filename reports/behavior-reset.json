@@ -3,11 +3,11 @@
   "profile": "fixture-adapter",
   "scope": "behavior",
   "previousRunId": null,
-  "runId": "9c4a7b42-8414-41d2-9d62-f65e53705a08",
+  "runId": "a0be9710-32c3-4626-9729-1176ce272535",
   "fileName": "behavior-reset.zip",
   "sha256": "44d188a69f525f263cd69c8bd65d353cd66f03c956ee03b4d3f5ac49187929b3",
-  "startedAt": 1797115358179,
-  "queuedAt": 1797115358176,
+  "startedAt": 1797147135205,
+  "queuedAt": 1797147135201,
   "archive": {
     "paths": [
       "index.html",
@@ -55,7 +55,7 @@
         "kind": "document",
         "url": "/",
         "status": 200,
-        "atMs": 36
+        "atMs": 43
       },
       {
         "type": "http",
@@ -63,7 +63,7 @@
         "url": "/style.css",
         "status": 200,
         "location": "index.html:8:26",
-        "atMs": 64
+        "atMs": 79
       },
       {
         "type": "http",
@@ -71,12 +71,12 @@
         "url": "/sdk.js",
         "status": 200,
         "location": "index.html:9:11",
-        "atMs": 66
+        "atMs": 83
       },
       {
         "type": "sdk",
         "phase": "loaded",
-        "atMs": 69
+        "atMs": 84
       },
       {
         "type": "http",
@@ -85,7 +85,7 @@
         "status": 200,
         "location": "index.html:45:24",
         "target": "img#hero[src]",
-        "atMs": 72
+        "atMs": 87
       },
       {
         "type": "http",
@@ -93,7 +93,7 @@
         "url": "/boot.js",
         "status": 200,
         "location": "index.html:11:23",
-        "atMs": 72
+        "atMs": 87
       },
       {
         "type": "http",
@@ -101,66 +101,58 @@
         "url": "/game.js",
         "status": 200,
         "location": "index.html:10:17",
-        "atMs": 93
+        "atMs": 119
       },
       {
         "type": "http",
         "kind": "script",
         "url": "/progress.js",
         "status": 200,
-        "atMs": 95
+        "atMs": 122
       },
       {
         "type": "sdk",
         "phase": "init",
-        "atMs": 97
+        "atMs": 122
       },
       {
         "type": "sdk",
         "phase": "resolved",
-        "atMs": 105
+        "atMs": 127
       },
       {
         "type": "http",
         "kind": "image",
         "url": "/assets/meadow.svg",
         "status": 200,
-        "atMs": 116
+        "atMs": 144
       },
       {
         "type": "sdk",
         "phase": "init",
-        "atMs": 116
+        "atMs": 146
       },
       {
         "type": "sdk",
         "phase": "resolved",
-        "atMs": 117
+        "atMs": 147
       },
       {
         "type": "sdk",
         "phase": "ready",
-        "atMs": 117
+        "atMs": 147
       },
       {
         "type": "action",
         "message": "Нажатие · Играть",
-        "atMs": 4703
+        "atMs": 5700
       },
       {
         "type": "http",
         "kind": "document",
         "url": "/",
         "status": 200,
-        "atMs": 6780
-      },
-      {
-        "type": "http",
-        "kind": "stylesheet",
-        "url": "/style.css",
-        "status": 200,
-        "location": "index.html:8:26",
-        "atMs": 6810
+        "atMs": 8003
       },
       {
         "type": "http",
@@ -168,12 +160,20 @@
         "url": "/sdk.js",
         "status": 200,
         "location": "index.html:9:11",
-        "atMs": 6812
+        "atMs": 8055
+      },
+      {
+        "type": "http",
+        "kind": "stylesheet",
+        "url": "/style.css",
+        "status": 200,
+        "location": "index.html:8:26",
+        "atMs": 8062
       },
       {
         "type": "console",
         "phase": "loaded",
-        "atMs": 6813,
+        "atMs": 8062,
         "message": "Повторный запуск SDK · loaded"
       },
       {
@@ -183,7 +183,7 @@
         "status": 200,
         "location": "index.html:45:24",
         "target": "img#hero[src]",
-        "atMs": 6815
+        "atMs": 8084
       },
       {
         "type": "http",
@@ -191,7 +191,7 @@
         "url": "/boot.js",
         "status": 200,
         "location": "index.html:11:23",
-        "atMs": 6815
+        "atMs": 8084
       },
       {
         "type": "http",
@@ -199,50 +199,50 @@
         "url": "/game.js",
         "status": 200,
         "location": "index.html:10:17",
-        "atMs": 6823
-      },
-      {
-        "type": "http",
-        "kind": "script",
-        "url": "/progress.js",
-        "status": 200,
-        "atMs": 6832
-      },
-      {
-        "type": "console",
-        "phase": "init",
-        "atMs": 6833,
-        "message": "Повторный запуск SDK · init"
-      },
-      {
-        "type": "console",
-        "phase": "resolved",
-        "atMs": 6834,
-        "message": "Повторный запуск SDK · resolved"
+        "atMs": 8088
       },
       {
         "type": "http",
         "kind": "image",
         "url": "/assets/meadow.svg",
         "status": 200,
-        "atMs": 6843
+        "atMs": 8102
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/progress.js",
+        "status": 200,
+        "atMs": 8105
       },
       {
         "type": "console",
         "phase": "init",
-        "atMs": 6844,
+        "atMs": 8107,
         "message": "Повторный запуск SDK · init"
       },
       {
         "type": "console",
         "phase": "resolved",
-        "atMs": 6844,
+        "atMs": 8108,
+        "message": "Повторный запуск SDK · resolved"
+      },
+      {
+        "type": "console",
+        "phase": "init",
+        "atMs": 8108,
+        "message": "Повторный запуск SDK · init"
+      },
+      {
+        "type": "console",
+        "phase": "resolved",
+        "atMs": 8108,
         "message": "Повторный запуск SDK · resolved"
       },
       {
         "type": "console",
         "phase": "ready",
-        "atMs": 6845,
+        "atMs": 8110,
         "message": "Повторный запуск SDK · ready"
       }
     ],
@@ -355,7 +355,7 @@
                 "y": 511.1875
               },
               "noise": 0,
-              "change": 53.98,
+              "change": 53.96,
               "localNoise": 0,
               "localChange": 79.12,
               "reaction": "changed",
@@ -482,9 +482,9 @@
                 "y": 520.0234375
               },
               "noise": 0,
-              "change": 43.97,
+              "change": 43.12,
               "localNoise": 0,
-              "localChange": 82.08,
+              "localChange": 80.22,
               "reaction": "changed",
               "events": [],
               "frame": 1
@@ -730,7 +730,53 @@
     ],
     "issues": [],
     "limitations": [],
-    "runs": []
+    "runs": [],
+    "callGraph": {
+      "functions": 10,
+      "calls": 34,
+      "linked": 28,
+      "limited": false,
+      "routes": [
+        {
+          "api": "localStorage.setItem",
+          "location": "game.js:67:13",
+          "conditions": [
+            "если active !== -…",
+            "если caught",
+            "если score > best"
+          ],
+          "linked": true,
+          "entry": false,
+          "path": "callback@2654 (game.js:98:3) → advance (game.js:39:29) → hide (game.js:67:13) → localStorage.setItem"
+        },
+        {
+          "api": "localStorage.setItem",
+          "location": "progress.js:1:70",
+          "conditions": [
+            "если !localStorage.getItem(…)"
+          ],
+          "linked": true,
+          "entry": true,
+          "path": "модуль (boot.js:2:1) → restore (progress.js:1:70) → localStorage.setItem"
+        },
+        {
+          "api": "localStorage.setItem",
+          "location": "boot.js:12:3",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "callback@509 (boot.js:12:3) → localStorage.setItem"
+        },
+        {
+          "api": "api.adv.showFullscreenAdv",
+          "location": "boot.js:23:3",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "callback@509 (boot.js:23:3) → api.adv.showFullscreenAdv"
+        }
+      ]
+    }
   },
   "schemaVersion": 1,
   "checks": [
@@ -1461,6 +1507,471 @@
       "status": "inconclusive",
       "reason": "Выберите сценарий «Карта путей»",
       "evidence": "Выберите сценарий «Карта путей»"
+    },
+    {
+      "checkId": "publication.manifest",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Разбор ZIP и объекта metadata.json.",
+      "fix": "Положите корректный metadata.json в корень второго архива.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.rating",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверка выбранного значения без оценки содержания.",
+      "fix": "Выберите 0+, 6+, 12+, 16+ или 18+ по содержанию игры.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.catalog",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Число категорий и тегов, регистр и длина ключевых слов.",
+      "fix": "Укажите 1–2 категории, до 20 тегов и до 100 символов ключевых слов строчными буквами через запятую.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.locales",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Сопоставление languages и texts.",
+      "fix": "Задайте список кодов языков без повторов и добавьте блок текста для каждого.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.title",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Считаем символы с пробелами · 1–50.",
+      "fix": "Заполните поле «Название» в пределах 1–50 символов.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.about",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Считаем символы с пробелами · 100–1000.",
+      "fix": "Заполните поле «Об игре» в пределах 100–1000 символов.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.howto",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Считаем символы с пробелами · 100–1000.",
+      "fix": "Заполните поле «Как играть» в пределах 100–1000 символов.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.seo",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Считаем символы с пробелами · 50–160.",
+      "fix": "Заполните поле «Описание для SEO» в пределах 50–160 символов. Необязательное поле можно убрать.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.short",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Считаем символы с пробелами · 1–70.",
+      "fix": "Заполните поле «Короткое описание» в пределах 1–70 символов. Необязательное поле можно убрать.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.case",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверяем первую букву и сплошные прописные.",
+      "fix": "Начните с прописной буквы и уберите сплошной верхний регистр.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.wording",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Ищем ссылки, контакты, повторы и рекламные обещания в названии.",
+      "fix": "Сверьте найденный фрагмент с требованиями к описанию.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.language",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Сравнение доли кириллицы и латиницы в ru и en.",
+      "fix": "Проверьте перевод блока и код языка.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.platforms",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверяем тип устройства, ориентацию и число снимков.",
+      "fix": "Для каждой заявленной платформы приложите минимум два снимка. Для мобильной задайте portrait или landscape.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.files",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Точное сопоставление путей из assets с содержимым ZIP.",
+      "fix": "Приложите иконку, обложку и горизонтальное видео. Сверьте регистр имён и пути.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.decode",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверка структуры и декодирования изображения или MP4.",
+      "fix": "Повторно экспортируйте материал из исходника в нужном формате.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.icon",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверка пикселей и формата по содержимому.",
+      "fix": "Экспортируйте PNG 512 × 512.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.cover",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверка пикселей и формата по содержимому.",
+      "fix": "Экспортируйте PNG 800 × 470.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.showcase",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверка пикселей и формата по содержимому.",
+      "fix": "Экспортируйте PNG/JPEG 1560 × 520.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.screens",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Формат, ориентация, пропорции и разрешение.",
+      "fix": "Нужен JPEG или 24-битный PNG, длинная сторона 1280–2560 пикселей, точная пропорция 16:9 или 9:16.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.duplicates",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "SHA-256 и расстояние между 64-битными dHash одной платформы.",
+      "fix": "Проверьте, показывают ли снимки разные моменты игры.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.quality",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Перепад яркости и тёмные края на уменьшенном изображении.",
+      "fix": "Проверьте резкость и отсутствие пустых рамок в оригинале.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.video",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "FFprobe проверяет реальный контейнер, разрешение, длительность и размер.",
+      "fix": "Для MP4 нужна высота от 400 px, до 28 с и 100 МБ, пропорции по назначению.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.motion",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "FFmpeg анализирует одну выборку в секунду.",
+      "fix": "Проверьте ролик на паузы и чёрный экран. Статичное меню допустимо.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.ocr",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Tesseract распознаёт текст на изображениях и первом кадре выборки видео.",
+      "fix": "Проверьте распознанную ссылку на оригинале.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.similarity",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Сравнение dHash с наблюдаемым кадром того же устройства.",
+      "fix": "Сравните с реальным игровым экраном вручную. В меню и во время игры кадры могут сильно отличаться.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "context.storage",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Прогресс безусловно стирается или обнуляется при открытии игры.»",
+      "fix": "Проверьте начальное значение, затем заработайте очки, перезагрузите игру и сравните прогресс.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
+    },
+    {
+      "checkId": "context.redirect",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Игра автоматически перенаправляет пользователя на внешний сайт.»",
+      "fix": "Проверьте, можно ли продолжать игру без перехода на другой сайт.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
+    },
+    {
+      "checkId": "context.login",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Сторонняя авторизация обязательна для начала игры.»",
+      "fix": "Запустите игру без авторизации и проверьте доступность старта.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
+    },
+    {
+      "checkId": "context.webgl",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Результат getContext используется без проверки на null.»",
+      "fix": "Проверьте поведение при недоступности WebGL.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
+    },
+    {
+      "checkId": "context.ads",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Игра продолжает идти при показе рекламы.»",
+      "fix": "Проверьте паузу, закрытие и ошибку рекламного вызова.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
+    },
+    {
+      "checkId": "context.audio",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Звук явно продолжает играть при скрытии вкладки.»",
+      "fix": "Сверьте звук при скрытии вкладки и возвращении в игру.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
     }
   ],
   "extraChecks": [
@@ -1903,6 +2414,6 @@
   ],
   "active": 0,
   "reviews": 2,
-  "durationMs": 15934,
-  "queueMs": 3
+  "durationMs": 19377,
+  "queueMs": 4
 }

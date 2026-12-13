@@ -1,0 +1,31 @@
+{
+  "key": "publication",
+  "startedAt": "2026-12-13T07:50:50.655216+00:00",
+  "elapsedMs": 332016,
+  "exitCode": 0,
+  "samples": 1494,
+  "peakProcesses": 8,
+  "peakRssMiB": 1859.1,
+  "cpuSeconds": 370.08,
+  "meanCores": 1.11,
+  "platform": "Windows",
+  "logicalCPUs": 12,
+  "ramMiB": 7564,
+  "psutil": "7.2.2",
+  "node": "v24.24.0",
+  "intervalMs": 200,
+  "reports": {
+    "av.json": "c446ac67a4ae837eca197cfd56b733cfc0497d525f7ee8df8ea4fb5e3b8ee38f",
+    "combined.json": "5e077722ccf77afba4b7cef537b403e607e4e264debc79d72ba8bf07c62edda9",
+    "context-broken.json": "3064bad3afccd4e1fb6922f4bf440122a366b41260e562297bf365689413ea0e",
+    "context-fixed.json": "8106351a5026ec47bbf907c7490ec0ac8be64635e85ebe4c828cc4f578a0c034",
+    "context-returned.json": "62b0911eb7d4895e642c08889949b6bc63eebb6b3e2696cb655f36c5565e26e1",
+    "context-unclear.json": "fca90c5cbc17fa89de2efa1f0d01b7f3b0fcf4db3362639f02c5c7dcfb1643a1",
+    "offline.json": "17d78594ff99c969e2dcf95d361bbf68e8c25b387653f82118dc5169c5a41814",
+    "omitted.json": "45d9b6ee5f54cd4518721851f55c9db1a7e927ec8b1a51c061093907227be4f2",
+    "release-1.json": "aa951c7577117ea1ff53ac5b315661712822dcdf5dc87acf398b86bf1f7aa814",
+    "release-2.json": "f4cde52b023894682b55d3670711bc0645affa8f90b446ccd9e0efba398a69cc",
+    "release-3.json": "6cf2774ca79e3d3fd2a89992bd72ac21e87174441794d4a3a837304cf28aa20e",
+    "release-4.json": "64352888669b278f551dfc6d0955a0060faed92d5a6dd8af30bffa88fed04869"
+  }
+}

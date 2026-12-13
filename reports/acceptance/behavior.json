@@ -1,13 +1,13 @@
 {
   "key": "behavior",
-  "startedAt": "2026-12-12T22:41:36.173436+00:00",
-  "elapsedMs": 118656,
+  "startedAt": "2026-12-13T07:30:56.812146+00:00",
+  "elapsedMs": 147703,
   "exitCode": 0,
-  "samples": 538,
+  "samples": 664,
   "peakProcesses": 8,
-  "peakRssMiB": 793.8,
-  "cpuSeconds": 81.94,
-  "meanCores": 0.69,
+  "peakRssMiB": 887.8,
+  "cpuSeconds": 127.44,
+  "meanCores": 0.86,
   "platform": "Windows",
   "logicalCPUs": 12,
   "ramMiB": 7564,
@@ -15,13 +15,13 @@
   "node": "v24.24.0",
   "intervalMs": 200,
   "reports": {
-    "behavior-broken.json": "feacb2a235c3a2966eeb4ce9bdadb3c2ed9d29a2808bf4dab232ed021535fdc5",
-    "behavior-clean.json": "b90c5e192774d1024d510201330f4e9df8663de22dd09300d39e6a32ce545fc2",
-    "behavior-code.json": "13c67d45a81d7bf797ad64041717cf2fc6413169540fc88cf49e47045d6cd5fa",
-    "behavior-fixed.json": "52ad60ee3b94f0de2457fb481c828372e90fdd542af010e968af4f8e93effb7d",
-    "behavior-login.json": "c34d65f7039985a36ad9f1480e28f9d9b02383c315e236cdf5cf48355deca267",
-    "behavior-map.json": "528fc33c262f9a1fbbb383bfc02c82d8a864909109cd975e8d1fbf0e22721e0e",
-    "behavior-reset.json": "f54b068af3fc4650c839f73257a4e75114a81eacc0eff56c90651cc35e75755c",
-    "behavior-sdk.json": "f7c45e561cfe26ad01108c99530ae152f623e1e7ae5bf6fae7fd057c23e1df2b"
+    "behavior-broken.json": "06af3748352a9cdaff6a173d6d000003cc3be2bf274147c29105fa3cd99612b4",
+    "behavior-clean.json": "e645f0d73c48c19f7c718e86f962d004ff192a39689328c4b5181854256f76a9",
+    "behavior-code.json": "76a9ab910c5c0e9dcd11205853c6fafe21ffe6001ee402d5c5a4ec17673d201b",
+    "behavior-fixed.json": "571aeed137156620c5dabc2038795ad35960ac629575ca2b753a20c93e729240",
+    "behavior-login.json": "c138bd710fd1c51e1e03919894e22bc1d6f784f81e23d08def63c1d8c20c18f5",
+    "behavior-map.json": "47eaad212df45a18d82ad8b7a1abd5d203f4c84698621009208543c6c1491c56",
+    "behavior-reset.json": "126d1e03726f2f39ff44d359aa43c05106702eb445e738badb23b5ce97a2a866",
+    "behavior-sdk.json": "72ff4c2785ff27f9ec2e6ab7dadcb303ffe7be932c720e1862e4fbd0035928fb"
   }
 }

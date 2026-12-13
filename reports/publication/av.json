@@ -7,11 +7,11 @@
   "profile": "local",
   "scope": "menu",
   "previousRunId": null,
-  "runId": "2e816e94-48a1-44ee-b821-b23484592303",
+  "runId": "281733be-7a89-4229-9e63-20d7e2ae4007",
   "fileName": "release-3.zip",
   "sha256": "d194199392289ee750a7012440c29fd6da3a8c09e37e835fb1118ce2f6586b1e",
-  "startedAt": 1797144957419,
-  "queuedAt": 1797144957415,
+  "startedAt": 1797148558306,
+  "queuedAt": 1797148558301,
   "archive": {
     "paths": [
       "index.html",
@@ -54,7 +54,7 @@
     "exitCode": 0,
     "status": "clean",
     "reason": "ClamAV не обнаружил угроз.",
-    "durationMs": 18687
+    "durationMs": 16072
   },
   "runtime": {
     "executionState": "completed",
@@ -64,27 +64,7 @@
         "kind": "document",
         "url": "/",
         "status": 200,
-        "atMs": 35
-      },
-      {
-        "type": "http",
-        "kind": "script",
-        "url": "/sdk.js",
-        "status": 404,
-        "location": "index.html:9:11",
-        "atMs": 55
-      },
-      {
-        "type": "console",
-        "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "atMs": 55
-      },
-      {
-        "type": "transport",
-        "url": "/sdk.js",
-        "reason": "net::ERR_ABORTED",
-        "location": "index.html:9:11",
-        "atMs": 56
+        "atMs": 24
       },
       {
         "type": "http",
@@ -92,7 +72,27 @@
         "url": "/style.css",
         "status": 200,
         "location": "index.html:8:26",
-        "atMs": 57
+        "atMs": 42
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/sdk.js",
+        "status": 404,
+        "location": "index.html:9:11",
+        "atMs": 44
+      },
+      {
+        "type": "console",
+        "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "atMs": 44
+      },
+      {
+        "type": "transport",
+        "url": "/sdk.js",
+        "reason": "net::ERR_ABORTED",
+        "location": "index.html:9:11",
+        "atMs": 46
       },
       {
         "type": "http",
@@ -101,7 +101,7 @@
         "status": 200,
         "location": "index.html:45:24",
         "target": "img#hero[src]",
-        "atMs": 59
+        "atMs": 46
       },
       {
         "type": "http",
@@ -109,14 +109,14 @@
         "url": "/game.js",
         "status": 200,
         "location": "index.html:10:17",
-        "atMs": 88
+        "atMs": 52
       },
       {
         "type": "http",
         "kind": "image",
         "url": "/assets/meadow.svg",
         "status": 200,
-        "atMs": 98
+        "atMs": 70
       }
     ],
     "windowMs": 1700,
@@ -199,10 +199,30 @@
     ],
     "issues": [],
     "limitations": [],
-    "runs": []
+    "runs": [],
+    "callGraph": {
+      "functions": 9,
+      "calls": 33,
+      "linked": 27,
+      "limited": false,
+      "routes": [
+        {
+          "api": "localStorage.setItem",
+          "location": "game.js:67:13",
+          "conditions": [
+            "если active !== -…",
+            "если caught",
+            "если score > best"
+          ],
+          "linked": true,
+          "entry": false,
+          "path": "callback@2654 (game.js:98:3) → advance (game.js:39:29) → hide (game.js:67:13) → localStorage.setItem"
+        }
+      ]
+    }
   },
   "publication": {
-    "durationMs": 3231,
+    "durationMs": 2162,
     "media": [
       {
         "role": "icon",
@@ -2186,6 +2206,6 @@
   ],
   "active": 0,
   "reviews": 1,
-  "durationMs": 28021,
-  "queueMs": 4
+  "durationMs": 23958,
+  "queueMs": 5
 }

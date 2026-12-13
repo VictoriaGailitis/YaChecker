@@ -7,11 +7,11 @@
   "profile": "fixture-adapter",
   "scope": "explore",
   "previousRunId": null,
-  "runId": "1a6cd1b6-13f6-4be7-920d-64e6f098c097",
+  "runId": "0e5f37f7-a187-4d76-8a70-1ba1a8a3e184",
   "fileName": "release-1.zip",
   "sha256": "d9f216f8440312f1043025396bdf3e44a0bb3efbb6621b7e7e61e44a371b8685",
-  "startedAt": 1797144655563,
-  "queuedAt": 1797144655553,
+  "startedAt": 1797148251522,
+  "queuedAt": 1797148251518,
   "archive": {
     "paths": [
       "index.html",
@@ -58,7 +58,7 @@
         "kind": "document",
         "url": "/",
         "status": 200,
-        "atMs": 54
+        "atMs": 65
       },
       {
         "type": "http",
@@ -66,20 +66,7 @@
         "url": "/style.css",
         "status": 200,
         "location": "index.html:8:26",
-        "atMs": 94
-      },
-      {
-        "type": "http",
-        "kind": "script",
-        "url": "/sdk.js",
-        "status": 200,
-        "location": "index.html:9:11",
-        "atMs": 97
-      },
-      {
-        "type": "sdk",
-        "phase": "loaded",
-        "atMs": 103
+        "atMs": 107
       },
       {
         "type": "http",
@@ -88,7 +75,20 @@
         "status": 200,
         "location": "index.html:45:24",
         "target": "img#hero[src]",
-        "atMs": 105
+        "atMs": 117
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/sdk.js",
+        "status": 200,
+        "location": "index.html:9:11",
+        "atMs": 123
+      },
+      {
+        "type": "sdk",
+        "phase": "loaded",
+        "atMs": 137
       },
       {
         "type": "http",
@@ -96,39 +96,39 @@
         "url": "/game.js",
         "status": 200,
         "location": "index.html:10:17",
-        "atMs": 125
+        "atMs": 170
       },
       {
         "type": "http",
         "kind": "image",
         "url": "/assets/meadow.svg",
         "status": 200,
-        "atMs": 143
+        "atMs": 186
       },
       {
         "type": "sdk",
         "phase": "init",
-        "atMs": 143
+        "atMs": 187
       },
       {
         "type": "sdk",
         "phase": "resolved",
-        "atMs": 148
+        "atMs": 192
       },
       {
         "type": "sdk",
         "phase": "ready",
-        "atMs": 148
+        "atMs": 193
       },
       {
         "type": "action",
         "message": "Нажатие · Играть",
-        "atMs": 4919
+        "atMs": 4372
       },
       {
         "type": "action",
         "message": "Нажатие · Пауза",
-        "atMs": 6824
+        "atMs": 6091
       }
     ],
     "windowMs": 1700,
@@ -240,7 +240,7 @@
                 "y": 511.1875
               },
               "noise": 0,
-              "change": 53.66,
+              "change": 54.64,
               "localNoise": 0,
               "localChange": 79.12,
               "reaction": "changed",
@@ -254,7 +254,7 @@
                 "x": 480,
                 "y": 585.9765625
               },
-              "noise": 1.28,
+              "noise": 1.43,
               "change": 15.46,
               "localNoise": 0,
               "localChange": 77.78,
@@ -382,9 +382,9 @@
                 "y": 520.0234375
               },
               "noise": 0,
-              "change": 43.97,
+              "change": 43.94,
               "localNoise": 0,
-              "localChange": 82.08,
+              "localChange": 81.87,
               "reaction": "changed",
               "events": [],
               "frame": 1
@@ -454,10 +454,30 @@
     ],
     "issues": [],
     "limitations": [],
-    "runs": []
+    "runs": [],
+    "callGraph": {
+      "functions": 9,
+      "calls": 33,
+      "linked": 27,
+      "limited": false,
+      "routes": [
+        {
+          "api": "localStorage.setItem",
+          "location": "game.js:67:13",
+          "conditions": [
+            "если active !== -…",
+            "если caught",
+            "если score > best"
+          ],
+          "linked": true,
+          "entry": false,
+          "path": "callback@2654 (game.js:98:3) → advance (game.js:39:29) → hide (game.js:67:13) → localStorage.setItem"
+        }
+      ]
+    }
   },
   "publication": {
-    "durationMs": 2439,
+    "durationMs": 1781,
     "media": [
       {
         "role": "icon",
@@ -573,7 +593,7 @@
           "bits": "0111010000000111101100101011001010010110100101101001001000101001",
           "edges": 4.57,
           "bars": false,
-          "distance": 3,
+          "distance": 5,
           "ref": "frame-m1"
         },
         "preview": 5,
@@ -2624,6 +2644,6 @@
   ],
   "active": 8,
   "reviews": 3,
-  "durationMs": 18288,
-  "queueMs": 10
+  "durationMs": 16607,
+  "queueMs": 4
 }

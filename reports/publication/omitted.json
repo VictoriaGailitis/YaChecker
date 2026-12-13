@@ -2,12 +2,12 @@
   "projectId": "Карточка",
   "profile": "fixture-adapter",
   "scope": "explore",
-  "previousRunId": "c6511185-b671-4c27-9f99-4dca8f04ae66",
-  "runId": "47940c2e-4f94-45fd-af2f-0527978b5769",
+  "previousRunId": "23806e39-c44b-4236-bb98-62329106d226",
+  "runId": "fcd33a27-efdd-49a2-8404-1caa4d1ed3b6",
   "fileName": "release-2.zip",
   "sha256": "c73e315c529a9e9595daee06e3071e97d23dd414ba42161aa07950e149e36b2a",
-  "startedAt": 1797144692678,
-  "queuedAt": 1797144692667,
+  "startedAt": 1797148283960,
+  "queuedAt": 1797148283955,
   "archive": {
     "paths": [
       "index.html",
@@ -54,7 +54,7 @@
         "kind": "document",
         "url": "/",
         "status": 200,
-        "atMs": 39
+        "atMs": 22
       },
       {
         "type": "http",
@@ -62,15 +62,7 @@
         "url": "/style.css",
         "status": 200,
         "location": "index.html:8:26",
-        "atMs": 65
-      },
-      {
-        "type": "http",
-        "kind": "script",
-        "url": "/sdk.js",
-        "status": 200,
-        "location": "index.html:9:11",
-        "atMs": 66
+        "atMs": 40
       },
       {
         "type": "http",
@@ -79,12 +71,20 @@
         "status": 200,
         "location": "index.html:45:24",
         "target": "img#hero[src]",
-        "atMs": 71
+        "atMs": 46
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/sdk.js",
+        "status": 200,
+        "location": "index.html:9:11",
+        "atMs": 46
       },
       {
         "type": "sdk",
         "phase": "loaded",
-        "atMs": 73
+        "atMs": 48
       },
       {
         "type": "http",
@@ -92,45 +92,45 @@
         "url": "/game.js",
         "status": 200,
         "location": "index.html:10:17",
-        "atMs": 78
+        "atMs": 62
       },
       {
         "type": "http",
         "kind": "image",
         "url": "/assets/meadow.svg",
         "status": 200,
-        "atMs": 105
+        "atMs": 73
       },
       {
         "type": "sdk",
         "phase": "init",
-        "atMs": 105
+        "atMs": 73
       },
       {
         "type": "sdk",
         "phase": "resolved",
-        "atMs": 112
+        "atMs": 74
       },
       {
         "type": "sdk",
         "phase": "ready",
-        "atMs": 112
+        "atMs": 75
       },
       {
         "type": "exception",
         "message": "Badger preview unavailable",
         "stack": "Error: Badger preview unavailable\n    at /game.js:130:23",
-        "atMs": 117
+        "atMs": 92
       },
       {
         "type": "action",
         "message": "Нажатие · Играть",
-        "atMs": 4603
+        "atMs": 3812
       },
       {
         "type": "action",
         "message": "Нажатие · Пауза",
-        "atMs": 6457
+        "atMs": 5463
       }
     ],
     "windowMs": 1700,
@@ -242,7 +242,7 @@
                 "y": 511.1875
               },
               "noise": 0,
-              "change": 54.63,
+              "change": 54.11,
               "localNoise": 0,
               "localChange": 79.12,
               "reaction": "changed",
@@ -256,8 +256,8 @@
                 "x": 480,
                 "y": 585.9765625
               },
-              "noise": 1.42,
-              "change": 15.47,
+              "noise": 1.13,
+              "change": 15.46,
               "localNoise": 0,
               "localChange": 77.78,
               "reaction": "changed",
@@ -384,7 +384,7 @@
                 "y": 520.0234375
               },
               "noise": 0,
-              "change": 43.09,
+              "change": 43.15,
               "localNoise": 0,
               "localChange": 80.22,
               "reaction": "changed",
@@ -398,7 +398,7 @@
                 "x": 187.484375,
                 "y": 568.390625
               },
-              "noise": 1.4,
+              "noise": 1.58,
               "change": 19.76,
               "localNoise": 0,
               "localChange": 79.08,
@@ -456,7 +456,27 @@
     ],
     "issues": [],
     "limitations": [],
-    "runs": []
+    "runs": [],
+    "callGraph": {
+      "functions": 9,
+      "calls": 35,
+      "linked": 27,
+      "limited": false,
+      "routes": [
+        {
+          "api": "localStorage.setItem",
+          "location": "game.js:67:13",
+          "conditions": [
+            "если active !== -…",
+            "если caught",
+            "если score > best"
+          ],
+          "linked": true,
+          "entry": false,
+          "path": "callback@2654 (game.js:98:3) → advance (game.js:39:29) → hide (game.js:67:13) → localStorage.setItem"
+        }
+      ]
+    }
   },
   "schemaVersion": 1,
   "checks": [
@@ -1909,7 +1929,7 @@
         "fingerprint": "js.uncaught|/game.js||Badger preview unavailable",
         "location": "/game.js:130:23",
         "stack": "Error: Badger preview unavailable\n    at /game.js:130:23",
-        "atMs": 117,
+        "atMs": 92,
         "evidence": "Error: Badger preview unavailable\n    at /game.js:130:23",
         "group": "js",
         "checkId": "js.uncaught",
@@ -1918,7 +1938,7 @@
         "rule": "1.14"
       },
       "change": "persistent",
-      "sourceRunId": "c6511185-b671-4c27-9f99-4dca8f04ae66"
+      "sourceRunId": "23806e39-c44b-4236-bb98-62329106d226"
     },
     {
       "issue": {
@@ -1935,7 +1955,7 @@
         "review": false,
         "fingerprint": "[\"publication.cover\",\"cover\"]"
       },
-      "sourceRunId": "c6511185-b671-4c27-9f99-4dca8f04ae66",
+      "sourceRunId": "23806e39-c44b-4236-bb98-62329106d226",
       "change": "unknown",
       "reason": "Не приложен комплект публикации"
     },
@@ -1954,7 +1974,7 @@
         "review": false,
         "fingerprint": "[\"publication.short\",\"texts.ru.short\"]"
       },
-      "sourceRunId": "c6511185-b671-4c27-9f99-4dca8f04ae66",
+      "sourceRunId": "23806e39-c44b-4236-bb98-62329106d226",
       "change": "unknown",
       "reason": "Не приложен комплект публикации"
     },
@@ -1973,13 +1993,13 @@
         "review": false,
         "fingerprint": "[\"publication.screens\",\"mobile[1]\"]"
       },
-      "sourceRunId": "c6511185-b671-4c27-9f99-4dca8f04ae66",
+      "sourceRunId": "23806e39-c44b-4236-bb98-62329106d226",
       "change": "unknown",
       "reason": "Не приложен комплект публикации"
     }
   ],
   "active": 1,
   "reviews": 0,
-  "durationMs": 15335,
-  "queueMs": 11
+  "durationMs": 13095,
+  "queueMs": 5
 }

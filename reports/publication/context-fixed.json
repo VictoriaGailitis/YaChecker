@@ -3,12 +3,12 @@
   "projectId": "Контекст",
   "profile": "fixture-adapter",
   "scope": "behavior",
-  "previousRunId": "4308eb05-694e-491e-97b1-1c11a9fde0b7",
-  "runId": "fedd7026-529e-4d32-ba6c-a4ca6e76e905",
+  "previousRunId": "0cbbcdd7-5a4a-4eb3-a957-17d1b08d6c98",
+  "runId": "09ee6995-0579-4154-ae29-458782e02f90",
   "fileName": "context-fixed.zip",
   "sha256": "70f0aef582edc92142bd648f0b341e4bdbcc4acd42e502c793b2610e503b87ed",
-  "startedAt": 1797144783478,
-  "queuedAt": 1797144783475,
+  "startedAt": 1797148367455,
+  "queuedAt": 1797148367450,
   "archive": {
     "paths": [
       "index.html",
@@ -60,7 +60,7 @@
         "kind": "document",
         "url": "/",
         "status": 200,
-        "atMs": 30
+        "atMs": 24
       },
       {
         "type": "http",
@@ -68,20 +68,7 @@
         "url": "/style.css",
         "status": 200,
         "location": "index.html:8:26",
-        "atMs": 49
-      },
-      {
-        "type": "http",
-        "kind": "script",
-        "url": "/sdk.js",
-        "status": 200,
-        "location": "index.html:9:11",
-        "atMs": 53
-      },
-      {
-        "type": "sdk",
-        "phase": "loaded",
-        "atMs": 55
+        "atMs": 50
       },
       {
         "type": "http",
@@ -90,7 +77,20 @@
         "status": 200,
         "location": "index.html:45:24",
         "target": "img#hero[src]",
-        "atMs": 56
+        "atMs": 52
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/sdk.js",
+        "status": 200,
+        "location": "index.html:9:11",
+        "atMs": 54
+      },
+      {
+        "type": "sdk",
+        "phase": "loaded",
+        "atMs": 57
       },
       {
         "type": "http",
@@ -98,7 +98,7 @@
         "url": "/game.js",
         "status": 200,
         "location": "index.html:10:17",
-        "atMs": 82
+        "atMs": 75
       },
       {
         "type": "http",
@@ -106,41 +106,41 @@
         "url": "/storage.js",
         "status": 200,
         "location": "index.html:11:15",
-        "atMs": 83
+        "atMs": 79
       },
       {
         "type": "http",
         "kind": "image",
         "url": "/assets/meadow.svg",
         "status": 200,
-        "atMs": 90
+        "atMs": 87
       },
       {
         "type": "sdk",
         "phase": "init",
-        "atMs": 93
+        "atMs": 88
       },
       {
         "type": "sdk",
         "phase": "resolved",
-        "atMs": 94
+        "atMs": 89
       },
       {
         "type": "sdk",
         "phase": "ready",
-        "atMs": 94
+        "atMs": 90
       },
       {
         "type": "action",
         "message": "Нажатие · Играть",
-        "atMs": 4666
+        "atMs": 4006
       },
       {
         "type": "http",
         "kind": "document",
         "url": "/",
         "status": 200,
-        "atMs": 6639
+        "atMs": 5856
       },
       {
         "type": "http",
@@ -148,21 +148,7 @@
         "url": "/style.css",
         "status": 200,
         "location": "index.html:8:26",
-        "atMs": 6672
-      },
-      {
-        "type": "http",
-        "kind": "script",
-        "url": "/sdk.js",
-        "status": 200,
-        "location": "index.html:9:11",
-        "atMs": 6675
-      },
-      {
-        "type": "console",
-        "phase": "loaded",
-        "atMs": 6678,
-        "message": "Повторный запуск SDK · loaded"
+        "atMs": 5884
       },
       {
         "type": "http",
@@ -171,15 +157,21 @@
         "status": 200,
         "location": "index.html:45:24",
         "target": "img#hero[src]",
-        "atMs": 6681
+        "atMs": 5886
       },
       {
         "type": "http",
         "kind": "script",
-        "url": "/storage.js",
+        "url": "/sdk.js",
         "status": 200,
-        "location": "index.html:11:15",
-        "atMs": 6689
+        "location": "index.html:9:11",
+        "atMs": 5888
+      },
+      {
+        "type": "console",
+        "phase": "loaded",
+        "atMs": 5888,
+        "message": "Повторный запуск SDK · loaded"
       },
       {
         "type": "http",
@@ -187,31 +179,39 @@
         "url": "/game.js",
         "status": 200,
         "location": "index.html:10:17",
-        "atMs": 6692
+        "atMs": 5898
       },
       {
         "type": "http",
         "kind": "image",
         "url": "/assets/meadow.svg",
         "status": 200,
-        "atMs": 6704
+        "atMs": 5904
+      },
+      {
+        "type": "http",
+        "kind": "script",
+        "url": "/storage.js",
+        "status": 200,
+        "location": "index.html:11:15",
+        "atMs": 5905
       },
       {
         "type": "console",
         "phase": "init",
-        "atMs": 6704,
+        "atMs": 5905,
         "message": "Повторный запуск SDK · init"
       },
       {
         "type": "console",
         "phase": "resolved",
-        "atMs": 6705,
+        "atMs": 5905,
         "message": "Повторный запуск SDK · resolved"
       },
       {
         "type": "console",
         "phase": "ready",
-        "atMs": 6705,
+        "atMs": 5905,
         "message": "Повторный запуск SDK · ready"
       }
     ],
@@ -324,7 +324,7 @@
                 "y": 511.1875
               },
               "noise": 0,
-              "change": 53.66,
+              "change": 53.26,
               "localNoise": 0,
               "localChange": 79.12,
               "reaction": "changed",
@@ -451,7 +451,7 @@
                 "y": 520.0234375
               },
               "noise": 0,
-              "change": 43.09,
+              "change": 43.15,
               "localNoise": 0,
               "localChange": 80.22,
               "reaction": "changed",
@@ -705,7 +705,87 @@
       }
     ],
     "limitations": [],
-    "runs": []
+    "runs": [],
+    "callGraph": {
+      "functions": 13,
+      "calls": 35,
+      "linked": 27,
+      "limited": false,
+      "routes": [
+        {
+          "api": "localStorage.setItem",
+          "location": "game.js:67:13",
+          "conditions": [
+            "если active !== -…",
+            "если caught",
+            "если score > best"
+          ],
+          "linked": true,
+          "entry": false,
+          "path": "callback@2654 (game.js:98:3) → advance (game.js:39:29) → hide (game.js:67:13) → localStorage.setItem"
+        },
+        {
+          "api": "localStorage.setItem",
+          "location": "storage.js:1:50",
+          "conditions": [
+            "если localStorage.getItem(…) === null"
+          ],
+          "linked": false,
+          "entry": true,
+          "path": "модуль (storage.js:1:50) → localStorage.setItem"
+        },
+        {
+          "api": "localStorage.setItem",
+          "location": "storage.js:2:63",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "callback@151 (storage.js:2:63) → localStorage.setItem"
+        },
+        {
+          "api": "canvas.getContext",
+          "location": "webgl.js:1:32",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "draw (webgl.js:1:32) → canvas.getContext"
+        },
+        {
+          "api": "FB.login",
+          "location": "login.js:1:74",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "callback@69 (login.js:1:74) → FB.login"
+        },
+        {
+          "api": "sdk.adv.showFullscreenAdv",
+          "location": "ads.js:1:35",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "showAd (ads.js:1:35) → sdk.adv.showFullscreenAdv"
+        },
+        {
+          "api": "music.play",
+          "location": "audio.js:1:74",
+          "conditions": [
+            "иначе · document.hidden"
+          ],
+          "linked": false,
+          "entry": false,
+          "path": "onVisibilityChange (audio.js:1:74) → music.play"
+        },
+        {
+          "api": "location.href",
+          "location": "redirect.js:1:46",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "callback@40 (redirect.js:1:46) → location.href"
+        }
+      ]
+    }
   },
   "context": {
     "rows": [
@@ -717,6 +797,16 @@
         "api": "localStorage.setItem",
         "target": "[\"storage.js\",\"storage\",\"localStorage.setItem\",\"level.progress\",0]",
         "observation": "same",
+        "route": {
+          "api": "localStorage.setItem",
+          "location": "storage.js:1:50",
+          "conditions": [
+            "если localStorage.getItem(…) === null"
+          ],
+          "linked": false,
+          "entry": true,
+          "path": "модуль (storage.js:1:50) → localStorage.setItem"
+        },
         "choice": "safe",
         "probabilities": {
           "risk": 0.04194705061126298,
@@ -724,7 +814,7 @@
           "unclear": 0.03488108210543431
         },
         "tokens": 174,
-        "ms": 1266
+        "ms": 953
       },
       {
         "kind": "webgl",
@@ -732,6 +822,14 @@
         "location": "webgl.js:1:32",
         "api": "canvas.getContext",
         "target": "[\"webgl.js\",\"webgl\",\"canvas.getContext\",null,0]",
+        "route": {
+          "api": "canvas.getContext",
+          "location": "webgl.js:1:32",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "draw (webgl.js:1:32) → canvas.getContext"
+        },
         "choice": "safe",
         "probabilities": {
           "risk": 0.04592668358828047,
@@ -739,7 +837,7 @@
           "unclear": 0.012785077930538645
         },
         "tokens": 144,
-        "ms": 1062
+        "ms": 797
       },
       {
         "kind": "login",
@@ -747,6 +845,14 @@
         "location": "login.js:1:74",
         "api": "FB.login",
         "target": "[\"login.js\",\"login\",\"FB.login\",null,0]",
+        "route": {
+          "api": "FB.login",
+          "location": "login.js:1:74",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "callback@69 (login.js:1:74) → FB.login"
+        },
         "choice": "safe",
         "probabilities": {
           "risk": 0.40484768873769966,
@@ -754,7 +860,7 @@
           "unclear": 0.1712165354016338
         },
         "tokens": 137,
-        "ms": 985
+        "ms": 703
       },
       {
         "kind": "ads",
@@ -762,6 +868,14 @@
         "location": "ads.js:1:35",
         "api": "sdk.adv.showFullscreenAdv",
         "target": "[\"ads.js\",\"ads\",\"sdk.adv.showFullscreenAdv\",null,0]",
+        "route": {
+          "api": "sdk.adv.showFullscreenAdv",
+          "location": "ads.js:1:35",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "showAd (ads.js:1:35) → sdk.adv.showFullscreenAdv"
+        },
         "choice": "safe",
         "probabilities": {
           "risk": 0.01667146802960388,
@@ -769,7 +883,7 @@
           "unclear": 0.022256719323912308
         },
         "tokens": 150,
-        "ms": 1015
+        "ms": 797
       },
       {
         "kind": "audio",
@@ -777,6 +891,16 @@
         "location": "audio.js:1:74",
         "api": "music.play",
         "target": "[\"audio.js\",\"audio\",\"music.play\",null,0]",
+        "route": {
+          "api": "music.play",
+          "location": "audio.js:1:74",
+          "conditions": [
+            "иначе · document.hidden"
+          ],
+          "linked": false,
+          "entry": false,
+          "path": "onVisibilityChange (audio.js:1:74) → music.play"
+        },
         "choice": "safe",
         "probabilities": {
           "risk": 0.07259123392590111,
@@ -784,7 +908,7 @@
           "unclear": 0.061213936590503185
         },
         "tokens": 135,
-        "ms": 1016
+        "ms": 781
       },
       {
         "kind": "redirect",
@@ -792,6 +916,14 @@
         "location": "redirect.js:1:46",
         "api": "location.href",
         "target": "[\"redirect.js\",\"redirect\",\"location.href\",null,0]",
+        "route": {
+          "api": "location.href",
+          "location": "redirect.js:1:46",
+          "conditions": [],
+          "linked": false,
+          "entry": false,
+          "path": "callback@40 (redirect.js:1:46) → location.href"
+        },
         "choice": "risk",
         "probabilities": {
           "risk": 0.8013376009851324,
@@ -799,10 +931,10 @@
           "unclear": 0.026921290079679014
         },
         "tokens": 144,
-        "ms": 1109
+        "ms": 828
       }
     ],
-    "durationMs": 20016,
+    "durationMs": 15168,
     "model": "T-Decision 1 · 0.8B Q4_K_M"
   },
   "schemaVersion": 1,
@@ -2491,7 +2623,7 @@
         "fingerprint": "[\"js.external_auth\",\"[\\\"login.js\\\",\\\"FB.login(…)\\\"]\"]"
       },
       "change": "persistent",
-      "sourceRunId": "4308eb05-694e-491e-97b1-1c11a9fde0b7"
+      "sourceRunId": "0cbbcdd7-5a4a-4eb3-a957-17d1b08d6c98"
     },
     {
       "issue": {
@@ -2511,7 +2643,7 @@
         "fingerprint": "[\"code.external_link\",\"[\\\"redirect.js\\\",\\\"location.href → https://example.invalid/continue\\\"]\"]"
       },
       "change": "persistent",
-      "sourceRunId": "4308eb05-694e-491e-97b1-1c11a9fde0b7"
+      "sourceRunId": "0cbbcdd7-5a4a-4eb3-a957-17d1b08d6c98"
     },
     {
       "issue": {
@@ -2530,7 +2662,7 @@
         "fingerprint": "[\"context.redirect\",\"[\\\"redirect.js\\\",\\\"redirect\\\",\\\"location.href\\\",null,0]\"]"
       },
       "change": "persistent",
-      "sourceRunId": "4308eb05-694e-491e-97b1-1c11a9fde0b7"
+      "sourceRunId": "0cbbcdd7-5a4a-4eb3-a957-17d1b08d6c98"
     },
     {
       "issue": {
@@ -2548,7 +2680,7 @@
         "review": true,
         "fingerprint": "[\"audit.webgl_guard\",\"webgl.js|webgl → gl.clear\"]"
       },
-      "sourceRunId": "4308eb05-694e-491e-97b1-1c11a9fde0b7",
+      "sourceRunId": "0cbbcdd7-5a4a-4eb3-a957-17d1b08d6c98",
       "change": "resolved",
       "reason": "Тот же файл проверен повторно. Признак исчез."
     },
@@ -2568,7 +2700,7 @@
         "review": true,
         "fingerprint": "[\"behavior.storage\",\"localStorage · level.progress\"]"
       },
-      "sourceRunId": "4308eb05-694e-491e-97b1-1c11a9fde0b7",
+      "sourceRunId": "0cbbcdd7-5a4a-4eb3-a957-17d1b08d6c98",
       "change": "resolved",
       "reason": "На том же объекте проведён повторный замер. Признак исчез."
     },
@@ -2588,7 +2720,7 @@
         "review": true,
         "fingerprint": "[\"context.login\",\"[\\\"login.js\\\",\\\"login\\\",\\\"FB.login\\\",null,0]\"]"
       },
-      "sourceRunId": "4308eb05-694e-491e-97b1-1c11a9fde0b7",
+      "sourceRunId": "0cbbcdd7-5a4a-4eb3-a957-17d1b08d6c98",
       "change": "unknown",
       "reason": "Требуется ручная проверка"
     },
@@ -2608,7 +2740,7 @@
         "review": true,
         "fingerprint": "[\"context.webgl\",\"[\\\"webgl.js\\\",\\\"webgl\\\",\\\"canvas.getContext\\\",null,0]\"]"
       },
-      "sourceRunId": "4308eb05-694e-491e-97b1-1c11a9fde0b7",
+      "sourceRunId": "0cbbcdd7-5a4a-4eb3-a957-17d1b08d6c98",
       "change": "unknown",
       "reason": "Требуется ручная проверка"
     },
@@ -2628,13 +2760,13 @@
         "review": true,
         "fingerprint": "[\"context.audio\",\"[\\\"audio.js\\\",\\\"audio\\\",\\\"music.play\\\",null,0]\"]"
       },
-      "sourceRunId": "4308eb05-694e-491e-97b1-1c11a9fde0b7",
+      "sourceRunId": "0cbbcdd7-5a4a-4eb3-a957-17d1b08d6c98",
       "change": "unknown",
       "reason": "Требуется ручная проверка"
     }
   ],
   "active": 0,
   "reviews": 3,
-  "durationMs": 36774,
-  "queueMs": 3
+  "durationMs": 30264,
+  "queueMs": 5
 }

@@ -2,12 +2,12 @@
   "projectId": "paths",
   "profile": "fixture-adapter",
   "scope": "paths",
-  "previousRunId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
-  "runId": "de8e59fa-a8f0-4131-a235-30ac160c27c2",
+  "previousRunId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
+  "runId": "b55d099c-ea2e-44ed-938c-e33c45ad9add",
   "fileName": "paths-2.zip",
   "sha256": "f552e8dea131cfb0aec3285ab825416bd23da7938081801df26496cddc0e7c8d",
-  "startedAt": 1797115447133,
-  "queuedAt": 1797115447122,
+  "startedAt": 1797147241043,
+  "queuedAt": 1797147241039,
   "archive": {
     "paths": [
       "index.html",
@@ -54,7 +54,7 @@
         "kind": "document",
         "url": "/",
         "status": 200,
-        "atMs": 32
+        "atMs": 43
       },
       {
         "type": "http",
@@ -62,7 +62,7 @@
         "url": "/style.css",
         "status": 200,
         "location": "index.html:8:26",
-        "atMs": 58
+        "atMs": 72
       },
       {
         "type": "http",
@@ -71,7 +71,7 @@
         "status": 200,
         "location": "index.html:75:24",
         "target": "img#hero[src]",
-        "atMs": 62
+        "atMs": 79
       },
       {
         "type": "http",
@@ -79,12 +79,12 @@
         "url": "/sdk.js",
         "status": 200,
         "location": "index.html:9:11",
-        "atMs": 63
+        "atMs": 80
       },
       {
         "type": "sdk",
         "phase": "loaded",
-        "atMs": 70
+        "atMs": 88
       },
       {
         "type": "http",
@@ -92,7 +92,7 @@
         "url": "/game.js",
         "status": 200,
         "location": "index.html:10:17",
-        "atMs": 105
+        "atMs": 135
       },
       {
         "type": "http",
@@ -100,29 +100,29 @@
         "url": "/pages.js",
         "status": 200,
         "location": "index.html:11:15",
-        "atMs": 107
+        "atMs": 136
       },
       {
         "type": "http",
         "kind": "image",
         "url": "/assets/meadow.svg",
         "status": 200,
-        "atMs": 121
+        "atMs": 159
       },
       {
         "type": "sdk",
         "phase": "init",
-        "atMs": 121
+        "atMs": 160
       },
       {
         "type": "sdk",
         "phase": "resolved",
-        "atMs": 128
+        "atMs": 165
       },
       {
         "type": "sdk",
         "phase": "ready",
-        "atMs": 128
+        "atMs": 167
       }
     ],
     "windowMs": 1700,
@@ -223,7 +223,23 @@
               "Помощь",
               "Играть"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "settings",
+                "label": "Настройки"
+              },
+              {
+                "key": "help",
+                "label": "Помощь"
+              },
+              {
+                "key": "play",
+                "label": "Играть"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 1,
@@ -233,7 +249,15 @@
             "controls": [
               "Аудио"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "sound",
+                "label": "Аудио"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 2,
@@ -243,7 +267,15 @@
             "controls": [
               "Назад"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "back",
+                "label": "Назад"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 3,
@@ -253,7 +285,15 @@
             "controls": [
               "Правила"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "rules",
+                "label": "Правила"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 4,
@@ -263,7 +303,15 @@
             "controls": [
               "Назад"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "back",
+                "label": "Назад"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 5,
@@ -273,7 +321,15 @@
             "controls": [
               "Пауза"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "pause",
+                "label": "Пауза"
+              }
+            ],
+            "partial": false,
+            "ignored": 9
           },
           {
             "id": 6,
@@ -283,7 +339,15 @@
             "controls": [
               "Продолжить"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "resume",
+                "label": "Продолжить"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 7,
@@ -293,7 +357,15 @@
             "controls": [
               "Пауза"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "pause",
+                "label": "Пауза"
+              }
+            ],
+            "partial": false,
+            "ignored": 9
           }
         ],
         "edges": [
@@ -322,7 +394,7 @@
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 1,
               "delta": 3.38
             }
@@ -355,7 +427,7 @@
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 2,
               "delta": 0.93
             }
@@ -416,7 +488,7 @@
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 3,
               "delta": 0.93
             }
@@ -450,13 +522,13 @@
                 "type": "rejection",
                 "message": "Rules unavailable",
                 "stack": "Error: Rules unavailable\n    at el.onclick (/pages.js:21:42)",
-                "atMs": 2484
+                "atMs": 2929
               },
               {
                 "type": "exception",
                 "message": "Rules unavailable",
                 "stack": "Error: Rules unavailable\n    at el.onclick (/pages.js:21:42)",
-                "atMs": 2485
+                "atMs": 2931
               }
             ],
             "confirmed": true,
@@ -464,7 +536,7 @@
               "js.unhandled_rejection"
             ],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 4,
               "delta": 0.93
             }
@@ -489,14 +561,14 @@
             "scrolled": false,
             "source": "DOM",
             "noise": 0,
-            "change": 54.06,
+            "change": 53.64,
             "events": [],
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 5,
-              "delta": 2.34
+              "delta": 2.6
             }
           },
           {
@@ -521,15 +593,15 @@
             "y": 585.9765625,
             "scrolled": false,
             "source": "DOM",
-            "noise": 0,
-            "change": 16.16,
+            "noise": 1.27,
+            "change": 15.47,
             "events": [],
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 6,
-              "delta": 0.04
+              "delta": 0
             }
           },
           {
@@ -558,14 +630,14 @@
             "scrolled": false,
             "source": "DOM",
             "noise": 0,
-            "change": 16.46,
+            "change": 16.31,
             "events": [],
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 7,
-              "delta": 2.8
+              "delta": 2.61
             }
           }
         ],
@@ -581,7 +653,7 @@
             "fingerprint": "[\"desktop/help/rules\",\"js.unhandled_rejection|/pages.js|el.onclick|Rules unavailable\"]",
             "location": "/pages.js:21:42",
             "stack": "Error: Rules unavailable\n    at el.onclick (/pages.js:21:42)",
-            "atMs": 2484,
+            "atMs": 2929,
             "evidence": "Компьютер · Помощь → Правила\nError: Rules unavailable\n    at el.onclick (/pages.js:21:42)",
             "group": "js",
             "checkId": "js.unhandled_rejection",
@@ -627,10 +699,94 @@
               "destination": "da1465ea803e4bd1f8ce",
               "frame": 2
             },
-            "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+            "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
             "state": "reached"
           }
-        ]
+        ],
+        "coverage": {
+          "actions": [
+            {
+              "key": "settings",
+              "label": "Настройки",
+              "from": 0,
+              "state": "confirmed",
+              "path": "settings"
+            },
+            {
+              "key": "help",
+              "label": "Помощь",
+              "from": 0,
+              "state": "confirmed",
+              "path": "help"
+            },
+            {
+              "key": "play",
+              "label": "Играть",
+              "from": 0,
+              "state": "confirmed",
+              "path": "play"
+            },
+            {
+              "key": "sound",
+              "label": "Аудио",
+              "from": 1,
+              "state": "confirmed",
+              "path": "settings/sound"
+            },
+            {
+              "key": "back",
+              "label": "Назад",
+              "from": 2,
+              "state": "confirmed",
+              "path": "settings/sound/back"
+            },
+            {
+              "key": "rules",
+              "label": "Правила",
+              "from": 3,
+              "state": "fault",
+              "path": "help/rules",
+              "reason": "js.unhandled_rejection"
+            },
+            {
+              "key": "back",
+              "label": "Назад",
+              "from": 4,
+              "state": "untried",
+              "reason": "Ветка прервана после перехода"
+            },
+            {
+              "key": "pause",
+              "label": "Пауза",
+              "from": 5,
+              "state": "confirmed",
+              "path": "play/pause"
+            },
+            {
+              "key": "resume",
+              "label": "Продолжить",
+              "from": 6,
+              "state": "confirmed",
+              "path": "play/pause/resume"
+            },
+            {
+              "key": "pause",
+              "label": "Пауза",
+              "from": 7,
+              "state": "untried",
+              "reason": "Повтор состояния или действие вне бюджета"
+            }
+          ],
+          "confirmed": 7,
+          "faults": 1,
+          "untried": 2,
+          "uncertain": 0,
+          "ignored": 18,
+          "unnamed": 0,
+          "partial": 0,
+          "depth": 3,
+          "limit": 5
+        }
       },
       {
         "view": "mobile",
@@ -645,7 +801,23 @@
               "Помощь",
               "Играть"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "settings",
+                "label": "Настройки"
+              },
+              {
+                "key": "help",
+                "label": "Помощь"
+              },
+              {
+                "key": "play",
+                "label": "Играть"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 1,
@@ -655,7 +827,15 @@
             "controls": [
               "Аудио"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "sound",
+                "label": "Аудио"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 2,
@@ -665,7 +845,15 @@
             "controls": [
               "Назад"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "back",
+                "label": "Назад"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 3,
@@ -675,7 +863,15 @@
             "controls": [
               "Правила"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "rules",
+                "label": "Правила"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 4,
@@ -685,7 +881,15 @@
             "controls": [
               "Назад"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "back",
+                "label": "Назад"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 5,
@@ -695,7 +899,15 @@
             "controls": [
               "Пауза"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "pause",
+                "label": "Пауза"
+              }
+            ],
+            "partial": false,
+            "ignored": 9
           },
           {
             "id": 6,
@@ -705,7 +917,15 @@
             "controls": [
               "Продолжить"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "resume",
+                "label": "Продолжить"
+              }
+            ],
+            "partial": false,
+            "ignored": 0
           },
           {
             "id": 7,
@@ -715,7 +935,15 @@
             "controls": [
               "Пауза"
             ],
-            "unnamed": 0
+            "unnamed": 0,
+            "actions": [
+              {
+                "key": "pause",
+                "label": "Пауза"
+              }
+            ],
+            "partial": false,
+            "ignored": 9
           }
         ],
         "edges": [
@@ -744,7 +972,7 @@
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 1,
               "delta": 7.81
             }
@@ -779,13 +1007,13 @@
                 "kind": "fetch",
                 "url": "/assets/audio.json",
                 "status": 404,
-                "atMs": 2335
+                "atMs": 2541
               },
               {
                 "type": "transport",
                 "url": "/assets/audio.json",
                 "reason": "net::ERR_ABORTED",
-                "atMs": 2336
+                "atMs": 2542
               }
             ],
             "confirmed": true,
@@ -793,7 +1021,7 @@
               "resource.http"
             ],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 2,
               "delta": 2.2
             }
@@ -823,7 +1051,7 @@
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 3,
               "delta": 2.2
             }
@@ -856,7 +1084,7 @@
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 4,
               "delta": 2.2
             }
@@ -892,9 +1120,9 @@
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 0,
-              "delta": 2.52
+              "delta": 2.79
             }
           },
           {
@@ -917,14 +1145,14 @@
             "scrolled": false,
             "source": "DOM",
             "noise": 0,
-            "change": 43.83,
+            "change": 44.65,
             "events": [],
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 5,
-              "delta": 3.05
+              "delta": 0
             }
           },
           {
@@ -950,12 +1178,12 @@
             "scrolled": false,
             "source": "DOM",
             "noise": 0,
-            "change": 20.82,
+            "change": 20.92,
             "events": [],
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 6,
               "delta": 0
             }
@@ -986,14 +1214,14 @@
             "scrolled": false,
             "source": "DOM",
             "noise": 0,
-            "change": 20.9,
+            "change": 20.93,
             "events": [],
             "confirmed": true,
             "faults": [],
             "compare": {
-              "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+              "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
               "frame": 7,
-              "delta": 3.29
+              "delta": 3.26
             }
           }
         ],
@@ -1007,7 +1235,7 @@
             "verify": "Повторите путь «Настройки → Аудио». Повторите загрузку. Запрос того же элемента должен получить успешный ответ HTTP 2xx.",
             "fingerprint": "[\"mobile/settings/sound\",\"resource|/assets/audio.json\"]",
             "target": "/assets/audio.json",
-            "atMs": 2335,
+            "atMs": 2541,
             "location": "/assets/audio.json",
             "evidence": "Телефон · Настройки → Аудио\nGET /assets/audio.json → HTTP 404",
             "group": "resources",
@@ -1055,10 +1283,94 @@
               "destination": "da1465ea803e4bd1f8ce",
               "frame": 2
             },
-            "runId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+            "runId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
             "state": "reached"
           }
-        ]
+        ],
+        "coverage": {
+          "actions": [
+            {
+              "key": "settings",
+              "label": "Настройки",
+              "from": 0,
+              "state": "confirmed",
+              "path": "settings"
+            },
+            {
+              "key": "help",
+              "label": "Помощь",
+              "from": 0,
+              "state": "confirmed",
+              "path": "help"
+            },
+            {
+              "key": "play",
+              "label": "Играть",
+              "from": 0,
+              "state": "confirmed",
+              "path": "play"
+            },
+            {
+              "key": "sound",
+              "label": "Аудио",
+              "from": 1,
+              "state": "fault",
+              "path": "settings/sound",
+              "reason": "resource.http"
+            },
+            {
+              "key": "back",
+              "label": "Назад",
+              "from": 2,
+              "state": "untried",
+              "reason": "Ветка прервана после перехода"
+            },
+            {
+              "key": "rules",
+              "label": "Правила",
+              "from": 3,
+              "state": "confirmed",
+              "path": "help/rules"
+            },
+            {
+              "key": "back",
+              "label": "Назад",
+              "from": 4,
+              "state": "confirmed",
+              "path": "help/rules/back"
+            },
+            {
+              "key": "pause",
+              "label": "Пауза",
+              "from": 5,
+              "state": "confirmed",
+              "path": "play/pause"
+            },
+            {
+              "key": "resume",
+              "label": "Продолжить",
+              "from": 6,
+              "state": "confirmed",
+              "path": "play/pause/resume"
+            },
+            {
+              "key": "pause",
+              "label": "Пауза",
+              "from": 7,
+              "state": "untried",
+              "reason": "Повтор состояния или действие вне бюджета"
+            }
+          ],
+          "confirmed": 7,
+          "faults": 1,
+          "untried": 2,
+          "uncertain": 0,
+          "ignored": 18,
+          "unnamed": 0,
+          "partial": 0,
+          "depth": 3,
+          "limit": 5
+        }
       }
     ],
     "pathsRequested": true
@@ -1071,7 +1383,37 @@
     ],
     "issues": [],
     "limitations": [],
-    "runs": []
+    "runs": [],
+    "callGraph": {
+      "functions": 9,
+      "calls": 35,
+      "linked": 27,
+      "limited": false,
+      "routes": [
+        {
+          "api": "localStorage.setItem",
+          "location": "game.js:67:13",
+          "conditions": [
+            "если active !== -…",
+            "если caught",
+            "если score > best"
+          ],
+          "linked": true,
+          "entry": false,
+          "path": "callback@2654 (game.js:98:3) → advance (game.js:39:29) → hide (game.js:67:13) → localStorage.setItem"
+        },
+        {
+          "api": "fetch",
+          "location": "pages.js:16:27",
+          "conditions": [
+            "если innerWidth < …"
+          ],
+          "linked": false,
+          "entry": false,
+          "path": "callback@541 (pages.js:16:27) → fetch"
+        }
+      ]
+    }
   },
   "schemaVersion": 1,
   "checks": [
@@ -1813,6 +2155,471 @@
       "executionState": "completed",
       "status": "passed",
       "evidence": "Экранов · 16 · переходов · 16"
+    },
+    {
+      "checkId": "publication.manifest",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Разбор ZIP и объекта metadata.json.",
+      "fix": "Положите корректный metadata.json в корень второго архива.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.rating",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверка выбранного значения без оценки содержания.",
+      "fix": "Выберите 0+, 6+, 12+, 16+ или 18+ по содержанию игры.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.catalog",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Число категорий и тегов, регистр и длина ключевых слов.",
+      "fix": "Укажите 1–2 категории, до 20 тегов и до 100 символов ключевых слов строчными буквами через запятую.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.locales",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Сопоставление languages и texts.",
+      "fix": "Задайте список кодов языков без повторов и добавьте блок текста для каждого.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.title",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Считаем символы с пробелами · 1–50.",
+      "fix": "Заполните поле «Название» в пределах 1–50 символов.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.about",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Считаем символы с пробелами · 100–1000.",
+      "fix": "Заполните поле «Об игре» в пределах 100–1000 символов.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.howto",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Считаем символы с пробелами · 100–1000.",
+      "fix": "Заполните поле «Как играть» в пределах 100–1000 символов.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.seo",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Считаем символы с пробелами · 50–160.",
+      "fix": "Заполните поле «Описание для SEO» в пределах 50–160 символов. Необязательное поле можно убрать.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.short",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Считаем символы с пробелами · 1–70.",
+      "fix": "Заполните поле «Короткое описание» в пределах 1–70 символов. Необязательное поле можно убрать.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.case",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверяем первую букву и сплошные прописные.",
+      "fix": "Начните с прописной буквы и уберите сплошной верхний регистр.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.wording",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Ищем ссылки, контакты, повторы и рекламные обещания в названии.",
+      "fix": "Сверьте найденный фрагмент с требованиями к описанию.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.language",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Сравнение доли кириллицы и латиницы в ru и en.",
+      "fix": "Проверьте перевод блока и код языка.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.platforms",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверяем тип устройства, ориентацию и число снимков.",
+      "fix": "Для каждой заявленной платформы приложите минимум два снимка. Для мобильной задайте portrait или landscape.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.files",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Точное сопоставление путей из assets с содержимым ZIP.",
+      "fix": "Приложите иконку, обложку и горизонтальное видео. Сверьте регистр имён и пути.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.decode",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверка структуры и декодирования изображения или MP4.",
+      "fix": "Повторно экспортируйте материал из исходника в нужном формате.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.icon",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверка пикселей и формата по содержимому.",
+      "fix": "Экспортируйте PNG 512 × 512.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.cover",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверка пикселей и формата по содержимому.",
+      "fix": "Экспортируйте PNG 800 × 470.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.showcase",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Проверка пикселей и формата по содержимому.",
+      "fix": "Экспортируйте PNG/JPEG 1560 × 520.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.screens",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Формат, ориентация, пропорции и разрешение.",
+      "fix": "Нужен JPEG или 24-битный PNG, длинная сторона 1280–2560 пикселей, точная пропорция 16:9 или 9:16.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.duplicates",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "SHA-256 и расстояние между 64-битными dHash одной платформы.",
+      "fix": "Проверьте, показывают ли снимки разные моменты игры.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.quality",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Перепад яркости и тёмные края на уменьшенном изображении.",
+      "fix": "Проверьте резкость и отсутствие пустых рамок в оригинале.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.video",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "FFprobe проверяет реальный контейнер, разрешение, длительность и размер.",
+      "fix": "Для MP4 нужна высота от 400 px, до 28 с и 100 МБ, пропорции по назначению.",
+      "review": false,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.motion",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "FFmpeg анализирует одну выборку в секунду.",
+      "fix": "Проверьте ролик на паузы и чёрный экран. Статичное меню допустимо.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.ocr",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Tesseract распознаёт текст на изображениях и первом кадре выборки видео.",
+      "fix": "Проверьте распознанную ссылку на оригинале.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "publication.similarity",
+      "source": "publication",
+      "version": 1,
+      "group": "publication",
+      "description": "Сравнение dHash с наблюдаемым кадром того же устройства.",
+      "fix": "Сравните с реальным игровым экраном вручную. В меню и во время игры кадры могут сильно отличаться.",
+      "review": true,
+      "findings": 0,
+      "location": "metadata.json и медиа",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Не приложен комплект публикации",
+      "evidence": "Не приложен комплект публикации"
+    },
+    {
+      "checkId": "context.storage",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Прогресс безусловно стирается или обнуляется при открытии игры.»",
+      "fix": "Проверьте начальное значение, затем заработайте очки, перезагрузите игру и сравните прогресс.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
+    },
+    {
+      "checkId": "context.redirect",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Игра автоматически перенаправляет пользователя на внешний сайт.»",
+      "fix": "Проверьте, можно ли продолжать игру без перехода на другой сайт.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
+    },
+    {
+      "checkId": "context.login",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Сторонняя авторизация обязательна для начала игры.»",
+      "fix": "Запустите игру без авторизации и проверьте доступность старта.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
+    },
+    {
+      "checkId": "context.webgl",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Результат getContext используется без проверки на null.»",
+      "fix": "Проверьте поведение при недоступности WebGL.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
+    },
+    {
+      "checkId": "context.ads",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Игра продолжает идти при показе рекламы.»",
+      "fix": "Проверьте паузу, закрытие и ошибку рекламного вызова.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
+    },
+    {
+      "checkId": "context.audio",
+      "source": "context",
+      "version": 1,
+      "group": "context",
+      "description": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Звук явно продолжает играть при скрытии вкладки.»",
+      "fix": "Сверьте звук при скрытии вкладки и возвращении в игру.",
+      "review": true,
+      "findings": 0,
+      "location": "Контекст JavaScript",
+      "executionState": "skipped",
+      "status": "inconclusive",
+      "reason": "Эксперимент не выбран",
+      "evidence": "Эксперимент не выбран"
     }
   ],
   "extraChecks": [
@@ -2046,7 +2853,7 @@
         "fingerprint": "[\"desktop/help/rules\",\"js.unhandled_rejection|/pages.js|el.onclick|Rules unavailable\"]",
         "location": "/pages.js:21:42",
         "stack": "Error: Rules unavailable\n    at el.onclick (/pages.js:21:42)",
-        "atMs": 2484,
+        "atMs": 2929,
         "evidence": "Компьютер · Помощь → Правила\nError: Rules unavailable\n    at el.onclick (/pages.js:21:42)",
         "group": "js",
         "checkId": "js.unhandled_rejection",
@@ -2081,7 +2888,7 @@
         "verify": "Повторите путь «Настройки → Аудио». Повторите загрузку. Запрос того же элемента должен получить успешный ответ HTTP 2xx.",
         "fingerprint": "[\"mobile/settings/sound\",\"resource|/assets/audio.json\"]",
         "target": "/assets/audio.json",
-        "atMs": 2335,
+        "atMs": 2541,
         "location": "/assets/audio.json",
         "evidence": "Телефон · Настройки → Аудио\nGET /assets/audio.json → HTTP 404",
         "group": "resources",
@@ -2109,7 +2916,7 @@
         }
       },
       "change": "persistent",
-      "sourceRunId": "6fe58fd4-09b1-4182-b686-50564ef21f00"
+      "sourceRunId": "2127b817-0f58-464f-af3b-4c1e100cd8e1"
     },
     {
       "issue": {
@@ -2121,7 +2928,7 @@
         "fingerprint": "[\"desktop/settings/sound\",\"js.uncaught|/pages.js|HTMLButtonElement.openAudio|Audio mixer unavailable\"]",
         "location": "/pages.js:15:33",
         "stack": "Error: Audio mixer unavailable\n    at HTMLButtonElement.openAudio (/pages.js:15:33)",
-        "atMs": 2411,
+        "atMs": 2928,
         "evidence": "Компьютер · Настройки → Звук\nError: Audio mixer unavailable\n    at HTMLButtonElement.openAudio (/pages.js:15:33)",
         "group": "js",
         "checkId": "js.uncaught",
@@ -2146,13 +2953,13 @@
           "frame": 2
         }
       },
-      "sourceRunId": "6fe58fd4-09b1-4182-b686-50564ef21f00",
+      "sourceRunId": "2127b817-0f58-464f-af3b-4c1e100cd8e1",
       "change": "resolved",
       "reason": "Компьютер · Настройки → Аудио · повторно достигнут тот же экран, ошибка не повторилась за 850 мс наблюдения"
     }
   ],
   "active": 2,
   "reviews": 0,
-  "durationMs": 32040,
-  "queueMs": 11
+  "durationMs": 36210,
+  "queueMs": 4
 }
