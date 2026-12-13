@@ -35,5 +35,16 @@
     "paths-1": ["js.uncaught","resource.http"], "paths-2": ["resource.http","js.unhandled_rejection"],
     "paths-3": [], "paths-4": [], "paths-5": ["js.uncaught"], "paths-drift": [], "paths-guard": []
   },
-  "av": {"av-clean": [], "av-marker": ["security.clamav"], "av-fixed": []}
+  "av": {"av-clean": [], "av-marker": ["security.clamav"], "av-fixed": []},
+  "publication": {
+    "release-1": ["publication.rating","publication.catalog","publication.locales","publication.about","publication.case","publication.platforms","publication.cover","publication.video"],
+    "release-2": ["js.uncaught","publication.short","publication.cover","publication.screens"],
+    "omitted": ["js.uncaught"], "release-3": [], "release-4": ["publication.cover"],
+    "context-broken": [], "context-fixed": [], "context-unclear": [], "context-returned": [],
+    "combined": [], "offline": [], "av": []
+  },
+  "puzzle": {
+    "trail-1": [], "trail-2": ["resource.http","js.unhandled_rejection"],
+    "trail-3": ["js.unhandled_rejection","js.uncaught"], "trail-4": [], "trail-5": ["resource.http"]
+  }
 }

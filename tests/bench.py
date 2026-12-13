@@ -14,7 +14,8 @@ import psutil
 
 SUITES = {
     'base': 'accept.ts', 'audit': 'audit.ts', 'graphics': 'graphics.ts',
-    'av': 'isolated-av.mjs', 'explore': 'explore.ts', 'behavior': 'behavior.ts', 'paths': 'paths.ts'
+    'av': 'isolated-av.mjs', 'explore': 'explore.ts', 'behavior': 'behavior.ts', 'paths': 'paths.ts',
+    'publication': 'addons.mjs', 'puzzle': 'puzzle.mjs'
 }
 REPORTS = ROOT / 'reports'
 OUT = REPORTS / 'acceptance'
@@ -25,7 +26,8 @@ INTERVAL = 0.2
 def measure(key):
     start = time.monotonic()
     iso = datetime.now(timezone.utc).isoformat()
-    before = {p: p.stat().st_mtime_ns for p in REPORTS.glob('*.json')}
+    folder = REPORTS / key if key in ('publication', 'puzzle') else REPORTS
+    before = {p: p.stat().st_mtime_ns for p in folder.glob('*.json')}
     peak = samples = processes = 0
     cpu = {}
     with (LOGS / ('bench-' + key + '.log')).open('wb') as log:
@@ -54,7 +56,7 @@ def measure(key):
                 except subprocess.TimeoutExpired:
                     pass
     elapsed = time.monotonic() - start
-    files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(REPORTS.glob('*.json'))
+    files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(folder.glob('*.json'))
              if p.stat().st_mtime_ns != before.get(p)}
     return dict(key=key, startedAt=iso, elapsedMs=round(elapsed * 1000), exitCode=proc.returncode,
                 samples=samples, peakProcesses=processes, peakRssMiB=round(peak / 2**20, 1),

@@ -11,10 +11,14 @@ const dir='reports/acceptance/';
 const baseline=read('reports/summary.json');
 assert.ok(baseline.complete&&!baseline.errors.length);
 const suites=[],runs=new Map(),cases=new Map();
-const labels={base:'Основная серия и мутации',audit:'Код и вёрстка',graphics:'Canvas и WebGL',av:'ClamAV',
+const nested=new Set(['publication','puzzle']);
+const rootCases=new Set();
+const labels={publication:'Карточки, медиа и контекст JS',puzzle:'Числовая тропа',base:'Основная серия и мутации',audit:'Код и вёрстка',graphics:'Canvas и WebGL',av:'ClamAV',
   explore:'Поиск кнопок и OCR',behavior:'Поведение и код',paths:'Повтор маршрутов'};
 for(const [key,expected] of Object.entries(spec)){
-  const raw=new Map(Object.keys(expected).map(name=>[name,readFileSync('reports/'+name+'.json')]));
+  const folder=nested.has(key)?key+'/':'';
+  if(!folder)for(const name of Object.keys(expected))rootCases.add(name);
+  const raw=new Map(Object.keys(expected).map(name=>[name,readFileSync('reports/'+folder+name+'.json')]));
   const measurement=read(dir+key+'.json');
   verifyRun(key,expected,measurement,raw);
   const rows=[];
@@ -23,13 +27,18 @@ for(const [key,expected] of Object.entries(spec)){
     assert.ok(!runs.has(r.runId)&&!cases.has(name),name+' duplicate');
     runs.set(r.runId,r);
     cases.set(name,r);
-    rows.push(rowFor(name,expected[name],r));
+    if(folder){
+      const digest=file=>sha(readFileSync('qa/'+folder+'builds/'+file));
+      assert.equal(r.sha256,digest(r.fileName),name);
+      if(r.publicationFile)assert.equal(r.publicationFile.sha256,digest(r.publicationFile.name),name+' materials');
+    }
+    rows.push({...rowFor(name,expected[name],r),folder});
   }
   const {reports,...metrics}=measurement;
   suites.push({key,label:labels[key],metrics,totals:total(rows),rows});
 }
 assert.deepEqual(readdirSync('reports').filter(n=>n.endsWith('.json')&&n!=='summary.json').sort(),
-  [...cases.keys()].map(n=>n+'.json').sort());
+  [...rootCases].map(n=>n+'.json').sort());
 for(const r of runs.values()){
   if(r.previousRunId){
     const prev=runs.get(r.previousRunId);
@@ -37,9 +46,9 @@ for(const r of runs.values()){
   }
 }
 validatePathSeries(new Map(Object.keys(spec.paths).map(n=>[n.slice(6),cases.get(n)])));
-const hashes=new Set([...runs.values()].map(r=>r.sha256));
-const fixtures=readdirSync('qa/builds').filter(n=>n.endsWith('.zip'));
-const boundaries=fixtures.filter(n=>!hashes.has(sha(readFileSync('qa/builds/'+n))));
+const hashes=new Set([...runs.values()].flatMap(r=>[r.sha256,r.publicationFile?.sha256]));
+const fixtures=['','publication/','puzzle/'].flatMap(p=>readdirSync('qa/'+p+'builds').filter(n=>n.endsWith('.zip')).map(name=>({name,path:'qa/'+p+'builds/'+name})));
+const boundaries=fixtures.filter(n=>!hashes.has(sha(readFileSync(n.path)))).map(n=>n.name);
 assert.deepEqual(boundaries.sort(),['bytes-100000000.zip','bytes-100000001.zip']);
 const rows=suites.flatMap(s=>s.rows);
 const totals=total(rows);

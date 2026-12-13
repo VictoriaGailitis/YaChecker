@@ -19,7 +19,7 @@ export function render(s){
       unknown:r.prior.filter(c=>c.change==='unknown').map(c=>c.id)};
     const flags=[r.live.length?'live':'',r.manual.length?'manual':'',h.unknown?'unknown':'',h.resolved?'resolved':'',
       h.returned?'returned':'',r.statuses.inconclusive?'limited':'',r.FP+r.FN?'fail':''].join(' ');
-    return row(['<a href="../'+r.name+'.json">'+r.name+'</a>',r.pattern,r.TP+'/'+r.FP+'/'+r.FN,
+    return row(['<a href="../'+r.folder+r.name+'.json">'+r.name+'</a>',r.pattern,r.TP+'/'+r.FP+'/'+r.FN,
       issues.join('<br>')||'—',h.resolved,h.returned,h.unknown,sec(r.durationMs)],
       'data-key="'+key+'" data-flags="'+flags+'" data-index="'+esc(JSON.stringify(index))+'"');
   })).join('');
@@ -41,7 +41,7 @@ select,input{font:inherit;padding:9px;border:1px solid #bacbd4;border-radius:8px
 summary{cursor:pointer}details[open]{padding-bottom:8px}output{color:#45586b}
 @media(max-width:940px){.tiles{grid-template-columns:repeat(3,1fr)}}@media(max-width:580px){main{padding:16px}.tiles{grid-template-columns:repeat(2,1fr)}article{padding:10px}}
 </style><main><header><b>GameCheck / QA</b><nav><a href="summary.json">Сводка JSON</a><a href="../README.md">Основная серия</a></nav></header>
-<h1>Приёмка «Медоедов»</h1>
+<h1>Приёмка GameCheck</h1>
 <p>${s.ok?'Ожидаемые карточки совпали во всех сериях.':'Есть расхождения с ожиданиями.'} Сравнение по ID правила в каждом запуске. Одна ошибка может встретиться в нескольких версиях. Сигналы для человека учитываются отдельно.</p>
 <div class="tiles">${tiles.map(([label,n])=>'<article><b>'+n+'</b>'+label+'</article>').join('')}</div>
 <p>В основной серии жюри из ${b.runs} запусков проверены также доказательства и история изменений. Найдено ${b.TP}, ложных срабатываний ${b.FP}, пропусков ${b.FN}. Не удалось проверить ${b.inconclusive} групп.</p>
@@ -60,7 +60,7 @@ summary{cursor:pointer}details[open]{padding-bottom:8px}output{color:#45586b}
 <div class="wrap"><table class="text">${head('JSON|Группы|TP/FP/FN|Карточки|Исправлено|Вернулось|Не перепроверено|Секунд')}<tbody id="list">${details}</tbody></table></div>
 <details><summary>Выполнение ${s.rules.length} правил</summary><p>Пропуски включают правила вне выбранного сценария. Последний столбец показывает число запусков с находками, включая сигналы ручной проверки.</p>
 <div class="wrap"><table>${head('ID|Завершено|Пропущено|Таймаут|Прервано|С находками')}${s.rules.map(r=>row([esc(r.id),r.completed,r.skipped,r.timed_out,r.interrupted,r.withFindings])).join('')}</table></div></details>
-<p>Сверено по SHA-256 файлов ZIP — ${s.representedByHash} из ${s.fixtures}. Два граничных размера проверяются отдельно модульными тестами. Результаты одной тестовой игры не характеризуют весь каталог и не гарантируют прохождение модерации.</p>
+<p>Сверено по SHA-256 файлов ZIP — ${s.representedByHash} из ${s.fixtures}. Два граничных размера проверяются отдельно модульными тестами. Результаты двух собственных тестовых игр не характеризуют весь каталог и не гарантируют прохождение модерации.</p>
 <script>
 const get=s=>document.querySelector(s);
 function filter(){
