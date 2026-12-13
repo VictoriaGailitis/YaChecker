@@ -1,0 +1,31 @@
+.gcGraph{border-top:1px solid var(--line);padding-top:16px;margin-top:16px;min-width:0}
+.gcGraphHead,.gcGraphLegend,.gcGraphActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.gcGraphHead{justify-content:space-between;font-size:15px}
+.gcGraphRibbon{display:flex;gap:1px;height:7px;margin:12px 0 9px;border-radius:6px;overflow:hidden}
+.gcGraphRibbon span{flex:1 1 0;min-width:0;background:var(--gcGraphColor)}
+.gcGraph-confirmed{--gcGraphColor:var(--ok)}
+.gcGraph-fault{--gcGraphColor:var(--err)}
+.gcGraph-uncertain{--gcGraphColor:var(--warn)}
+.gcGraph-untried{--gcGraphColor:var(--sub)}
+.gcGraphLegend{font-size:13px;font-weight:600}
+.gcGraphLegend span{display:inline-flex;align-items:center;gap:6px}
+.gcGraphLegend span:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gcGraphColor)}
+.gcGraphNote{margin:8px 0;color:var(--sub)}
+.gcGraphDetails{margin-top:10px;font-size:14px}
+.gcGraphDetails summary{cursor:pointer;color:var(--violet);font-weight:600}
+.gcGraphRow{display:grid;grid-template-columns:minmax(0,26%) minmax(0,1fr);align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0}
+.gcGraphRow:first-of-type{margin-top:12px}
+.gcGraphRow strong{display:flex;align-items:center;gap:8px;min-width:0}
+.gcGraphActions{gap:8px;align-items:stretch}
+.gcGraphStep{font-size:14px;font-weight:600;padding:7px 11px;text-align:left;min-width:0;max-width:100%;border:1px solid var(--line);border-left:3px solid var(--gcGraphColor);border-radius:7px;overflow-wrap:anywhere}
+.gcGraphStep small{font-weight:400;color:var(--gcGraphColor)}
+button.gcGraphStep:hover,button.gcGraphStep[aria-pressed=true]{background:var(--lav);color:var(--violet)}
+@media(max-width:620px){
+  .gcGraphRow{grid-template-columns:minmax(0,1fr);gap:8px}
+  .gcGraphStep{flex:1 1 134px}
+  .pathTree ul{margin-left:5px}
+  .pathTree li{padding-left:6px}
+  .pathTree li:before{width:6px}
+  .pathTree .pathLink{flex-wrap:wrap;text-wrap:pretty}
+  .pathTree .pathLink>span:nth-child(2){flex:1}
+}
