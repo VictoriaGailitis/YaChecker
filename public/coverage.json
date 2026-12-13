@@ -1,0 +1,3042 @@
+{
+  "checkedAt": "2026-12-13",
+  "revision": "2026-10-27",
+  "stats": {
+    "rows": 215,
+    "numbered": 157,
+    "active": 113,
+    "full": 2,
+    "partial": 30,
+    "lab": 1,
+    "manual": 80,
+    "rules": 79,
+    "mapped": 73
+  },
+  "rules": [
+    {
+      "id": "archive.invalid",
+      "version": 1,
+      "title": "Распаковка остановлена",
+      "source": "archive",
+      "method": "yauzl проверяет пути, формат, типы и лимиты.",
+      "review": false
+    },
+    {
+      "id": "archive.name",
+      "version": 1,
+      "title": "Недопустимое имя в архиве",
+      "source": "archive",
+      "method": "Проверяем пробелы и кириллицу в путях.",
+      "review": false
+    },
+    {
+      "id": "archive.size",
+      "version": 1,
+      "title": "Превышены 100 МБ",
+      "source": "archive",
+      "method": "Считаем байты при распаковке до 100 МБ.",
+      "review": false
+    },
+    {
+      "id": "archive.root_index",
+      "version": 1,
+      "title": "В корне нет index.html",
+      "source": "archive",
+      "method": "Ищем index.html в корне ZIP.",
+      "review": false
+    },
+    {
+      "id": "security.clamav",
+      "version": 1,
+      "title": "ClamAV заблокировал запуск",
+      "source": "scan",
+      "method": "ClamAV сверяет файлы с базой сигнатур в режиме с антивирусом.",
+      "review": false,
+      "standalone": "Проверка перед запуском игры"
+    },
+    {
+      "id": "resource.http",
+      "version": 1,
+      "title": "Ошибки HTTP",
+      "source": "browser",
+      "method": "Собираем ответы Chromium со статусом от 400.",
+      "review": false
+    },
+    {
+      "id": "resource.transport",
+      "version": 1,
+      "title": "Сбой запроса",
+      "source": "browser",
+      "method": "Фиксируем причину отказа, отдельно учитываем блокировки стенда.",
+      "review": false
+    },
+    {
+      "id": "js.uncaught",
+      "version": 1,
+      "title": "Исключение",
+      "source": "browser",
+      "method": "Playwright сохраняет ошибку страницы и стек.",
+      "review": false
+    },
+    {
+      "id": "js.unhandled_rejection",
+      "version": 1,
+      "title": "Отклонённый Promise",
+      "source": "browser",
+      "method": "Слушаем unhandledrejection и убираем дубли.",
+      "review": false
+    },
+    {
+      "id": "sdk.init_order",
+      "version": 1,
+      "title": "Порядок вызова SDK",
+      "source": "browser",
+      "method": "Сопоставляем ошибку YaGames с последующей загрузкой SDK.",
+      "review": false
+    },
+    {
+      "id": "sdk.ready",
+      "version": 1,
+      "title": "Game Ready",
+      "source": "browser",
+      "method": "Смотрим загрузку, init, завершение init и ready. Таймаут ограничивает проверку.",
+      "review": false
+    },
+    {
+      "id": "html.duplicate_id",
+      "version": 1,
+      "title": "Повторяется id",
+      "source": "code",
+      "method": "parse5 находит одинаковые id в одном документе.",
+      "review": false,
+      "standalone": "Качество HTML"
+    },
+    {
+      "id": "html.sdk_url",
+      "version": 1,
+      "title": "Внешний адрес SDK в ZIP",
+      "source": "code",
+      "method": "parse5 проверяет адрес SDK в script[src].",
+      "review": false
+    },
+    {
+      "id": "html.external_resource",
+      "version": 1,
+      "title": "Внешний ресурс",
+      "source": "code",
+      "method": "parse5 проверяет прямые HTTP(S)-адреса ресурсов в разметке.",
+      "review": true
+    },
+    {
+      "id": "code.external_link",
+      "version": 1,
+      "title": "Переход на внешний сайт",
+      "source": "code",
+      "method": "parse5 и Acorn ищут внешние ссылки и прямые переходы с явным URL.",
+      "review": true
+    },
+    {
+      "id": "js.external_auth",
+      "version": 1,
+      "title": "Признак сторонней авторизации",
+      "source": "code",
+      "method": "Acorn находит вызовы входа Google, VK и Facebook.",
+      "review": true
+    },
+    {
+      "id": "js.storage_reset",
+      "version": 1,
+      "title": "Возможен сброс прогресса",
+      "source": "code",
+      "method": "Acorn ищет очистку localStorage, удаление ключа или базы IndexedDB.",
+      "review": true
+    },
+    {
+      "id": "js.dynamic_code",
+      "version": 1,
+      "title": "Выполнение кода из строки",
+      "source": "code",
+      "method": "Acorn находит eval, конструктор Function и строковые таймеры.",
+      "review": true,
+      "standalone": "Динамическое выполнение кода"
+    },
+    {
+      "id": "layout.clipped",
+      "version": 1,
+      "title": "Элемент обрезан",
+      "source": "dom",
+      "method": "Chromium сравнивает границы элемента с экраном и контейнерами.",
+      "review": false
+    },
+    {
+      "id": "layout.scroll",
+      "version": 1,
+      "title": "Страница прокручивается",
+      "source": "dom",
+      "method": "Chromium измеряет доступную прокрутку документа по обеим осям.",
+      "review": false
+    },
+    {
+      "id": "layout.covered",
+      "version": 1,
+      "title": "Элемент перекрыт",
+      "source": "dom",
+      "method": "Chromium проверяет, какой элемент принимает нажатие в пяти точках.",
+      "review": false
+    },
+    {
+      "id": "canvas.hidden",
+      "version": 1,
+      "title": "Полотно скрыто или имеет нулевой размер",
+      "source": "graphics",
+      "method": "Сверяем размер буфера, размеры CSS и видимость с учётом родительских элементов.",
+      "review": true
+    },
+    {
+      "id": "canvas.clipped",
+      "version": 1,
+      "title": "Игровое поле выходит за границы",
+      "source": "graphics",
+      "method": "Сравниваем границы полотна с окном и обрезающими контейнерами. Допуск 2 CSS-пикселя.",
+      "review": false
+    },
+    {
+      "id": "canvas.overlay",
+      "version": 1,
+      "title": "HTML-слой перехватывает нажатия",
+      "source": "graphics",
+      "method": "Проверяем 25 точек видимой части canvas. Сигнал возникает при перехвате минимум пяти точек.",
+      "review": true
+    },
+    {
+      "id": "canvas.aspect",
+      "version": 1,
+      "title": "Изменены пропорции полотна",
+      "source": "graphics",
+      "method": "Сравниваем соотношение сторон буфера и области CSS. Порог отклонения 5%.",
+      "review": true
+    },
+    {
+      "id": "canvas.text_clipped",
+      "version": 1,
+      "title": "Текст выходит за границы игрового поля",
+      "source": "graphics",
+      "method": "Сопоставляем метрики fillText и strokeText с трансформацией контекста и границами самого полотна в двух замерах.",
+      "review": true
+    },
+    {
+      "id": "webgl.init",
+      "version": 1,
+      "title": "Не удалось создать контекст WebGL",
+      "source": "graphics",
+      "method": "Наблюдаем реальные запросы контекста. Успешный переход на другой рендерер учитывается отдельно.",
+      "review": true
+    },
+    {
+      "id": "webgl.context_lost",
+      "version": 1,
+      "title": "Потерян контекст WebGL",
+      "source": "graphics",
+      "method": "Записываем события потери и восстановления графического контекста, включая время от загрузки.",
+      "review": false
+    },
+    {
+      "id": "canvas.blank",
+      "version": 1,
+      "title": "Два почти одноцветных кадра",
+      "source": "graphics",
+      "method": "Sharp измеряет разброс RGB видимой части игрового поля на двух снимках. Одноцветная заставка может быть намеренной.",
+      "review": true
+    },
+    {
+      "id": "vision.ocr",
+      "version": 1,
+      "title": "Распознавание меню",
+      "source": "explore",
+      "method": "Tesseract распознаёт русские и английские строки. OpenCV выделяет возможные кнопки.",
+      "review": true
+    },
+    {
+      "id": "vision.missing",
+      "version": 1,
+      "title": "На втором экране не найдена кнопка",
+      "source": "explore",
+      "method": "Сравниваем подписи начального меню. Отсутствие совпадения требует проверки.",
+      "review": true
+    },
+    {
+      "id": "vision.contrast",
+      "version": 1,
+      "title": "Небольшой перепад яркости",
+      "source": "explore",
+      "method": "Оцениваем отношение яркости 97-го и 3-го процентилей в области кнопки. Порог 2,0 экспериментальный.",
+      "review": true
+    },
+    {
+      "id": "scene.hit_area",
+      "version": 1,
+      "title": "Центр надписи не попадает в область нажатия",
+      "source": "explore",
+      "method": "Проверяем получателя в центре интерактивной надписи через Phaser или PixiJS.",
+      "review": true
+    },
+    {
+      "id": "explore.response",
+      "version": 1,
+      "title": "Не подтверждена реакция на нажатие",
+      "source": "explore",
+      "method": "Pixelmatch сравнивает два кадра до действия с кадром через 850 мс после него.",
+      "review": true
+    },
+    {
+      "id": "audit.semgrep",
+      "version": 1,
+      "title": "Подозрительная передача данных",
+      "source": "behavior",
+      "method": "Semgrep Core проверяет запись внешних данных в HTML и отправку сообщений с адресатом *.",
+      "review": true,
+      "standalone": "Ручной разбор потенциально опасного кода"
+    },
+    {
+      "id": "audit.retire",
+      "version": 1,
+      "title": "Библиотека с известными уязвимостями",
+      "source": "behavior",
+      "method": "Retire.js сопоставляет версию библиотеки по содержимому и имени файла с локальной базой. Совпадение требует подтверждения.",
+      "review": true,
+      "standalone": "Оценка зависимостей"
+    },
+    {
+      "id": "audit.webgl_guard",
+      "version": 1,
+      "title": "WebGL используется без проверки результата",
+      "source": "behavior",
+      "method": "Acorn ищет обращение к контексту сразу после getContext.",
+      "review": true
+    },
+    {
+      "id": "audit.network",
+      "version": 1,
+      "title": "Внешний адрес в коде игры",
+      "source": "behavior",
+      "method": "Сопоставляем прямые вызовы fetch и переходы с журналом заблокированных запросов. Стенд не проверяет ответ внешнего сервера.",
+      "review": true
+    },
+    {
+      "id": "behavior.signin",
+      "version": 1,
+      "title": "Возможен обязательный сторонний вход",
+      "source": "behavior",
+      "method": "Ищем видимый вход, переход к авторизации и доступность старта без учётной записи.",
+      "review": true
+    },
+    {
+      "id": "behavior.storage",
+      "version": 1,
+      "title": "Изменение сохранения при запуске",
+      "source": "behavior",
+      "method": "Сравниваем наблюдаемые ключи localStorage, IndexedDB и тестового SDK до и после перезагрузки. Значения в отчёт не попадают.",
+      "review": true
+    },
+    {
+      "id": "behavior.pause",
+      "version": 1,
+      "title": "Пауза в фоне не подтверждена",
+      "source": "behavior",
+      "method": "Имитируем blur и visibilitychange. Сравниваем GameplayAPI, подпись паузы и вызовы requestAnimationFrame.",
+      "review": true
+    },
+    {
+      "id": "behavior.audio",
+      "version": 1,
+      "title": "Аудио остаётся активным в фоне",
+      "source": "behavior",
+      "method": "Измеряем активные HTMLMediaElement и AudioContext до и во время имитации скрытия.",
+      "review": true
+    },
+    {
+      "id": "behavior.rotation",
+      "version": 1,
+      "title": "Элемент ушёл за край после поворота",
+      "source": "behavior",
+      "method": "После изменения размера с 375 × 720 на 720 × 375 дважды измеряем видимые DOM-элементы.",
+      "review": true
+    },
+    {
+      "id": "behavior.language",
+      "version": 1,
+      "title": "Язык меню отличается от языка SDK",
+      "source": "behavior",
+      "method": "Сопоставляем i18n.lang, атрибут html lang и преобладающий алфавит видимого DOM-текста.",
+      "review": true
+    },
+    {
+      "id": "behavior.ads",
+      "version": 1,
+      "title": "GameplayAPI активен во время рекламы",
+      "source": "behavior",
+      "method": "Наблюдаем вызовы рекламы, колбэки и GameplayAPI в тестовом окружении.",
+      "review": true
+    },
+    {
+      "id": "path.discovery",
+      "version": 1,
+      "title": "Обход меню",
+      "source": "paths",
+      "method": "Строим ограниченный граф видимых элементов и переходов на двух размерах экрана.",
+      "review": true
+    },
+    {
+      "id": "path.replay",
+      "version": 1,
+      "title": "Повтор прошлых путей",
+      "source": "paths",
+      "method": "Воспроизводим действия по назначению кнопок и сопоставляем экраны.",
+      "review": true
+    },
+    {
+      "id": "path.visual",
+      "version": 1,
+      "title": "Сравнение снимков",
+      "source": "paths",
+      "method": "Сравниваем кадры по одному маршруту между версиями. Анимация тоже изменяет пиксели.",
+      "review": true
+    },
+    {
+      "id": "publication.manifest",
+      "version": 1,
+      "title": "Не удалось прочитать комплект",
+      "source": "publication",
+      "method": "Разбор ZIP и объекта metadata.json.",
+      "review": false,
+      "standalone": "Формат второго ZIP, принятый в GameCheck"
+    },
+    {
+      "id": "publication.rating",
+      "version": 1,
+      "title": "Возрастная маркировка",
+      "source": "publication",
+      "method": "Проверка выбранного значения без оценки содержания.",
+      "review": false
+    },
+    {
+      "id": "publication.catalog",
+      "version": 1,
+      "title": "Категории, теги и ключевые слова",
+      "source": "publication",
+      "method": "Число категорий и тегов, регистр и длина ключевых слов.",
+      "review": false
+    },
+    {
+      "id": "publication.locales",
+      "version": 1,
+      "title": "Языки и локализации",
+      "source": "publication",
+      "method": "Сопоставление languages и texts.",
+      "review": false
+    },
+    {
+      "id": "publication.title",
+      "version": 1,
+      "title": "Длина поля «Название»",
+      "source": "publication",
+      "method": "Считаем символы с пробелами · 1–50.",
+      "review": false
+    },
+    {
+      "id": "publication.about",
+      "version": 1,
+      "title": "Длина поля «Об игре»",
+      "source": "publication",
+      "method": "Считаем символы с пробелами · 100–1000.",
+      "review": false
+    },
+    {
+      "id": "publication.howto",
+      "version": 1,
+      "title": "Длина поля «Как играть»",
+      "source": "publication",
+      "method": "Считаем символы с пробелами · 100–1000.",
+      "review": false
+    },
+    {
+      "id": "publication.seo",
+      "version": 1,
+      "title": "Длина поля «Описание для SEO»",
+      "source": "publication",
+      "method": "Считаем символы с пробелами · 50–160.",
+      "review": false
+    },
+    {
+      "id": "publication.short",
+      "version": 1,
+      "title": "Длина поля «Короткое описание»",
+      "source": "publication",
+      "method": "Считаем символы с пробелами · 1–70.",
+      "review": false
+    },
+    {
+      "id": "publication.case",
+      "version": 1,
+      "title": "Регистр названия",
+      "source": "publication",
+      "method": "Проверяем первую букву и сплошные прописные.",
+      "review": false
+    },
+    {
+      "id": "publication.wording",
+      "version": 1,
+      "title": "Ссылки и формулировки в описании",
+      "source": "publication",
+      "method": "Ищем ссылки, контакты, повторы и рекламные обещания в названии.",
+      "review": true
+    },
+    {
+      "id": "publication.language",
+      "version": 1,
+      "title": "Язык описания",
+      "source": "publication",
+      "method": "Сравнение доли кириллицы и латиницы в ru и en.",
+      "review": true
+    },
+    {
+      "id": "publication.platforms",
+      "version": 1,
+      "title": "Платформы и скриншоты",
+      "source": "publication",
+      "method": "Проверяем тип устройства, ориентацию и число снимков.",
+      "review": false
+    },
+    {
+      "id": "publication.files",
+      "version": 1,
+      "title": "Материал не найден",
+      "source": "publication",
+      "method": "Точное сопоставление путей из assets с содержимым ZIP.",
+      "review": false
+    },
+    {
+      "id": "publication.decode",
+      "version": 1,
+      "title": "Файл не читается",
+      "source": "publication",
+      "method": "Проверка структуры и декодирования изображения или MP4.",
+      "review": false
+    },
+    {
+      "id": "publication.icon",
+      "version": 1,
+      "title": "Иконка · формат и размер",
+      "source": "publication",
+      "method": "Проверка пикселей и формата по содержимому.",
+      "review": false
+    },
+    {
+      "id": "publication.cover",
+      "version": 1,
+      "title": "Обложка · формат и размер",
+      "source": "publication",
+      "method": "Проверка пикселей и формата по содержимому.",
+      "review": false
+    },
+    {
+      "id": "publication.showcase",
+      "version": 1,
+      "title": "Обложка для витрины · формат и размер",
+      "source": "publication",
+      "method": "Проверка пикселей и формата по содержимому.",
+      "review": false
+    },
+    {
+      "id": "publication.screens",
+      "version": 1,
+      "title": "Параметры скриншота",
+      "source": "publication",
+      "method": "Формат, ориентация, пропорции и разрешение.",
+      "review": false
+    },
+    {
+      "id": "publication.duplicates",
+      "version": 1,
+      "title": "Похожие скриншоты",
+      "source": "publication",
+      "method": "SHA-256 и расстояние между 64-битными dHash одной платформы.",
+      "review": true
+    },
+    {
+      "id": "publication.quality",
+      "version": 1,
+      "title": "Резкость и чёрные полосы",
+      "source": "publication",
+      "method": "Перепад яркости и тёмные края на уменьшенном изображении.",
+      "review": true
+    },
+    {
+      "id": "publication.video",
+      "version": 1,
+      "title": "Видео геймплея",
+      "source": "publication",
+      "method": "FFprobe проверяет реальный контейнер, разрешение, длительность и размер.",
+      "review": false
+    },
+    {
+      "id": "publication.motion",
+      "version": 1,
+      "title": "Тёмные и неподвижные кадры",
+      "source": "publication",
+      "method": "FFmpeg анализирует одну выборку в секунду.",
+      "review": true
+    },
+    {
+      "id": "publication.ocr",
+      "version": 1,
+      "title": "Контакты на изображении",
+      "source": "publication",
+      "method": "Tesseract распознаёт текст на изображениях и первом кадре выборки видео.",
+      "review": true
+    },
+    {
+      "id": "publication.similarity",
+      "version": 1,
+      "title": "Сходство с кадром игры",
+      "source": "publication",
+      "method": "Сравнение dHash с наблюдаемым кадром того же устройства.",
+      "review": true
+    },
+    {
+      "id": "context.storage",
+      "version": 1,
+      "title": "Запись прогресса · гипотеза ИИ",
+      "source": "context",
+      "method": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Прогресс безусловно стирается или обнуляется при открытии игры.»",
+      "review": true
+    },
+    {
+      "id": "context.redirect",
+      "version": 1,
+      "title": "Переход на другой сайт · гипотеза ИИ",
+      "source": "context",
+      "method": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Игра автоматически перенаправляет пользователя на внешний сайт.»",
+      "review": true
+    },
+    {
+      "id": "context.login",
+      "version": 1,
+      "title": "Сторонний вход · гипотеза ИИ",
+      "source": "context",
+      "method": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Сторонняя авторизация обязательна для начала игры.»",
+      "review": true
+    },
+    {
+      "id": "context.webgl",
+      "version": 1,
+      "title": "Обработка WebGL · гипотеза ИИ",
+      "source": "context",
+      "method": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Результат getContext используется без проверки на null.»",
+      "review": true
+    },
+    {
+      "id": "context.ads",
+      "version": 1,
+      "title": "Реклама и пауза · гипотеза ИИ",
+      "source": "context",
+      "method": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Игра продолжает идти при показе рекламы.»",
+      "review": true
+    },
+    {
+      "id": "context.audio",
+      "version": 1,
+      "title": "Фоновый звук · гипотеза ИИ",
+      "source": "context",
+      "method": "Acorn выделяет вызов и контекст, локальная T-Decision оценивает гипотезу «Звук явно продолжает играть при скрытии вкладки.»",
+      "review": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "1.1",
+      "topic": "SDK",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "sdk.ready",
+        "sdk.init_order",
+        "html.sdk_url"
+      ],
+      "category": "partial",
+      "note": "Убедитесь, что игра действительно работает с SDK в черновике. Одного тега script недостаточно."
+    },
+    {
+      "id": "1.2",
+      "topic": "Авторизация",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "js.external_auth",
+        "behavior.signin",
+        "context.login"
+      ],
+      "category": "partial",
+      "note": "Попробуйте начать и продолжить игру без стороннего входа. Проверьте недоступные автоматике ветки."
+    },
+    {
+      "id": "1.2.1",
+      "topic": "Осознанный вход",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Убедитесь, что диалог открывается по осознанному действию, а преимущества входа понятны."
+    },
+    {
+      "id": "1.2.2",
+      "topic": "Гостевой прогресс",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "behavior.signin",
+        "behavior.storage"
+      ],
+      "category": "partial",
+      "note": "Начните гостем, заработайте прогресс и повторите вход. Сравните результат и доступность игры."
+    },
+    {
+      "id": "1.3",
+      "topic": "Звук вне игры",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "behavior.audio",
+        "context.audio"
+      ],
+      "category": "partial",
+      "note": "Послушайте звук после сворачивания. Активный аудиоконтекст может быть беззвучным."
+    },
+    {
+      "id": "1.4",
+      "topic": "Платежи",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сверьте путь оплаты и способ получения товара во всех магазинах игры."
+    },
+    {
+      "id": "1.5",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "1.6",
+      "topic": "Заявленные устройства",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.platforms",
+        "behavior.rotation"
+      ],
+      "category": "group",
+      "note": "Сверьте каждую выбранную платформу с реальным устройством. Стенд даёт два размера окна Chromium."
+    },
+    {
+      "id": "1.6.1",
+      "topic": "Мобильные",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "group",
+      "note": "Смотрите подпункты группы."
+    },
+    {
+      "id": "1.6.1.1",
+      "topic": "Полноэкранность",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Убедитесь, что поле занимает доступный экран в оболочке платформы."
+    },
+    {
+      "id": "1.6.1.2",
+      "topic": "Клавиатура",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Откройте ввод на телефоне и проверьте появление и закрытие клавиатуры."
+    },
+    {
+      "id": "1.6.1.3",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "1.6.1.4",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "1.6.1.5",
+      "topic": "Жесты",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Пройдите основные действия жестами на сенсорном экране."
+    },
+    {
+      "id": "1.6.1.6",
+      "topic": "Системный плеер",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте отображение системного медиаплеера на телефоне."
+    },
+    {
+      "id": "1.6.1.7",
+      "topic": "WebGL-уведомление",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте, появляется ли сообщение о WebGL при открытии на телефоне. Ошибка создания контекста сама по себе этого не показывает."
+    },
+    {
+      "id": "1.6.1.8",
+      "topic": "Лонгтап",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте выделение текста и контекстное меню при удержании пальца."
+    },
+    {
+      "id": "1.6.2",
+      "topic": "Десктоп",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "group",
+      "note": "Смотрите подпункты группы."
+    },
+    {
+      "id": "1.6.2.1",
+      "topic": "Размер поля",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте, доходит ли активное поле до края по одной из осей с учётом баннеров."
+    },
+    {
+      "id": "1.6.2.2",
+      "topic": "Пропорции",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Измерьте активное поле без фона. Длинная сторона должна быть не больше двух коротких."
+    },
+    {
+      "id": "1.6.2.3",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "1.6.2.4",
+      "topic": "Мышь/клавиатура",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Пройдите игру мышью и клавиатурой, проверьте разные раскладки."
+    },
+    {
+      "id": "1.6.2.5",
+      "topic": "Системный плеер",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте поведение системного медиаплеера в браузерах."
+    },
+    {
+      "id": "1.6.2.6",
+      "topic": "Сочетания клавиш",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сверьте управление с системными сочетаниями клавиш."
+    },
+    {
+      "id": "1.6.2.7",
+      "topic": "Выделение/меню",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Попробуйте выделить текст или вызвать меню на поле игры."
+    },
+    {
+      "id": "1.6.3",
+      "topic": "ТВ",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "group",
+      "note": "Смотрите подпункты группы."
+    },
+    {
+      "id": "1.6.3.1",
+      "topic": "Экран ТВ",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте полноэкранный режим на Android TV."
+    },
+    {
+      "id": "1.6.3.2",
+      "topic": "Стрелки пульта",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Пройдите основные действия стрелками пульта."
+    },
+    {
+      "id": "1.6.3.3",
+      "topic": "Back/OK",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте навигацию кнопками Back и OK."
+    },
+    {
+      "id": "1.6.3.4",
+      "topic": "Покупки на ТВ",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте доступность покупок на всех экранах телевизора."
+    },
+    {
+      "id": "1.6.3.5",
+      "topic": "Другие игры на ТВ",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Просмотрите меню и предложения других игр на телевизоре."
+    },
+    {
+      "id": "1.7",
+      "topic": "Абсолютные URL",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "html.external_resource",
+        "audit.network"
+      ],
+      "category": "partial",
+      "note": "Сверьте адреса с games.s3.yandex.net и способом размещения. Проверьте также динамические адреса."
+    },
+    {
+      "id": "1.8",
+      "topic": "Удобство элементов",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "layout.covered",
+        "vision.ocr",
+        "vision.missing",
+        "vision.contrast",
+        "scene.hit_area",
+        "explore.response"
+      ],
+      "category": "partial",
+      "note": "Проверьте доступность действий на разных устройствах. Распознанная надпись может оказаться декором."
+    },
+    {
+      "id": "1.9",
+      "topic": "Сохранения",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "js.storage_reset",
+        "behavior.storage",
+        "context.storage"
+      ],
+      "category": "partial",
+      "note": "Заработайте прогресс, проверьте сохранённое состояние после поворота и обновления. Изменение значения ключа не всегда означает потерю достижения."
+    },
+    {
+      "id": "1.10",
+      "topic": "Адаптация экрана",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "behavior.rotation",
+        "canvas.aspect"
+      ],
+      "category": "group",
+      "note": "Оцените игру в других состояниях и на устройствах с иной геометрией."
+    },
+    {
+      "id": "1.10.1",
+      "topic": "Обрезание",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "layout.clipped",
+        "canvas.clipped",
+        "canvas.text_clipped",
+        "behavior.rotation"
+      ],
+      "category": "partial",
+      "note": "Проверьте недоступные автоматике состояния Canvas и WebGL."
+    },
+    {
+      "id": "1.10.2",
+      "topic": "Прокрутка",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "layout.scroll"
+      ],
+      "category": "partial",
+      "note": "Отличайте прокрутку страницы от прокрутки внутри игры. Проверьте жест обновления на телефоне."
+    },
+    {
+      "id": "1.10.3",
+      "topic": "Перекрытия",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "layout.covered",
+        "canvas.overlay"
+      ],
+      "category": "partial",
+      "note": "Проверьте каждый слой интерфейса. Намеренные перекрытия допустимы."
+    },
+    {
+      "id": "1.11",
+      "topic": "Облачный флаг",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сопоставьте флаг в консоли с фактическим способом сохранения."
+    },
+    {
+      "id": "1.12",
+      "topic": "Монетизация",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сверьте способ монетизации и комментарии разработчика в форме."
+    },
+    {
+      "id": "1.13",
+      "topic": "Инап-покупки",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "group",
+      "note": "Смотрите подпункты группы."
+    },
+    {
+      "id": "1.13.1",
+      "topic": "Консумирование",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте повторную обработку и потребление тестовой покупки."
+    },
+    {
+      "id": "1.13.2",
+      "topic": "Валюта SDK",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте валюты и их отображение в разных регионах."
+    },
+    {
+      "id": "1.13.3",
+      "topic": "Синхронизация",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сравните покупки в двух сессиях одного тестового аккаунта."
+    },
+    {
+      "id": "1.13.4",
+      "topic": "Стоимость",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сверьте цену в игре и каталоге SDK."
+    },
+    {
+      "id": "1.13.5",
+      "topic": "Описание покупки",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сопоставьте обещания в описании и выданный товар."
+    },
+    {
+      "id": "1.13.6",
+      "topic": "Каталог покупок",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сверьте доступные товары с перечнем в консоли."
+    },
+    {
+      "id": "1.14",
+      "topic": "Работоспособность",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "resource.http",
+        "resource.transport",
+        "js.uncaught",
+        "js.unhandled_rejection",
+        "canvas.hidden",
+        "canvas.blank",
+        "webgl.init",
+        "webgl.context_lost",
+        "audit.webgl_guard",
+        "context.webgl",
+        "explore.response",
+        "path.discovery",
+        "path.replay",
+        "path.visual"
+      ],
+      "category": "partial",
+      "note": "Повторите действия из отчёта и проверьте другие ветки. Сетевой сбой не устанавливает причину сам по себе."
+    },
+    {
+      "id": "1.15",
+      "topic": "Завершенность",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте меню, переходы, заглушки и достижимость финальных состояний."
+    },
+    {
+      "id": "1.16",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "1.17",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "1.18",
+      "topic": "Независимость от URL",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Воспроизведите запуск на разных разрешённых адресах."
+    },
+    {
+      "id": "1.19",
+      "topic": "Использование SDK",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "sdk.init_order",
+        "sdk.ready",
+        "html.sdk_url"
+      ],
+      "category": "group",
+      "note": "Сравните журнал событий с настоящим черновиком. Адаптер покрывает ограниченный сценарий."
+    },
+    {
+      "id": "1.19.1",
+      "topic": "Инициализация",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "sdk.init_order",
+        "sdk.ready",
+        "html.sdk_url"
+      ],
+      "category": "partial",
+      "note": "Сверьте способ инициализации в черновике и успешное разрешение Promise."
+    },
+    {
+      "id": "1.19.2",
+      "topic": "Game Ready",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "sdk.ready"
+      ],
+      "category": "partial",
+      "note": "Сопоставьте момент ready с доступностью игры. Таймаут оставляет вопрос открытым."
+    },
+    {
+      "id": "1.19.3",
+      "topic": "Геймплейные события",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "behavior.pause",
+        "behavior.ads"
+      ],
+      "category": "partial",
+      "note": "Сверьте начало и конец каждого игрового отрезка с GameplayAPI."
+    },
+    {
+      "id": "1.19.4",
+      "topic": "Пауза/возобновление",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте обработку game_api_pause и game_api_resume в оболочке платформы. Имитация скрытия вкладки охватывает другой случай."
+    },
+    {
+      "id": "1.20",
+      "topic": "Совместимость",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "group",
+      "note": "Локальный запуск использует один Chromium. Проверьте все заявленные окружения."
+    },
+    {
+      "id": "1.20.1",
+      "topic": "Браузеры",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Запустите игру в каждом целевом браузере и приложении."
+    },
+    {
+      "id": "1.20.2",
+      "topic": "Десктопные ОС",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте заявленные настольные ОС."
+    },
+    {
+      "id": "1.20.3",
+      "topic": "Мобильные ОС",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте реальные Android и iOS."
+    },
+    {
+      "id": "1.20.4",
+      "topic": "Android TV",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте устройство Android TV."
+    },
+    {
+      "id": "1.21",
+      "topic": "Объем",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "archive.size"
+      ],
+      "category": "full",
+      "note": "Предел стенда — 100 000 000 байт. Для неполной распаковки смотрите статус в отчёте."
+    },
+    {
+      "id": "1.22",
+      "topic": "Архив",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "archive.name",
+        "archive.root_index"
+      ],
+      "category": "full",
+      "note": "В поддерживаемом ZIP проверяются корневой index.html и имена всех записей. Стенд дополнительно ограничивает кириллицу и пробельные символы шире русских букв и пробела."
+    },
+    {
+      "id": "1.23",
+      "topic": "Интерактивный AI",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Определите, генерируется ли контент в самой игре во время взаимодействия с игроком."
+    },
+    {
+      "id": "1.24",
+      "topic": "Концепция обновления",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сопоставьте прошлую и новую концепции игры. Разница файлов этого не устанавливает."
+    },
+    {
+      "id": "2.1",
+      "topic": "Качество",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Оцените общее качество прохождения и удобство."
+    },
+    {
+      "id": "2.2",
+      "topic": "Инструкция",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.howto"
+      ],
+      "category": "partial",
+      "note": "Проверьте, объясняет ли инструкция все действия. Она может быть в самой игре."
+    },
+    {
+      "id": "2.3",
+      "topic": "Жанр",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сравните реальную механику и заявленный жанр."
+    },
+    {
+      "id": "2.4",
+      "topic": "Игровая механика",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Подтвердите, какой критерий игровой механики выполняется."
+    },
+    {
+      "id": "2.5",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "2.6",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "2.7",
+      "topic": "Возраст",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.rating"
+      ],
+      "category": "partial",
+      "note": "Проверяется лишь допустимость значения в карточке. Возрастной категории должно соответствовать всё содержание."
+    },
+    {
+      "id": "2.8",
+      "topic": "Сложность/сеттинг",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Оцените нарастание сложности и понятность сюжета или сеттинга."
+    },
+    {
+      "id": "2.9",
+      "topic": "Длительность",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Замерьте время прохождения и оцените мотивацию играть повторно."
+    },
+    {
+      "id": "2.10",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "2.11",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "2.12",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "2.13",
+      "topic": "Рейтинг каталога",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Посмотрите динамику рейтинга в каталоге и применимые исключения."
+    },
+    {
+      "id": "2.14",
+      "topic": "Автоязык",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "behavior.language"
+      ],
+      "category": "partial",
+      "note": "Смените язык платформы и сравните несколько экранов без ручного переключения."
+    },
+    {
+      "id": "3.1",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "3.2",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "3.3",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "3.4",
+      "topic": "Темы содержания",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "group",
+      "note": "Смотрите подпункты группы."
+    },
+    {
+      "id": "3.4.1",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "3.4.2",
+      "topic": "Гадания/магия",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Оцените контекст эзотерических тем и их роль в игре."
+    },
+    {
+      "id": "3.4.3",
+      "topic": "Жестокость к детям, пожилым, животным",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Просмотрите сцены с участием детей, пожилых людей и животных."
+    },
+    {
+      "id": "3.4.4",
+      "topic": "Политика",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Оцените контекст политических высказываний и образов."
+    },
+    {
+      "id": "3.4.5",
+      "topic": "Религия",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте религиозные мотивы, символику и высказывания."
+    },
+    {
+      "id": "3.4.6",
+      "topic": "Предсказания здоровья",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте, присутствуют ли прогнозы состояния здоровья."
+    },
+    {
+      "id": "3.5",
+      "topic": "Права",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте права на каждый материал и условия лицензий."
+    },
+    {
+      "id": "3.6",
+      "topic": "Дубликаты",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сравните игру с каталогом и предыдущими публикациями."
+    },
+    {
+      "id": "3.7",
+      "topic": "Реальные ценности",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "lab",
+      "note": "Отличайте внутриигровые бонусы от материальных ценностей. Подтвердите обещания в контексте.",
+      "pilot": "Пилот T-Decision на размеченных фразах и изображениях. В проверку загружаемых игр этот опыт не входит."
+    },
+    {
+      "id": "3.8",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "3.9",
+      "topic": "Видеохостинг",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте источник видео и переходы из интерфейса плеера."
+    },
+    {
+      "id": "4.1",
+      "topic": "Рекламный источник",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте источник каждого рекламного размещения, в том числе статичного."
+    },
+    {
+      "id": "4.2",
+      "topic": "Возврат из рекламы",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сравните состояние до и после перехода по рекламе."
+    },
+    {
+      "id": "4.3",
+      "topic": "Ориентация рекламы",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте ориентацию реального рекламного блока."
+    },
+    {
+      "id": "4.4",
+      "topic": "Рекламные паузы",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сверьте каждый показ рекламы с моментом логической паузы."
+    },
+    {
+      "id": "4.5",
+      "topic": "Добровольная награда",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте, есть ли выбор, и выдаётся ли награда после просмотра."
+    },
+    {
+      "id": "4.5.1",
+      "topic": "Понятность RV",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Убедитесь, что игрок заранее понимает условия просмотра и награду."
+    },
+    {
+      "id": "4.5.2",
+      "topic": "Необязательность RV",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Попробуйте пройти основной цикл без просмотра рекламы."
+    },
+    {
+      "id": "4.6",
+      "topic": "Рекламные блоки",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "group",
+      "note": "Смотрите подпункты группы."
+    },
+    {
+      "id": "4.6.1",
+      "topic": "Sticky",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте типы дополнительных рекламных блоков."
+    },
+    {
+      "id": "4.6.2",
+      "topic": "RTB",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте, есть ли в проекте собственные RTB-баннеры."
+    },
+    {
+      "id": "4.6.3",
+      "topic": "Подмена рекламы",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Оцените, изменяются ли блоки и есть ли их имитации."
+    },
+    {
+      "id": "4.7",
+      "topic": "Пауза при рекламе",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "behavior.ads",
+        "context.ads"
+      ],
+      "category": "partial",
+      "note": "Проверьте звук и реальную остановку игрового времени во время показа. События GameplayAPI дают лишь косвенный признак."
+    },
+    {
+      "id": "5.1",
+      "topic": "Промо",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.similarity",
+        "publication.quality"
+      ],
+      "category": "group",
+      "note": "Сверьте весь комплект с черновиком и фактическим игровым процессом."
+    },
+    {
+      "id": "5.1.1",
+      "topic": "Связь с игрой",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.similarity"
+      ],
+      "category": "group",
+      "note": "Сравните материалы с реальными игровыми сценами на обеих платформах."
+    },
+    {
+      "id": "5.1.1.1",
+      "topic": "Чужое/повторное промо",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте происхождение промо и повторное использование в других играх."
+    },
+    {
+      "id": "5.1.1.2",
+      "topic": "Скриншоты",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.similarity",
+        "publication.duplicates"
+      ],
+      "category": "partial",
+      "note": "Проверьте долю геймплея на снимке и допустимые исключения. dHash измеряет сходство, а не площадь."
+    },
+    {
+      "id": "5.1.1.3",
+      "topic": "Геймплейное видео",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.similarity",
+        "publication.motion"
+      ],
+      "category": "partial",
+      "note": "Измерьте долю времени геймплея в полном ролике. Сравнение первого кадра и поиск пауз её не определяют."
+    },
+    {
+      "id": "5.1.2",
+      "topic": "Суть промо",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сравните обещания в промо с механикой игры."
+    },
+    {
+      "id": "5.1.3",
+      "topic": "Единое название",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сверьте название в игре и на каждом материале для всех локализаций."
+    },
+    {
+      "id": "5.2",
+      "topic": "Комплектность",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.title",
+        "publication.about",
+        "publication.howto",
+        "publication.locales",
+        "publication.catalog",
+        "publication.platforms",
+        "publication.files",
+        "archive.root_index"
+      ],
+      "category": "partial",
+      "note": "Проверьте в консоли остальные поля, включая версию. Для изображений используется один набор на все языки."
+    },
+    {
+      "id": "5.3",
+      "topic": "Форматы полей",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.title",
+        "publication.about",
+        "publication.howto",
+        "publication.seo",
+        "publication.short",
+        "publication.case",
+        "publication.catalog",
+        "publication.decode",
+        "publication.icon",
+        "publication.cover",
+        "publication.showcase",
+        "publication.screens",
+        "publication.video"
+      ],
+      "category": "partial",
+      "note": "Сверьте стандарты каждого заполненного поля с актуальной формой в консоли."
+    },
+    {
+      "id": "5.4",
+      "topic": "Тематичность тегов",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сопоставьте смысл тегов с игрой. Длина списка проверяется отдельно."
+    },
+    {
+      "id": "5.5",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "5.6",
+      "topic": "Иконка/обложка",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте, не взята ли иконка или обложка из снимка игры."
+    },
+    {
+      "id": "5.7",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "5.8",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "5.9",
+      "topic": "Черные поля",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.quality"
+      ],
+      "category": "partial",
+      "note": "Установите происхождение тёмных полей на всех материалах. Чёрный фон может быть элементом игры."
+    },
+    {
+      "id": "5.10",
+      "topic": "Упразднен",
+      "kind": "obsolete",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "5.11",
+      "topic": "Повторы текста",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.wording"
+      ],
+      "category": "partial",
+      "note": "Проверьте повторяющиеся символы и одинаковые тексты в разных полях. Поиск повторов слов ограничен."
+    },
+    {
+      "id": "5.12",
+      "topic": "Уникальность названия",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте название в каталоге для каждого выбранного языка."
+    },
+    {
+      "id": "6.1",
+      "topic": "Обратная связь",
+      "kind": "recommendation",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "tip",
+      "note": "Рекомендация, не причина отказа"
+    },
+    {
+      "id": "6.2",
+      "topic": "Выключение звука",
+      "kind": "recommendation",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "tip",
+      "note": "Рекомендация"
+    },
+    {
+      "id": "6.3",
+      "topic": "Пауза",
+      "kind": "recommendation",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "tip",
+      "note": "Рекомендация"
+    },
+    {
+      "id": "6.4",
+      "topic": "Консоль",
+      "kind": "recommendation",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "js.uncaught",
+        "js.unhandled_rejection",
+        "resource.http"
+      ],
+      "category": "tip",
+      "note": "Проверьте и сообщения консоли, включая ошибки без исключений."
+    },
+    {
+      "id": "6.5",
+      "topic": "Слова названия",
+      "kind": "recommendation",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "tip",
+      "note": "Рекомендация о словах игра/game с исключением для неотъемлемой части названия. не блокировать"
+    },
+    {
+      "id": "6.6",
+      "topic": "Лаконичность",
+      "kind": "recommendation",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "tip",
+      "note": "Рекомендация. не изобретать официальный порог"
+    },
+    {
+      "id": "6.7",
+      "topic": "Лишние элементы",
+      "kind": "recommendation",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "tip",
+      "note": "Рекомендация"
+    },
+    {
+      "id": "6.8",
+      "topic": "Обучение",
+      "kind": "recommendation",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "tip",
+      "note": "Рекомендация, зависит от сложности"
+    },
+    {
+      "id": "6.9",
+      "topic": "Выбор языка",
+      "kind": "recommendation",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "tip",
+      "note": "Рекомендация — универсальные иконки до выбора языка. флаги или названия языков на них самих"
+    },
+    {
+      "id": "7",
+      "topic": "Раздел упразднен",
+      "kind": "obsolete-section",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "obsolete",
+      "note": "Историческая запись. В статистику действующих требований не входит."
+    },
+    {
+      "id": "8.1",
+      "topic": "Область контента",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте все типы объектов, включая магазин, рекламные материалы и игру."
+    },
+    {
+      "id": "8.2",
+      "topic": "Тексты",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.language",
+        "publication.wording"
+      ],
+      "category": "group",
+      "note": "Проверьте все языковые версии и тексты в игре."
+    },
+    {
+      "id": "8.2.1",
+      "topic": "Грамотность",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте язык текстов, в том числе орфографию и пунктуацию."
+    },
+    {
+      "id": "8.2.2",
+      "topic": "Достоверность",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.wording"
+      ],
+      "category": "partial",
+      "note": "Сопоставьте описания с игровым процессом, оцените найденные обещания в контексте."
+    },
+    {
+      "id": "8.2.3",
+      "topic": "Локализация",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.locales",
+        "publication.language",
+        "behavior.language"
+      ],
+      "category": "partial",
+      "note": "Проверьте переводы на разных этапах игры и текст внутри графики."
+    },
+    {
+      "id": "8.2.4",
+      "topic": "Ненормативная лексика",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте лексику во всех локализациях."
+    },
+    {
+      "id": "8.2.5",
+      "topic": "Запрещенные тексты",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Просмотрите текстовые отсылки к материалам, ограниченным платформой."
+    },
+    {
+      "id": "8.3",
+      "topic": "Медиа",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.quality",
+        "publication.motion"
+      ],
+      "category": "group",
+      "note": "Вручную проверьте содержание медиа, права и остальные визуальные требования."
+    },
+    {
+      "id": "8.3.1",
+      "topic": "Артефакты",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.quality",
+        "publication.motion",
+        "publication.decode"
+      ],
+      "category": "partial",
+      "note": "Просмотрите материалы в полном разрешении. Выборочная проверка может пропустить краткий дефект."
+    },
+    {
+      "id": "8.3.2",
+      "topic": "Релевантность",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "publication.similarity"
+      ],
+      "category": "partial",
+      "note": "Сверьте изображения, ролики и иллюстрации товаров с реальным содержанием."
+    },
+    {
+      "id": "8.3.3",
+      "topic": "Рамки/углы",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте рамки и скругления на исходных файлах."
+    },
+    {
+      "id": "8.3.4",
+      "topic": "Системный UI",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Просмотрите системные элементы интерфейса на всех материалах и проверьте исключения."
+    },
+    {
+      "id": "8.3.5",
+      "topic": "Сексуальный/дискриминационный контент",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Оцените уместность изображений и соблюдение ограничений платформы."
+    },
+    {
+      "id": "8.3.6",
+      "topic": "Шокирующие материалы",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте пригодность публичного промо для всех возрастов."
+    },
+    {
+      "id": "8.3.7",
+      "topic": "Иные запреты",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сверьте остальные ограничения на медиаматериалы."
+    },
+    {
+      "id": "8.4",
+      "topic": "Ссылки",
+      "kind": "group",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "code.external_link",
+        "audit.network",
+        "publication.wording",
+        "publication.ocr"
+      ],
+      "category": "group",
+      "note": "Проверьте назначение ссылок, условия переходов и исключения."
+    },
+    {
+      "id": "8.4.1",
+      "topic": "Свои игры",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте момент перехода в другие игры автора и понятность кнопки."
+    },
+    {
+      "id": "8.4.2",
+      "topic": "Внешние адреса",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "code.external_link",
+        "publication.wording",
+        "publication.ocr"
+      ],
+      "category": "partial",
+      "note": "Оцените назначение внешнего адреса и исключения. Запрос к серверу не всегда означает переход игрока."
+    },
+    {
+      "id": "8.4.3",
+      "topic": "Сообщества",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Проверьте доступность сообщества и соответствие всем подпунктам."
+    },
+    {
+      "id": "8.4.3.1",
+      "topic": "Тематика сообщества",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сверьте тему сообщества с опубликованными играми автора."
+    },
+    {
+      "id": "8.4.3.2",
+      "topic": "Название сообщества",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Сверьте полное название сообщества с требованием платформы."
+    },
+    {
+      "id": "8.4.3.3",
+      "topic": "Публикации сообщества",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [],
+      "category": "manual",
+      "note": "Просмотрите публикации в сообществе и внешние ссылки."
+    },
+    {
+      "id": "8.4.4",
+      "topic": "Перенаправления",
+      "kind": "requirement",
+      "section": "requirements",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/requirements",
+      "rules": [
+        "code.external_link",
+        "audit.network",
+        "context.redirect"
+      ],
+      "category": "partial",
+      "note": "Различайте автоматическую навигацию, осознанный переход и текстовую рекомендацию."
+    },
+    {
+      "id": "D01",
+      "topic": "Версия",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "Форма предлагает 0.0.0.1. перечень 5.2 включает версию"
+    },
+    {
+      "id": "D02",
+      "topic": "ZIP",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "archive.root_index",
+        "archive.name",
+        "archive.size",
+        "archive.invalid"
+      ],
+      "category": "partial",
+      "note": "Размер и имена проверяются для одного локального архива. Операции в консоли остаются автору."
+    },
+    {
+      "id": "D03",
+      "topic": "Размещение iframe",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "Вариант для сложной серверной архитектуры, не автоматическая альтернатива ZIP"
+    },
+    {
+      "id": "D04",
+      "topic": "Платформы*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.platforms"
+      ],
+      "category": "partial",
+      "note": "Проверьте все заявленные устройства. В локальной карточке поддержаны desktop и mobile."
+    },
+    {
+      "id": "D05",
+      "topic": "Ориентация*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.platforms",
+        "publication.screens"
+      ],
+      "category": "partial",
+      "note": "Стенд поддерживает portrait и landscape. Остальные варианты сверьте в черновике."
+    },
+    {
+      "id": "D06",
+      "topic": "Языки*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.locales",
+        "publication.language"
+      ],
+      "category": "partial",
+      "note": "Поддержка всех заявленных локалей"
+    },
+    {
+      "id": "D07",
+      "topic": "Рекомендуемые языки",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "Русский/английский рекомендованы, не требовать все языки"
+    },
+    {
+      "id": "D08",
+      "topic": "Возраст*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.rating"
+      ],
+      "category": "partial",
+      "note": "0+, 6+, 12+, 16+, 18+. значение не подтверждает содержание"
+    },
+    {
+      "id": "D09",
+      "topic": "Категории*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.catalog"
+      ],
+      "category": "partial",
+      "note": "Не более 2"
+    },
+    {
+      "id": "D10",
+      "topic": "Теги",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.catalog"
+      ],
+      "category": "partial",
+      "note": "Не более 20"
+    },
+    {
+      "id": "D11",
+      "topic": "Ключевые слова",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.catalog"
+      ],
+      "category": "partial",
+      "note": "До 100 символов. lowercase, запятые"
+    },
+    {
+      "id": "D12",
+      "topic": "Облачные сохранения",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "Условный флаг"
+    },
+    {
+      "id": "D13",
+      "topic": "Отсрочка публикации",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "Настройка публикации, не качество ZIP"
+    },
+    {
+      "id": "D14",
+      "topic": "Комментарий разработчика",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "До 2048. нестандартные сохранения/отказ от монетизации"
+    },
+    {
+      "id": "D15",
+      "topic": "Название*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.title",
+        "publication.case",
+        "publication.wording"
+      ],
+      "category": "partial",
+      "note": "Сверьте уникальность и смысл названия в каталоге."
+    },
+    {
+      "id": "D16",
+      "topic": "Языковые варианты названия",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.locales",
+        "publication.title"
+      ],
+      "category": "partial",
+      "note": "Учитывать имена собственные, марки и единое латинское название"
+    },
+    {
+      "id": "D17",
+      "topic": "Переименование",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "Обновить материалы. повторная модерация"
+    },
+    {
+      "id": "D18",
+      "topic": "SEO",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.seo"
+      ],
+      "category": "partial",
+      "note": "50–160. советы о связности, ключевом слове, CTA и знаках — рекомендации"
+    },
+    {
+      "id": "D19",
+      "topic": "Об игре*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.about"
+      ],
+      "category": "partial",
+      "note": "Проверьте, насколько полно и точно описание передаёт содержание игры."
+    },
+    {
+      "id": "D20",
+      "topic": "Короткое описание",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.short"
+      ],
+      "category": "partial",
+      "note": "До 70. без дубля названия, формул бесплатная/на русском языке, общих кавычек"
+    },
+    {
+      "id": "D21",
+      "topic": "Как играть*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.howto"
+      ],
+      "category": "partial",
+      "note": "Сверьте описание управления с реальными действиями."
+    },
+    {
+      "id": "D22",
+      "topic": "Иконка*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.icon",
+        "publication.files",
+        "publication.decode"
+      ],
+      "category": "full",
+      "note": "Для этого поля охвачены формат и разрешение. Содержание иконки проверьте отдельно."
+    },
+    {
+      "id": "D23",
+      "topic": "Maskable",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "Необязательно. важное содержимое должно переживать маску"
+    },
+    {
+      "id": "D24",
+      "topic": "Обложка*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.cover",
+        "publication.files",
+        "publication.decode"
+      ],
+      "category": "full",
+      "note": "Для этого поля охвачены формат и разрешение. Содержание обложки проверьте отдельно."
+    },
+    {
+      "id": "D25",
+      "topic": "Витрина",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.showcase",
+        "publication.files",
+        "publication.decode"
+      ],
+      "category": "full",
+      "note": "Для этого необязательного поля охвачены формат и разрешение, если файл приложен."
+    },
+    {
+      "id": "D26",
+      "topic": "Вертикальное видео",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.video",
+        "publication.decode"
+      ],
+      "category": "partial",
+      "note": "MP4, 9:16, высота ≥400, ≤28 с, ≤100 МБ"
+    },
+    {
+      "id": "D27",
+      "topic": "Горизонтальное видео*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.video",
+        "publication.files",
+        "publication.decode"
+      ],
+      "category": "partial",
+      "note": "MP4, 16:9, высота ≥400, ≤28 с, ≤100 МБ"
+    },
+    {
+      "id": "D28",
+      "topic": "GIF legacy",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "Необязательно/устарело. 16:9, ≤600 КБ"
+    },
+    {
+      "id": "D29",
+      "topic": "Скриншоты*",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.platforms",
+        "publication.screens",
+        "publication.files",
+        "publication.decode"
+      ],
+      "category": "partial",
+      "note": "По ≥2 на mobile/desktop. long edge 1280–2560. JPEG/24-bit PNG. 16:9 или 9:16"
+    },
+    {
+      "id": "D30",
+      "topic": "Ориентация скриншотов",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.screens"
+      ],
+      "category": "partial",
+      "note": "Desktop — landscape. mobile соответствует выбору. смена требует замены старых"
+    },
+    {
+      "id": "D31",
+      "topic": "Рекламные видео",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "≤20. 9:16 ≥720×1280 или 16:9 ≥1280×720. рекомендуются 1080×1920/1920×1080"
+    },
+    {
+      "id": "D32",
+      "topic": "Активный A/B-тест",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [],
+      "category": "manual",
+      "note": "Изменение иконки/обложки блокируется при активном соответствующем A/B-тесте"
+    },
+    {
+      "id": "D33",
+      "topic": "Описание по языкам",
+      "kind": "field-or-guidance",
+      "section": "draft",
+      "source": "https://yandex.ru/dev/games/doc/ru/console/add-new-game/draft",
+      "rules": [
+        "publication.locales",
+        "publication.language"
+      ],
+      "category": "partial",
+      "note": "AI-переводы Консоли — опция, качество перевода все равно проверяется"
+    },
+    {
+      "id": "S01",
+      "topic": "Подключение SDK",
+      "kind": "field-or-guidance",
+      "section": "sdk",
+      "source": "https://yandex.ru/dev/games/doc/ru/sdk/sdk-about",
+      "rules": [
+        "sdk.ready",
+        "html.sdk_url"
+      ],
+      "category": "partial",
+      "note": "Поддержать script и динамическое подключение"
+    },
+    {
+      "id": "S02",
+      "topic": "Путь SDK",
+      "kind": "field-or-guidance",
+      "section": "sdk",
+      "source": "https://yandex.ru/dev/games/doc/ru/sdk/sdk-about",
+      "rules": [
+        "html.sdk_url"
+      ],
+      "category": "partial",
+      "note": "Архив — /sdk.js. собственный домен — официальный абсолютный URL. не подменять режимы"
+    },
+    {
+      "id": "S03",
+      "topic": "Локальная разработка",
+      "kind": "field-or-guidance",
+      "section": "sdk",
+      "source": "https://yandex.ru/dev/games/doc/ru/sdk/sdk-about",
+      "rules": [],
+      "category": "manual",
+      "note": "Для локального запуска доступен профиль SDK Dev. Реальную интеграцию проверьте в черновике."
+    },
+    {
+      "id": "S04",
+      "topic": "Порядок init",
+      "kind": "field-or-guidance",
+      "section": "sdk",
+      "source": "https://yandex.ru/dev/games/doc/ru/sdk/sdk-about",
+      "rules": [
+        "sdk.init_order",
+        "sdk.ready"
+      ],
+      "category": "partial",
+      "note": "Статическое упоминание не заменяет наблюдение"
+    },
+    {
+      "id": "S05",
+      "topic": "Подписанные покупки",
+      "kind": "field-or-guidance",
+      "section": "sdk",
+      "source": "https://yandex.ru/dev/games/doc/ru/sdk/sdk-about",
+      "rules": [],
+      "category": "manual",
+      "note": "signed зависит от места обработки. серверную подпись не проверить по одному ZIP"
+    },
+    {
+      "id": "S06",
+      "topic": "Debug-проверка",
+      "kind": "field-or-guidance",
+      "section": "sdk",
+      "source": "https://yandex.ru/dev/games/doc/ru/sdk/sdk-about",
+      "rules": [],
+      "category": "manual",
+      "note": "W/IT/IF — состояние платформенного лоадера, не наши статусы"
+    },
+    {
+      "id": "S07",
+      "topic": "ReferenceError SDK",
+      "kind": "field-or-guidance",
+      "section": "sdk",
+      "source": "https://yandex.ru/dev/games/doc/ru/sdk/sdk-about",
+      "rules": [
+        "sdk.init_order"
+      ],
+      "category": "partial",
+      "note": "Установите причину ReferenceError. Стенд различает только наблюдаемые случаи порядка загрузки."
+    },
+    {
+      "id": "M01",
+      "topic": "Самопроверка",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Запуск в черновике/debug, целевых окружениях, тестовые покупки — отдельные шаги"
+    },
+    {
+      "id": "M02",
+      "topic": "Публикация",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Действие автора в Консоли, не функция локального валидатора"
+    },
+    {
+      "id": "M03",
+      "topic": "Лимит игры",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Одна модерация одновременно, включая A/B"
+    },
+    {
+      "id": "M04",
+      "topic": "Лимит аккаунта",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Две новые игры. одна без истории. обновления исключены"
+    },
+    {
+      "id": "M05",
+      "topic": "Полная модерация",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Первая публикация/изменения файлов. билд+промо. замечания могут быть неполными"
+    },
+    {
+      "id": "M06",
+      "topic": "Контентная модерация",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Изменения только промо / соответствующий A/B"
+    },
+    {
+      "id": "M07",
+      "topic": "Сроки",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Полная 3–5, контентная 1–2 рабочих дня. очередь отдельно"
+    },
+    {
+      "id": "M08",
+      "topic": "Очередность",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "История, метрики, отзывы, нарушения. правила одинаковы для всех"
+    },
+    {
+      "id": "M09",
+      "topic": "Положительное решение",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Опубликовано либо Проверен при отсрочке"
+    },
+    {
+      "id": "M10",
+      "topic": "Отказ",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Консоль/почта. без автоматического доступа к почтовому аккаунту"
+    },
+    {
+      "id": "M11",
+      "topic": "Исправления",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Перепроверить замечания, желательно на сходных устройствах"
+    },
+    {
+      "id": "M12",
+      "topic": "Повторная отправка",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "24/48/96/192/384 ч после отказов. попытки не ограничены"
+    },
+    {
+      "id": "M13",
+      "topic": "Отзыв",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "В течение 2 ч после отправки"
+    },
+    {
+      "id": "M14",
+      "topic": "Сброс ожидания",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Не чаще одного раза за 28 дней"
+    },
+    {
+      "id": "M15",
+      "topic": "Оспаривание",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Форма поддержки. отправляет автор"
+    },
+    {
+      "id": "M16",
+      "topic": "Изменение правил",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Новый контент и изменения перепроверяются"
+    },
+    {
+      "id": "M17",
+      "topic": "Давняя проверка",
+      "kind": "process",
+      "section": "moderation",
+      "source": "https://yandex.ru/dev/games/doc/ru/concepts/moderation",
+      "rules": [],
+      "category": "process",
+      "note": "Более 100 дней — перечитать требования. не автоматический дефект билда"
+    }
+  ]
+}
