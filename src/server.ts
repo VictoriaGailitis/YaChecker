@@ -9,7 +9,9 @@ import { limits,brief,type Profile } from './model.ts';
 const port=Number(process.env.PORT??4173);
 let origin='http://127.0.0.1:'+port;
 const base=resolve(process.env.GAMECHECK_DATA||'.data');
-const assets=new Map([['/', 'text/html'],['/app.js','text/javascript'],['/style.css','text/css'],['/badger.svg','image/svg+xml']]);
+const assets=new Map([['/', 'text/html'],['/app.js','text/javascript'],['/style.css','text/css'],['/badger.svg','image/svg+xml'],
+  ['/coverage.html','text/html'],['/coverage.css','text/css'],['/coverage.js','text/javascript'],
+  ['/coverage.json','application/json'],['/graph.css','text/css'],['/graph.js','text/javascript']]);
 let queue:Queue;
 let receiving=false;
 
@@ -78,6 +80,11 @@ const server=createServer({requestTimeout:30000,headersTimeout:8000},async(req,r
       const file=path==='/badger.svg'?'../qa/game/assets/Hero.svg':'../public'+(path==='/'?'/index.html':path);
       const data=await readFile(new URL(file,import.meta.url));
       return res.writeHead(200,{'Content-Type':assets.get(path)+'; charset=utf-8'}).end(data);
+    }
+    const puzzle=path.match(/^\/examples\/(trail-[1-5]\.zip)$/);
+    if(puzzle){
+      const bytes=await readFile(new URL('../qa/puzzle/builds/'+puzzle[1],import.meta.url));
+      return res.writeHead(200,{'Content-Type':'application/zip'}).end(bytes);
     }
     if(path==='/rules')return json((await import('./registry.ts')).registry);
     if(path==='/examples/metadata.json'){

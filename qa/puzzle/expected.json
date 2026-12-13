@@ -1,0 +1,7 @@
+{
+  "trail-1": [],
+  "trail-2": ["new/resource.http", "new/js.unhandled_rejection"],
+  "trail-3": ["resolved/resource.http", "persistent/js.unhandled_rejection", "new/js.uncaught"],
+  "trail-4": ["resolved/js.uncaught", "resolved/js.unhandled_rejection"],
+  "trail-5": ["returned/resource.http"]
+}

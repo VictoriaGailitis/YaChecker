@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153732">
+  <title>Числовая тропа</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="/sdk.js"></script>
+  <script defer src="trail.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img id="logo" width="44" height="44" src="trail.svg" alt="">
+      <h1>Числовая тропа</h1>
+      <div class="points">Решено <strong id="score">0</strong></div>
+    </header>
+    <p>Соберите 15 из соседних чисел. Двигайтесь по горизонтали или вертикали без повторов.</p>
+    <section aria-label="Цель"><strong id="total">0</strong><span>из 15</span><output id="formula">С чего начнём?</output></section>
+    <div id="tiles" role="group" aria-label="Поле четыре на четыре"></div>
+    <div id="hint" role="status"></div>
+    <footer><button type="button" id="undo">Отменить ход</button><button type="button" id="next">Новое поле</button></footer>
+  </main>
+</body>
+</html>

@@ -189,7 +189,7 @@ dialog::backdrop{background:#21184866}
 .checklist .line{padding:9px 0}
 .checklist .split{gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .checklist .split h2{margin:0}
-.demo button{font-size:14px;margin-top:5px;text-align:left}
+.demo button{display:flex;width:max-content;max-width:100%;font-size:14px;margin-top:5px;text-align:left}
 .demo img{pointer-events:none}
 .group:is([data-group=graphics],[data-group=explore],[data-group=behavior],[data-group=paths]){grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
 .group:is([data-group=graphics],[data-group=explore],[data-group=behavior],[data-group=paths]) strong{margin:0 auto 0 0}

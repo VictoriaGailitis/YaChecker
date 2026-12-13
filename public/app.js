@@ -86,7 +86,7 @@ function example(button,n,project,prev){
         if(!response.ok)throw Error('Не найден комплект публикации');
         media=new File([await response.blob()],promo);
       }
-      await submit(new File([await response.blob()],name),project||'Медоеды! · '+crypto.randomUUID().slice(0,5),'fixture-adapter',name.startsWith('paths-')?'paths':/^(behavior|context)-/.test(name)?'behavior':/^(release|explore)-/.test(name)?'explore':'menu',prev,media,name.startsWith('context-'));
+      await submit(new File([await response.blob()],name),project||(name.startsWith('trail-')?'Числовая тропа · ':'Медоеды! · ')+crypto.randomUUID().slice(0,5),'fixture-adapter',name.startsWith('paths-')?'paths':/^(behavior|context)-/.test(name)?'behavior':/^(release|explore)-/.test(name)?'explore':'menu',prev,media,name.startsWith('context-'));
     }catch(e){error(e.message);button.disabled=false}
   };
 }
@@ -130,6 +130,7 @@ function upload({runs,scannerReady,scannerVersion,modelAvailable},prior){
     <aside>
       <section class="panel checklist">
         <div class="split"><h2>Что проверим</h2><a class="text" href="#rules">Все правила</a></div>
+        <a class="text" href="/coverage.html">Покрытие требований Яндекс Игр ${icon('start')}</a>
         ${['zip','resources','js','sdk','code','layout'].map(key=>`<div class="line"><span class="tile ${key}">${icon(key)}</span><div><strong>${groups[key]}</strong><small>${about[key]}</small></div></div>`).join('')}
       </section>
       <section class="demo">
@@ -146,7 +147,8 @@ function upload({runs,scannerReady,scannerVersion,modelAvailable},prior){
         <button type="button" class="text" id="webglDemo">Сбой WebGL ${icon('start')}</button>
         <img src="/badger.svg" alt="">
       </section>
-      <small class="footnote">Пример запускается с тестовым SDK без ClamAV.</small>
+      <button type="button" class="text" id="puzzleDemo">Другая игра · Числовая тропа ${icon('start')}</button>
+      <small class="footnote">Примеры запускаются с тестовым SDK без ClamAV.</small>
     </aside>
   </div>
   ${runs.length?`<div class="split recents"><h2>Последние проверки</h2><a class="text" href="#history">Вся история ${icon('start')}</a></div><section class="panel">${historyRows(runs.slice(0,3))}</section>`:''}`;
@@ -160,7 +162,7 @@ function upload({runs,scannerReady,scannerVersion,modelAvailable},prior){
   const help=$('#scopeHelp'),exploreHint=help.textContent;
   scope.onchange=()=>{
     help.hidden=!['behavior','explore','paths'].includes(scope.value);
-    help.textContent=scope.value==='paths'?'Пройдём до трёх шагов в каждой ветке на двух экранах. Сначала повторим пути прошлых ошибок. Только для своих доверенных игр.':scope.value==='behavior'?'Проверим код и запустим игру. Возможны нажатие старта, имитация скрытия вкладки, поворот экрана и перезагрузка. Используйте только доверенные сборки.':exploreHint;
+    help.textContent=scope.value==='paths'?'Пройдём до трёх шагов в каждой ветке на двух экранах, до пяти при свободном бюджете. Сначала повторим пути прошлых ошибок. Только для своих доверенных игр.':scope.value==='behavior'?'Проверим код и запустим игру. Возможны нажатие старта, имитация скрытия вкладки, поворот экрана и перезагрузка. Используйте только доверенные сборки.':exploreHint;
   };
   scope.onchange();
   mode.onchange=()=>{
@@ -193,6 +195,7 @@ function upload({runs,scannerReady,scannerVersion,modelAvailable},prior){
   drop.ondragleave=()=>drop.classList.remove('drag');
   drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');choose(e.dataTransfer.files[0])};
   example($('#example'),1);
+  example($('#puzzleDemo'),'trail-1');
   example($('#audit'),'audit1');
   example($('#publicationDemo'),'release-1');
   example($('#contextDemo'),'context-broken');
@@ -214,6 +217,7 @@ function upload({runs,scannerReady,scannerVersion,modelAvailable},prior){
 function catalog(rules){
   main.innerHTML=`<a class="text" href="#new">${icon('back')} Проверка игры</a>
     <h1>Реестр проверок</h1><p class="lead">Всего правил · ${Object.keys(rules).length}. Признаки для ручной проверки учитываются отдельно.</p>
+    <p><a class="text" href="/coverage.html">Покрытие требований Яндекс Игр ${icon('start')}</a></p>
     <section class="panel catalog">${Object.entries(rules).map(([id,d])=>`<div>
       <div><code>${x(id)}</code> <small>Версия ${x(d.version)} · ${x(d.source)}</small><small>${x(groups[d.group]||'Безопасность')}${d.rule?' · п. '+x(d.rule):''}</small></div>
       <div><strong>${x(d.title)}</strong>${d.review?' <b class="inconclusive">· Вручную</b>':''}<small>${x(d.method)}</small></div>
@@ -334,6 +338,7 @@ function drawMap(r,device,keys){
     ${nodes.some(n=>n.unnamed)?'<small>Есть кнопки без распознанной подписи. Нажатия пропущены.</small>':''}
     ${graph.stops.length?`<details><summary>Пропущенные действия · ${graph.stops.length}</summary>${graph.stops.map(s=>'<p>'+x(s.path)+' · '+x(s.reason)+'</p>').join('')}</details>`:''}`;
   document.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>drawMap(r,device,b.dataset.path));
+  window.gamecheckGraph?.($('#trail'),graph,active,path=>drawMap(r,device,path));
 }
 function studyPanel(r){
   const study=r.runtime.study;
@@ -360,6 +365,16 @@ function studyPanel(r){
       <a href="/runs/${r.runId}/wide" target="_blank" rel="noopener"><img class="shot" alt="Меню после поворота" src="/runs/${r.runId}/wide"></a></details>`:''}
     <small>Скрытие вкладки имитируется событиями браузера. Активный аудиоконтекст может быть бесшумным.</small>
   </section>`;
+}
+function callGraphPanel(g){
+  if(!g)return '';
+  g={...g,routes:g.routes.filter(route=>route.linked||route.conditions.length)};
+  if(!g.routes.length&&!g.limited)return '';
+  return `<details class="panel journey study" id="callGraphPanel"><summary>Возможные цепочки вызовов · ${g.routes.length}</summary>
+   <p>Статический анализ нашёл ${g.functions} функций. Связано вызовов · ${g.linked} из ${g.calls}. Выполнение этих путей в игре требует подтверждения.</p>
+   ${g.limited?'<p class="inconclusive">Достигнут предел анализа. Показана часть связей.</p>':''}
+   <div class="studyRows">${g.routes.map(t=>`<div><strong>${x(t.api)}<small>${x(t.location)}</small></strong>
+     <div><code>${x(t.path)}</code>${t.conditions?.length?`<small>Условия · ${x(t.conditions.join(', '))}</small>`:''}</div></div>`).join('')}</div></details>`;
 }
 function releasePanel(r){
   const c=r.context,p=r.publication;
@@ -414,7 +429,8 @@ function renderReport(r,versions){
   const audit=idx===history.length-1&&r.profile==='fixture-adapter'&&r.scope==='menu'&&/^Медоеды! · [a-f0-9]{5}$/.test(r.projectId)&&/^audit[1-3]\.zip$/.test(r.fileName);
   const mobile=r.runtime.layouts?.some(l=>l.view==='mobile'&&l.screenshot);
   const extensionDemo=idx===history.length-1&&r.profile==='fixture-adapter'&&/^Медоеды! · [a-f0-9]{5}$/.test(r.projectId);
-  const nextExample=extensionDemo&&({'release-1.zip':'release-2','release-2.zip':'release-3','release-3.zip':'release-4',
+  const trail=idx===history.length-1&&r.profile==='fixture-adapter'&&r.scope==='menu'&&/^Числовая тропа · [a-f0-9]{5}$/.test(r.projectId)&&/^trail-[1-4]\.zip$/.test(r.fileName);
+  const nextExample=trail?'trail-'+(Number(r.fileName[6])+1):extensionDemo&&({'release-1.zip':'release-2','release-2.zip':'release-3','release-3.zip':'release-4',
     'context-broken.zip':'context-fixed','context-fixed.zip':'context-unclear','context-unclear.zip':'context-returned'})[r.fileName];
   const pathsDemo=idx===history.length-1&&r.profile==='fixture-adapter'&&r.scope==='paths'&&/^Медоеды! · [a-f0-9]{5}$/.test(r.projectId)&&/^paths-[1-4]\.zip$/.test(r.fileName);
   const behaviorDemo=idx===history.length-1&&r.profile==='fixture-adapter'&&r.scope==='behavior'&&/^Медоеды! · [a-f0-9]{5}$/.test(r.projectId)&&r.fileName==='behavior-broken.zip';
@@ -461,6 +477,7 @@ function renderReport(r,versions){
    ${releasePanel(r)}
    ${mapPanel(r)}
    ${studyPanel(r)}
+   ${callGraphPanel(r.analysis?.callGraph)}
    ${exploration(r)}
    ${av.status==='skipped'?`<div class="notice">${x(flags)}</div>`:''}
    ${graphics.length?`<details class="panel"><summary>${icon('graphics')} Графика · Canvas и WebGL</summary>
