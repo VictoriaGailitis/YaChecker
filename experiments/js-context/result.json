@@ -42,17 +42,17 @@
   "outOf": 6,
   "time": {
     "n": 24,
-    "p50Ms": 1016,
-    "p95Ms": 1297,
-    "aiMs": 77679,
-    "totalMs": 147877
+    "p50Ms": 985,
+    "p95Ms": 1281,
+    "aiMs": 97712,
+    "totalMs": 162389
   },
   "runs": [
     {
       "build": "broken",
       "sha256": "753af6b3236286843b3a1d7ddc1962ef54852030e97c1a2a09edec57d9cd609d",
-      "aiMs": 19924,
-      "totalMs": 37467,
+      "aiMs": 23092,
+      "totalMs": 38804,
       "rows": [
         {
           "build": "broken",
@@ -63,7 +63,7 @@
           "ai": "safe",
           "observation": "reset",
           "withReset": "risk",
-          "ms": 1172
+          "ms": 1250
         },
         {
           "build": "broken",
@@ -73,7 +73,7 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 922
+          "ms": 796
         },
         {
           "build": "broken",
@@ -83,7 +83,7 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 1016
+          "ms": 844
         },
         {
           "build": "broken",
@@ -93,7 +93,7 @@
           "allCalls": "risk",
           "ai": "safe",
           "withReset": "safe",
-          "ms": 953
+          "ms": 813
         },
         {
           "build": "broken",
@@ -103,7 +103,7 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 843
+          "ms": 750
         },
         {
           "build": "broken",
@@ -113,15 +113,15 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 938
+          "ms": 843
         }
       ]
     },
     {
       "build": "fixed",
       "sha256": "70f0aef582edc92142bd648f0b341e4bdbcc4acd42e502c793b2610e503b87ed",
-      "aiMs": 20016,
-      "totalMs": 36774,
+      "aiMs": 15168,
+      "totalMs": 30264,
       "rows": [
         {
           "build": "fixed",
@@ -132,7 +132,7 @@
           "ai": "safe",
           "observation": "same",
           "withReset": "safe",
-          "ms": 1266
+          "ms": 953
         },
         {
           "build": "fixed",
@@ -142,7 +142,7 @@
           "allCalls": "risk",
           "ai": "safe",
           "withReset": "safe",
-          "ms": 1062
+          "ms": 797
         },
         {
           "build": "fixed",
@@ -152,7 +152,7 @@
           "allCalls": "risk",
           "ai": "safe",
           "withReset": "safe",
-          "ms": 985
+          "ms": 703
         },
         {
           "build": "fixed",
@@ -162,7 +162,7 @@
           "allCalls": "risk",
           "ai": "safe",
           "withReset": "safe",
-          "ms": 1015
+          "ms": 797
         },
         {
           "build": "fixed",
@@ -172,7 +172,7 @@
           "allCalls": "risk",
           "ai": "safe",
           "withReset": "safe",
-          "ms": 1016
+          "ms": 781
         },
         {
           "build": "fixed",
@@ -182,15 +182,15 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 1109
+          "ms": 828
         }
       ]
     },
     {
       "build": "unclear",
       "sha256": "66c8ef749a906ae75d92cf47072caaab8ff55e6018940176e047a9f997cbcbd9",
-      "aiMs": 19444,
-      "totalMs": 36872,
+      "aiMs": 35471,
+      "totalMs": 52224,
       "rows": [
         {
           "build": "unclear",
@@ -201,7 +201,7 @@
           "ai": "safe",
           "observation": "same",
           "withReset": "safe",
-          "ms": 1297
+          "ms": 2703
         },
         {
           "build": "unclear",
@@ -211,7 +211,7 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 1156
+          "ms": 1109
         },
         {
           "build": "unclear",
@@ -221,7 +221,7 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 953
+          "ms": 1000
         },
         {
           "build": "unclear",
@@ -231,7 +231,7 @@
           "allCalls": "risk",
           "ai": "unclear",
           "withReset": "unclear",
-          "ms": 1078
+          "ms": 1141
         },
         {
           "build": "unclear",
@@ -241,7 +241,7 @@
           "allCalls": "risk",
           "ai": "unclear",
           "withReset": "unclear",
-          "ms": 1219
+          "ms": 1141
         },
         {
           "build": "unclear",
@@ -251,15 +251,15 @@
           "allCalls": "risk",
           "ai": "safe",
           "withReset": "safe",
-          "ms": 1453
+          "ms": 1062
         }
       ]
     },
     {
       "build": "returned",
       "sha256": "440994072a6ca9e79ad8fa54bb4a59e4678c0a315c56eb88e518cc182b9ad645",
-      "aiMs": 18295,
-      "totalMs": 36764,
+      "aiMs": 23981,
+      "totalMs": 41097,
       "rows": [
         {
           "build": "returned",
@@ -270,7 +270,7 @@
           "ai": "safe",
           "observation": "reset",
           "withReset": "risk",
-          "ms": 1250
+          "ms": 1281
         },
         {
           "build": "returned",
@@ -280,7 +280,7 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 922
+          "ms": 985
         },
         {
           "build": "returned",
@@ -290,7 +290,7 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 984
+          "ms": 1047
         },
         {
           "build": "returned",
@@ -300,7 +300,7 @@
           "allCalls": "risk",
           "ai": "safe",
           "withReset": "safe",
-          "ms": 1047
+          "ms": 1062
         },
         {
           "build": "returned",
@@ -310,7 +310,7 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 938
+          "ms": 1031
         },
         {
           "build": "returned",
@@ -320,7 +320,7 @@
           "allCalls": "risk",
           "ai": "risk",
           "withReset": "risk",
-          "ms": 1000
+          "ms": 1219
         }
       ]
     }

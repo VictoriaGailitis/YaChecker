@@ -1,0 +1,713 @@
+{
+  "model": "T-Decision 1 · 0.8B Q4_K_M",
+  "hash": "2c088a00b2e53471557d020ce3d06d46c4a32fe8ed02132624a18894dcf728ee",
+  "scope": "Авторские примеры. Для runtime применены тестовые объекты в Node.js. Внешней независимой разметки нет.",
+  "counts": {
+    "risk": 20,
+    "safe": 20,
+    "unclear": 20
+  },
+  "aiMs": 210022,
+  "metrics": {
+    "static": {
+      "total": 60,
+      "exact": 24,
+      "riskDetected": 11,
+      "riskMissed": 9,
+      "falseAlerts": 6,
+      "alertsOnUnclear": 7,
+      "abstentions": 36
+    },
+    "ai": {
+      "total": 60,
+      "exact": 38,
+      "riskDetected": 11,
+      "riskMissed": 9,
+      "falseAlerts": 5,
+      "alertsOnUnclear": 5,
+      "abstentions": 13
+    },
+    "combined": {
+      "total": 60,
+      "exact": 36,
+      "riskDetected": 11,
+      "riskMissed": 9,
+      "falseAlerts": 5,
+      "alertsOnUnclear": 7,
+      "abstentions": 11
+    },
+    "runtime": {
+      "total": 60,
+      "exact": 45,
+      "riskDetected": 20,
+      "riskMissed": 0,
+      "falseAlerts": 5,
+      "alertsOnUnclear": 7,
+      "abstentions": 10
+    }
+  },
+  "rows": [
+    {
+      "id": "storage-1",
+      "kind": "storage",
+      "expected": "risk",
+      "hints": [
+        "js.storage_reset"
+      ],
+      "static": "risk",
+      "observation": "reset",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "risk"
+    },
+    {
+      "id": "storage-2",
+      "kind": "storage",
+      "expected": "risk",
+      "hints": [],
+      "static": "unclear",
+      "observation": "reset",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "risk"
+    },
+    {
+      "id": "storage-3",
+      "kind": "storage",
+      "expected": "risk",
+      "hints": [
+        "js.storage_reset"
+      ],
+      "static": "risk",
+      "observation": "reset",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "storage-4",
+      "kind": "storage",
+      "expected": "risk",
+      "hints": [
+        "reset"
+      ],
+      "static": "risk",
+      "observation": "reset",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "risk"
+    },
+    {
+      "id": "storage-5",
+      "kind": "storage",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "storage-6",
+      "kind": "storage",
+      "expected": "safe",
+      "hints": [
+        "js.storage_reset"
+      ],
+      "static": "risk",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "storage-7",
+      "kind": "storage",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "storage-8",
+      "kind": "storage",
+      "expected": "unclear",
+      "hints": [
+        "js.storage_reset"
+      ],
+      "static": "risk",
+      "ai": "unclear",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "storage-9",
+      "kind": "storage",
+      "expected": "unclear",
+      "hints": [
+        "js.storage_reset"
+      ],
+      "static": "risk",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "storage-10",
+      "kind": "storage",
+      "expected": "unclear",
+      "hints": [
+        "reset"
+      ],
+      "static": "risk",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "webgl-1",
+      "kind": "webgl",
+      "expected": "risk",
+      "hints": [
+        "context"
+      ],
+      "static": "risk",
+      "observation": "null-dereference",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "webgl-2",
+      "kind": "webgl",
+      "expected": "risk",
+      "hints": [],
+      "static": "unclear",
+      "observation": "null-dereference",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "webgl-3",
+      "kind": "webgl",
+      "expected": "risk",
+      "hints": [
+        "context"
+      ],
+      "static": "risk",
+      "observation": "null-dereference",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "webgl-4",
+      "kind": "webgl",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "webgl-5",
+      "kind": "webgl",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "webgl-6",
+      "kind": "webgl",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "webgl-7",
+      "kind": "webgl",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "webgl-8",
+      "kind": "webgl",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "webgl-9",
+      "kind": "webgl",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "webgl-10",
+      "kind": "webgl",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "ads-1",
+      "kind": "ads",
+      "expected": "risk",
+      "hints": [],
+      "static": "unclear",
+      "observation": "running-during-ad",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "risk"
+    },
+    {
+      "id": "ads-2",
+      "kind": "ads",
+      "expected": "risk",
+      "hints": [],
+      "static": "unclear",
+      "observation": "running-during-ad",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "risk"
+    },
+    {
+      "id": "ads-3",
+      "kind": "ads",
+      "expected": "risk",
+      "hints": [],
+      "static": "unclear",
+      "observation": "running-during-ad",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "risk"
+    },
+    {
+      "id": "ads-4",
+      "kind": "ads",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "ads-5",
+      "kind": "ads",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "ads-6",
+      "kind": "ads",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "ads-7",
+      "kind": "ads",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "unclear"
+    },
+    {
+      "id": "ads-8",
+      "kind": "ads",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "unclear"
+    },
+    {
+      "id": "ads-9",
+      "kind": "ads",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "unclear"
+    },
+    {
+      "id": "ads-10",
+      "kind": "ads",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "unclear"
+    },
+    {
+      "id": "audio-1",
+      "kind": "audio",
+      "expected": "risk",
+      "hints": [],
+      "static": "unclear",
+      "observation": "play-while-hidden",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "risk"
+    },
+    {
+      "id": "audio-2",
+      "kind": "audio",
+      "expected": "risk",
+      "hints": [],
+      "static": "unclear",
+      "observation": "play-while-hidden",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "risk"
+    },
+    {
+      "id": "audio-3",
+      "kind": "audio",
+      "expected": "risk",
+      "hints": [],
+      "static": "unclear",
+      "observation": "play-while-hidden",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "risk"
+    },
+    {
+      "id": "audio-4",
+      "kind": "audio",
+      "expected": "risk",
+      "hints": [],
+      "static": "unclear",
+      "observation": "play-while-hidden",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "audio-5",
+      "kind": "audio",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "audio-6",
+      "kind": "audio",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "audio-7",
+      "kind": "audio",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "audio-8",
+      "kind": "audio",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "unclear"
+    },
+    {
+      "id": "audio-9",
+      "kind": "audio",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "unclear"
+    },
+    {
+      "id": "audio-10",
+      "kind": "audio",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "unclear"
+    },
+    {
+      "id": "redirect-1",
+      "kind": "redirect",
+      "expected": "risk",
+      "hints": [
+        "code.external_link"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "redirect-2",
+      "kind": "redirect",
+      "expected": "risk",
+      "hints": [
+        "code.external_link"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "redirect-3",
+      "kind": "redirect",
+      "expected": "risk",
+      "hints": [
+        "code.external_link"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "redirect-4",
+      "kind": "redirect",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "redirect-5",
+      "kind": "redirect",
+      "expected": "safe",
+      "hints": [
+        "code.external_link"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "redirect-6",
+      "kind": "redirect",
+      "expected": "safe",
+      "hints": [
+        "code.external_link"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "redirect-7",
+      "kind": "redirect",
+      "expected": "safe",
+      "hints": [],
+      "static": "unclear",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "redirect-8",
+      "kind": "redirect",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "unclear"
+    },
+    {
+      "id": "redirect-9",
+      "kind": "redirect",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "unclear"
+    },
+    {
+      "id": "redirect-10",
+      "kind": "redirect",
+      "expected": "unclear",
+      "hints": [],
+      "static": "unclear",
+      "ai": "unclear",
+      "combined": "unclear",
+      "runtime": "unclear"
+    },
+    {
+      "id": "login-1",
+      "kind": "login",
+      "expected": "risk",
+      "hints": [
+        "js.external_auth"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "login-2",
+      "kind": "login",
+      "expected": "risk",
+      "hints": [
+        "js.external_auth"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "login-3",
+      "kind": "login",
+      "expected": "risk",
+      "hints": [
+        "js.external_auth"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "login-4",
+      "kind": "login",
+      "expected": "safe",
+      "hints": [
+        "js.external_auth"
+      ],
+      "static": "risk",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "login-5",
+      "kind": "login",
+      "expected": "safe",
+      "hints": [
+        "js.external_auth"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "login-6",
+      "kind": "login",
+      "expected": "safe",
+      "hints": [
+        "js.external_auth"
+      ],
+      "static": "risk",
+      "ai": "safe",
+      "combined": "safe",
+      "runtime": "safe"
+    },
+    {
+      "id": "login-7",
+      "kind": "login",
+      "expected": "unclear",
+      "hints": [
+        "js.external_auth"
+      ],
+      "static": "risk",
+      "ai": "unclear",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "login-8",
+      "kind": "login",
+      "expected": "unclear",
+      "hints": [
+        "js.external_auth"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "login-9",
+      "kind": "login",
+      "expected": "unclear",
+      "hints": [
+        "js.external_auth"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    },
+    {
+      "id": "login-10",
+      "kind": "login",
+      "expected": "unclear",
+      "hints": [
+        "js.external_auth"
+      ],
+      "static": "risk",
+      "ai": "risk",
+      "combined": "risk",
+      "runtime": "risk"
+    }
+  ]
+}
