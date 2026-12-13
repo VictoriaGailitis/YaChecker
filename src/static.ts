@@ -6,6 +6,7 @@ import { simple } from 'acorn-walk';
 import { brief,type Analysis,type RuleRun } from './model.ts';
 import {engine} from './registry.ts';
 import type {CodeFact} from './facts.ts';
+import {CallGraph} from './call-graph.ts';
 
 type Collector=import('./context.ts').ContextCollector;
 type Graph=ReturnType<typeof import('./deep-code.ts').graph>;
@@ -27,7 +28,7 @@ function member(n:Node,depth=0):string{
   return key?member(m.object,depth+1)+'.'+key:'';
 }
 
-export function collectCode(file:string,source:string,emit:(fact:CodeFact)=>void,graph?:Graph,collector?:Collector){
+export function collectCode(file:string,source:string,emit:(fact:CodeFact)=>void,graph?:Graph,collector?:Collector,links?:CallGraph){
   const limitations:string[]=[];
   const warn=(reason:string)=>{if(limitations.length<5)limitations.push(file+' · '+reason)};
   function script(text:string,line=1,col=1,mode='auto'){
@@ -38,6 +39,7 @@ export function collectCode(file:string,source:string,emit:(fact:CodeFact)=>void
       catch(e){if(mode!=='auto')throw e;tree=parse(text,{...options,sourceType:'module'})}
       graph?.collect(file,tree,line,col);
       collector?.collect(file,tree,text,line,col);
+      links?.collect(file,tree,line,col);
       function check(node:Node,name:string,arg?:Node){
         const p=node.loc!.start;
         const argument=literal(arg);
@@ -84,13 +86,13 @@ export function collectCode(file:string,source:string,emit:(fact:CodeFact)=>void
   return limitations;
 }
 
-function inspectFile(file:string,source:string,graph?:Graph,collector?:Collector){
+function inspectFile(file:string,source:string,graph?:Graph,collector?:Collector,links?:CallGraph){
   const session=engine.begin('code');
   let limited=false;
   const limitations=collectCode(file,source,fact=>{
     if(session.count<100)session.feed(fact);
     else limited=true;
-  },graph,collector);
+  },graph,collector,links);
   if(limited)limitations.push(file+' · Лимит 100 находок');
   return {...session.finish(),limitations};
 }
@@ -101,6 +103,7 @@ export function inspect(file:string,source:string){
 
 export async function analyze(root:string,paths:string[],graph?:Graph,collector?:Collector):Promise<Analysis>{
   const result:Analysis={files:[],issues:[],limitations:[]};
+  const links=new CallGraph();
   const failed:RuleRun[]=[];
   const start=performance.now();
   let total=0;
@@ -114,7 +117,7 @@ export async function analyze(root:string,paths:string[],graph?:Graph,collector?
       const size=(await stat(path)).size;
       if(size>1_500_000||total+size>6_000_000){result.limitations.push(file+' · лимит объёма');continue}
       total+=size;
-      const parsed=inspectFile(file,new TextDecoder('utf8',{fatal:true}).decode(await readFile(path)),graph,collector);
+      const parsed=inspectFile(file,new TextDecoder('utf8',{fatal:true}).decode(await readFile(path)),graph,collector,links);
       result.issues.push(...parsed.issues);
       for(const run of parsed.runs)if(run.reason)failed.push({...run,file});
       result.limitations.push(...parsed.limitations);
@@ -122,5 +125,7 @@ export async function analyze(root:string,paths:string[],graph?:Graph,collector?
     }catch(e){result.limitations.push(file+' · '+brief(e))}
   }
   result.runs=failed;
-  return result;
+  const callGraph=links.finish();
+  if(result.limitations.length)callGraph.limited=true;
+  return {...result,callGraph};
 }

@@ -44,7 +44,7 @@ export type View='desktop'|'mobile';
 export const screens={desktop:{width:960,height:660},mobile:{width:375,height:720}};
 export type Layout={exploration?:import('./explore.ts').Exploration;runs?:RuleRun[];view:View;width:number;height:number;issues:Issue[];targets:string[];reason?:string;anchor?:string;screenshot?:boolean;
   graphics?:{runs:RuleRun[];surfaces:import('./graphics-probe.ts').Surface[];reason?:string;firstDeviation?:(number|null)[]}};
-export type Analysis={runs?:RuleRun[];files:string[];issues:Issue[];limitations:string[]};
+export type Analysis={callGraph?:import('./call-graph.ts').GraphSummary;runs?:RuleRun[];files:string[];issues:Issue[];limitations:string[]};
 export type ExtraCheck=Omit<Check,'group'>&{group:'publication'|'context'|'paths'|'behavior'|'code'|'layout'|'graphics'|'explore';rules:Omit<Check,'group'>[]};
 export type Runtime = {
   maps?:import('./paths.ts').Paths[];pathsRequested?:boolean;
