@@ -1,0 +1,328 @@
+{
+  "model": "T-Decision 1 · 0.8B Q4_K_M",
+  "scope": "Синтетические примеры автора, 6 на класс. Только storage исполняется в Chromium. Повтор исключён из оценки, включён во время.",
+  "methods": {
+    "allCalls": "Отмечать любой отобранный вызов. Это условная база сравнения, не метрики правил GameCheck.",
+    "ai": "Ответ T-Decision по контексту JS.",
+    "withReset": "Отдельный расчёт с приоритетом наблюдаемого сброса. В интерфейсе конфликт показывается отдельно."
+  },
+  "scores": {
+    "allCalls": {
+      "exact": 6,
+      "total": 18,
+      "riskFound": 6,
+      "riskMissed": 0,
+      "falseAlertsOnSafe": 6,
+      "alertsOnUnclear": 6,
+      "correctlyAbstained": 0,
+      "abstained": 0
+    },
+    "ai": {
+      "exact": 11,
+      "total": 18,
+      "riskFound": 4,
+      "riskMissed": 2,
+      "falseAlertsOnSafe": 1,
+      "alertsOnUnclear": 2,
+      "correctlyAbstained": 2,
+      "abstained": 2
+    },
+    "withReset": {
+      "exact": 12,
+      "total": 18,
+      "riskFound": 5,
+      "riskMissed": 1,
+      "falseAlertsOnSafe": 1,
+      "alertsOnUnclear": 2,
+      "correctlyAbstained": 2,
+      "abstained": 2
+    }
+  },
+  "repeated": 6,
+  "outOf": 6,
+  "time": {
+    "n": 24,
+    "p50Ms": 1016,
+    "p95Ms": 1297,
+    "aiMs": 77679,
+    "totalMs": 147877
+  },
+  "runs": [
+    {
+      "build": "broken",
+      "sha256": "753af6b3236286843b3a1d7ddc1962ef54852030e97c1a2a09edec57d9cd609d",
+      "aiMs": 19924,
+      "totalMs": 37467,
+      "rows": [
+        {
+          "build": "broken",
+          "kind": "storage",
+          "location": "storage.js:1:1",
+          "expected": "risk",
+          "allCalls": "risk",
+          "ai": "safe",
+          "observation": "reset",
+          "withReset": "risk",
+          "ms": 1172
+        },
+        {
+          "build": "broken",
+          "kind": "webgl",
+          "location": "webgl.js:1:32",
+          "expected": "risk",
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 922
+        },
+        {
+          "build": "broken",
+          "kind": "login",
+          "location": "login.js:1:22",
+          "expected": "risk",
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 1016
+        },
+        {
+          "build": "broken",
+          "kind": "ads",
+          "location": "ads.js:1:36",
+          "expected": "risk",
+          "allCalls": "risk",
+          "ai": "safe",
+          "withReset": "safe",
+          "ms": 953
+        },
+        {
+          "build": "broken",
+          "kind": "audio",
+          "location": "audio.js:1:55",
+          "expected": "risk",
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 843
+        },
+        {
+          "build": "broken",
+          "kind": "redirect",
+          "location": "redirect.js:1:37",
+          "expected": "risk",
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 938
+        }
+      ]
+    },
+    {
+      "build": "fixed",
+      "sha256": "70f0aef582edc92142bd648f0b341e4bdbcc4acd42e502c793b2610e503b87ed",
+      "aiMs": 20016,
+      "totalMs": 36774,
+      "rows": [
+        {
+          "build": "fixed",
+          "kind": "storage",
+          "location": "storage.js:1:50",
+          "expected": "safe",
+          "allCalls": "risk",
+          "ai": "safe",
+          "observation": "same",
+          "withReset": "safe",
+          "ms": 1266
+        },
+        {
+          "build": "fixed",
+          "kind": "webgl",
+          "location": "webgl.js:1:32",
+          "expected": "safe",
+          "allCalls": "risk",
+          "ai": "safe",
+          "withReset": "safe",
+          "ms": 1062
+        },
+        {
+          "build": "fixed",
+          "kind": "login",
+          "location": "login.js:1:74",
+          "expected": "safe",
+          "allCalls": "risk",
+          "ai": "safe",
+          "withReset": "safe",
+          "ms": 985
+        },
+        {
+          "build": "fixed",
+          "kind": "ads",
+          "location": "ads.js:1:35",
+          "expected": "safe",
+          "allCalls": "risk",
+          "ai": "safe",
+          "withReset": "safe",
+          "ms": 1015
+        },
+        {
+          "build": "fixed",
+          "kind": "audio",
+          "location": "audio.js:1:74",
+          "expected": "safe",
+          "allCalls": "risk",
+          "ai": "safe",
+          "withReset": "safe",
+          "ms": 1016
+        },
+        {
+          "build": "fixed",
+          "kind": "redirect",
+          "location": "redirect.js:1:46",
+          "expected": "safe",
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 1109
+        }
+      ]
+    },
+    {
+      "build": "unclear",
+      "sha256": "66c8ef749a906ae75d92cf47072caaab8ff55e6018940176e047a9f997cbcbd9",
+      "aiMs": 19444,
+      "totalMs": 36872,
+      "rows": [
+        {
+          "build": "unclear",
+          "kind": "storage",
+          "location": "storage.js:1:18",
+          "expected": "unclear",
+          "allCalls": "risk",
+          "ai": "safe",
+          "observation": "same",
+          "withReset": "safe",
+          "ms": 1297
+        },
+        {
+          "build": "unclear",
+          "kind": "webgl",
+          "location": "webgl.js:1:34",
+          "expected": "unclear",
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 1156
+        },
+        {
+          "build": "unclear",
+          "kind": "login",
+          "location": "login.js:1:19",
+          "expected": "unclear",
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 953
+        },
+        {
+          "build": "unclear",
+          "kind": "ads",
+          "location": "ads.js:1:28",
+          "expected": "unclear",
+          "allCalls": "risk",
+          "ai": "unclear",
+          "withReset": "unclear",
+          "ms": 1078
+        },
+        {
+          "build": "unclear",
+          "kind": "audio",
+          "location": "audio.js:1:28",
+          "expected": "unclear",
+          "allCalls": "risk",
+          "ai": "unclear",
+          "withReset": "unclear",
+          "ms": 1219
+        },
+        {
+          "build": "unclear",
+          "kind": "redirect",
+          "location": "redirect.js:1:19",
+          "expected": "unclear",
+          "allCalls": "risk",
+          "ai": "safe",
+          "withReset": "safe",
+          "ms": 1453
+        }
+      ]
+    },
+    {
+      "build": "returned",
+      "sha256": "440994072a6ca9e79ad8fa54bb4a59e4678c0a315c56eb88e518cc182b9ad645",
+      "aiMs": 18295,
+      "totalMs": 36764,
+      "rows": [
+        {
+          "build": "returned",
+          "kind": "storage",
+          "location": "storage.js:3:1",
+          "expected": null,
+          "allCalls": "risk",
+          "ai": "safe",
+          "observation": "reset",
+          "withReset": "risk",
+          "ms": 1250
+        },
+        {
+          "build": "returned",
+          "kind": "webgl",
+          "location": "webgl.js:3:32",
+          "expected": null,
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 922
+        },
+        {
+          "build": "returned",
+          "kind": "login",
+          "location": "login.js:3:22",
+          "expected": null,
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 984
+        },
+        {
+          "build": "returned",
+          "kind": "ads",
+          "location": "ads.js:3:36",
+          "expected": null,
+          "allCalls": "risk",
+          "ai": "safe",
+          "withReset": "safe",
+          "ms": 1047
+        },
+        {
+          "build": "returned",
+          "kind": "audio",
+          "location": "audio.js:3:55",
+          "expected": null,
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 938
+        },
+        {
+          "build": "returned",
+          "kind": "redirect",
+          "location": "redirect.js:3:37",
+          "expected": null,
+          "allCalls": "risk",
+          "ai": "risk",
+          "withReset": "risk",
+          "ms": 1000
+        }
+      ]
+    }
+  ]
+}
