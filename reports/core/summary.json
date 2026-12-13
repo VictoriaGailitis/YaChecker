@@ -1,0 +1,54 @@
+{
+  "runs": 17,
+  "TP": 15,
+  "FP": 0,
+  "FN": 0,
+  "inconclusive": 8,
+  "skipped": 6,
+  "timed_out": 2,
+  "interrupted": 0,
+  "durationMs": 209135,
+  "errors": [],
+  "complete": true,
+  "groups": [
+    {
+      "group": "zip",
+      "passed": 14,
+      "problem": 3,
+      "inconclusive": 0
+    },
+    {
+      "group": "resources",
+      "passed": 11,
+      "problem": 4,
+      "inconclusive": 2
+    },
+    {
+      "group": "js",
+      "passed": 9,
+      "problem": 6,
+      "inconclusive": 2
+    },
+    {
+      "group": "sdk",
+      "passed": 12,
+      "problem": 1,
+      "inconclusive": 4
+    }
+  ],
+  "p50Ms": 13000,
+  "p95Ms": 20044,
+  "environment": {
+    "os": "win32",
+    "release": "10.0.19045",
+    "arch": "x64",
+    "model": "AMD Ryzen 5 5500U with Radeon Graphics",
+    "logicalCPUs": 12,
+    "visibleMemoryBytes": 7931355136,
+    "node": "v24.24.0",
+    "chromium": "151.0.7922.34"
+  },
+  "observationMs": 5000,
+  "profile": "fixture-adapter",
+  "scope": "menu"
+}

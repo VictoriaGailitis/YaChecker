@@ -9,7 +9,9 @@ import JSZip from 'jszip';
 import type { Report } from '../src/model.ts';
 const port='0';
 let url='';
-await mkdir('reports',{recursive:true});
+const core=process.argv.includes('--core');
+const output=core?'reports/core':'reports';
+await mkdir(output,{recursive:true});
 await mkdir('.test-data',{recursive:true});
 const base=await mkdtemp(resolve('.test-data/run-'));
 async function start(){
@@ -40,7 +42,7 @@ async function collect(id:string,name:string){
       const report:Report=await (await fetch(path+'/report')).json();
       assert.deepEqual(status.report,report);
       console.log(name,report.durationMs,report.checks.map(c=>({passed:'P',problem:'F',inconclusive:'U'})[c.status]).join(''),report.changes.map(c=>c.change+'/'+c.issue.checkId).join(','));
-      await writeFile('reports/'+name+'.json',JSON.stringify(report,null,2)+'\n');
+      await writeFile(output+'/'+name+'.json',JSON.stringify(report,null,2)+'\n');
       return report;
     }
     await wait(150);
@@ -64,6 +66,7 @@ try{
     if(name==='v3'){await stop();child=await start()}
   }
   assert.deepEqual(await (await fetch(url+'/runs/'+v1!.runId+'/report')).json(),v1);
+  if(!core){
   assert.equal((await run('v5-repeat','history',await bytes('v5'))).changes[0].change,'persistent');
   assert.equal((await run('v5-independent','isolated',await bytes('v5'))).changes[0].change,'first');
   const clicked=await run('click','extra',await bytes('12-after-click'),'fixture-adapter','start');
@@ -100,4 +103,5 @@ try{
   assert.equal((await (await fetch(url+'/runs/'+interrupted)).json()).state,'failed');
   assert.equal((await collect(queued,'recovered')).checks[0].status,'problem');
   console.log('Дополнительные сценарии пройдены');
+  }
 }finally{await stop();await rm(base,{recursive:true,force:true,maxRetries:4})}

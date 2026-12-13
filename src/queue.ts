@@ -15,7 +15,9 @@ export class Queue{
   db:DatabaseSync;
   base:string;
   busy=false;
-  constructor(base:string){
+  ml:boolean;
+  constructor(base:string,ml=false){
+    this.ml=ml;
     this.base=base;
     mkdirSync(join(base,'jobs'),{recursive:true});
     mkdirSync(join(base,'shots'),{recursive:true});
@@ -68,6 +70,7 @@ export class Queue{
   }
   async run(job:Job){
     const id=job.runId;
+    if(job.aiContext&&!this.ml)throw Error('Для продолжения проверки с ML запустите node src/server.ts --ml и отправьте ZIP повторно.');
     job.startedAt=Date.now();
     const history=new Map<string,Memory>();
     let last:string|null=null;
@@ -97,7 +100,7 @@ export class Queue{
     const child=fork(fileURLToPath(new URL('./worker.ts',import.meta.url)),[],{
       execArgv:['--max-old-space-size=384'],stdio:['ignore','inherit','inherit','ipc']
     });
-    const deadline=setTimeout(()=>{timedOut=true;child.kill('SIGKILL')},limits.workerMs+(job.publicationFile?45000:0)+(job.aiContext?55000:0));
+    const deadline=setTimeout(()=>{timedOut=true;child.kill('SIGKILL')},limits.workerMs+2*Math.max(0,(job.observationMs??limits.observeMs)-limits.observeMs)+(job.publicationFile?45000:0)+(job.aiContext?55000:0));
     try{
       await new Promise<void>((ok,fail)=>{
         child.once('error',fail);

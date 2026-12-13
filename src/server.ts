@@ -6,6 +6,7 @@ import { Queue } from './queue.ts';
 import { scannerVersion } from './scan.ts';
 import { limits,brief,type Profile } from './model.ts';
 
+const features={ml:process.argv.slice(2).includes('--ml')};
 const port=Number(process.env.PORT??4173);
 let origin='http://127.0.0.1:'+port;
 const base=resolve(process.env.GAMECHECK_DATA||'.data');
@@ -38,6 +39,11 @@ async function upload(req:IncomingMessage){
   const profile=String(form.get('profile')||'local') as Profile;
   if(!['local','trusted','fixture-adapter','yandex-dev'].includes(profile))throw Error('Неподдерживаемый профиль');
   const scope=form.get('scope')==='paths'?'paths':form.get('scope')==='behavior'?'behavior':form.get('scope')==='explore'?'explore':form.get('scope')==='start'?'start':'menu';
+  const aiContext=form.get('aiContext')==='true'||undefined;
+  if(aiContext&&!features.ml)throw Error('Анализ ML выключен. Запустите node src/server.ts --ml');
+  const value=form.get('observationMs');
+  if(value!==null&&!['3000','5000','10000'].includes(String(value)))throw Error('Выберите окно наблюдения 3, 5 или 10 секунд');
+  const observationMs=value===null?undefined:Number(value);
   const previousRunId=String(form.get('previousRunId')||'')||null;
   if(previousRunId&&queue.get(previousRunId)?.projectId!==projectId)throw Error('Версия относится к другому проекту');
   const runId=randomUUID(), dir=queue.dir(runId);
@@ -52,7 +58,7 @@ async function upload(req:IncomingMessage){
       await writeFile(join(dir,'publication.zip'),content,{flag:'wx'});
       publicationFile={name:media.name.slice(0,180),sha256:createHash('sha256').update(content).digest('hex')};
     }
-    queue.push({publicationFile,aiContext:form.get('aiContext')==='true'||undefined,projectId,profile,scope,previousRunId,runId,fileName:file.name.slice(0,180),sha256,
+    queue.push({publicationFile,aiContext,observationMs,projectId,profile,scope,previousRunId,runId,fileName:file.name.slice(0,180),sha256,
       startedAt:0,queuedAt:Date.now()});
   }catch(e){queue.cleanup(runId);throw e}
   return runId;
@@ -103,7 +109,7 @@ const server=createServer({requestTimeout:30000,headersTimeout:8000},async(req,r
     }
     if(path==='/runs'){
       const version=await scannerVersion().catch(()=>'');
-      return json({runs:queue.list(),scheduling:queue.scheduling,modelAvailable:(await import('./context-model.ts')).available(),scannerReady:version.includes('/'),scannerVersion:version});
+      return json({runs:queue.list(),scheduling:queue.scheduling,features,modelAvailable:features.ml&&(await import('./context-model.ts')).available(),scannerReady:version.includes('/'),scannerVersion:version});
     }
     const project=path.match(/^\/projects\/([^/]+)\/runs$/);
     if(project)return json(queue.list(decodeURIComponent(project[1])));
@@ -153,7 +159,7 @@ const server=createServer({requestTimeout:30000,headersTimeout:8000},async(req,r
 server.listen(port,'127.0.0.1',()=>{
   const address=server.address();
   if(address&&typeof address!=='string')origin='http://127.0.0.1:'+address.port;
-  queue=new Queue(base);
-  console.log('GameCheck '+origin);
+  queue=new Queue(base,features.ml);
+  console.log('YaChecker '+origin);
   process.send?.(port===0?origin:'ready');
 });

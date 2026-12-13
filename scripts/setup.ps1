@@ -88,5 +88,9 @@ try {
     }
   }
   Invoke-GameCheckTool $node (@('scripts/doctor.mjs')+$checks)
-  if ($Start){Invoke-GameCheckTool $pnpm @('start')}
+  if ($Start){
+    $serverArgs=@('src/server.ts')
+    if ($WithModel){$serverArgs+='--ml'}
+    Invoke-GameCheckTool $node $serverArgs
+  }
 }finally{Pop-Location}

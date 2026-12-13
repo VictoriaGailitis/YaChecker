@@ -8,7 +8,7 @@ import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 await mkdir('.test-data',{recursive:true});
 const base=await mkdtemp(resolve('.test-data/promo-ui-'));
-const server=fork('src/server.ts',[],{env:{...process.env,PORT:'0',GAMECHECK_DATA:base}});
+const server=fork('src/server.ts',['--ml'],{env:{...process.env,PORT:'0',GAMECHECK_DATA:base}});
 let browser;
 try{
   const [url]=await Promise.race([once(server,'message'),once(server,'exit').then(()=>{throw Error('server exited')})]);

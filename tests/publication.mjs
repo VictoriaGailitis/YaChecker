@@ -9,7 +9,7 @@ const out='reports/publication';
 await mkdir(out,{recursive:true});
 await mkdir('.test-data',{recursive:true});
 const base=await mkdtemp(resolve('.test-data/release-run-'));
-const server=fork ('src/server.ts',[],{env:{...process.env,...(requestMissing()?{GAMECHECK_MODEL_DIR:resolve(base,'absent-model')}:{}),PORT:'0',GAMECHECK_DATA:base}});
+const server=fork ('src/server.ts',['--ml'],{env:{...process.env,...(requestMissing()?{GAMECHECK_MODEL_DIR:resolve(base,'absent-model')}:{}),PORT:'0',GAMECHECK_DATA:base}});
 const request=process.argv.slice(2);
 const args=request.length?request:['publication','context','combined'];
 const ids=new Map();

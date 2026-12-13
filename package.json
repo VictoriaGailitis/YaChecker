@@ -1,5 +1,5 @@
 {
-  "name": "gamecheck-local",
+  "name": "yachecker-local",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -8,6 +8,10 @@
   },
   "scripts": {
     "start": "node src/server.ts",
+    "start:ml": "node src/server.ts --ml",
+    "test:lite": "node tests/lite.mjs",
+    "test:stability": "node tests/stability.mjs",
+    "qa:core": "node tests/accept.ts --core && node tests/core-summary.mjs",
     "test": "node --test tests/unit.test.ts tests/engine.test.ts tests/explore.test.ts tests/behavior.test.ts tests/paths.test.ts tests/acceptance.test.mjs tests/editor.test.mjs tests/scheduling.test.ts tests/publication.test.ts tests/coverage.mjs tests/graph.test.ts tests/analysis-v2.test.ts",
     "semgrep:install": "node scripts/install-semgrep.mjs",
     "deep:prepare": "node scripts/prepare-deep.mjs",

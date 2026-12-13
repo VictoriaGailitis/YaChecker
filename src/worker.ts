@@ -1,5 +1,4 @@
 import {publication} from './publication.ts';
-import {ContextCollector,analyzeContext} from './context.ts';
 import {emptyStudy} from './deep.ts';
 import {engine} from './registry.ts';
 import {mkdir} from 'node:fs/promises';
@@ -33,7 +32,8 @@ process.once('message',async ({job,dir,shot,plan}:{job:Job;dir:string;shot:strin
         const study=job.scope==='behavior'?emptyStudy():undefined;
         const extra=study?await import('./deep-code.ts'):undefined;
         const graph=study&&extra?extra.graph(study.code):undefined;
-        const collector=job.aiContext?new ContextCollector():undefined;
+        const context=job.aiContext?await import('./context.ts'):undefined;
+        const collector=context?new context.ContextCollector():undefined;
         try{data.analysis=await analyze(root,a.paths,graph,collector)}
         catch(e){data.analysis={files:[],issues:[],limitations:[brief(e)]}}
         if(study&&extra){
@@ -56,9 +56,9 @@ process.once('message',async ({job,dir,shot,plan}:{job:Job;dir:string;shot:strin
           try{data.publication=await publication(media,assets,shot)}
           catch(e){data.publication={media:[],durationMs:0,reason:brief(e)}}
         }
-        if(collector){
+        if(collector&&context){
           send('context');
-          data.context=await analyzeContext(collector,data.analysis,study?.activity);
+          data.context=await context.analyzeContext(collector,data.analysis,study?.activity);
         }
       }
     }
