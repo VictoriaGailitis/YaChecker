@@ -2,14 +2,15 @@
 const $ = selector => document.querySelector(selector);
 const main = $('#main');
 const x = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const profiles={local:'С ClamAV','yandex-dev':'Яндекс SDK Dev без ClamAV',trusted:'Свой билд без ClamAV','fixture-adapter':'Тестовый SDK без ClamAV'};
-const scopes={menu:'Открыть игру',start:'Открыть и нажать «Играть»',explore:'Исследовать игру',behavior:'Поведение и код',paths:'Карта путей'};
+const profiles={local:'С ClamAV',trusted:'Свой билд без ClamAV','fixture-adapter':'Тестовый SDK без ClamAV','yandex-dev':'Яндекс SDK Dev без ClamAV'};
+const scopes={menu:'Базовый запуск',start:'Нажать «Играть»',explore:'Исследовать игру',behavior:'Поведение и код',paths:'Карта путей'};
 const groups={publication:'Карточка и промо',context:'Контекст JS · ИИ',paths:'Карта путей',behavior:'Поведение и код',explore:'Исследование игры',graphics:'Canvas и WebGL',code:'Код HTML и JS',layout:'Вёрстка',zip:'Структура архива',resources:'Загрузка ресурсов',js:'Ошибки JavaScript',sdk:'SDK и Game Ready'};
 const about={code:'Разметка, ссылки и вызовы API',layout:'DOM, Canvas и WebGL на двух экранах',zip:'Имена, размер и наличие index.html',resources:'Ошибки запросов и HTTP-статусы',js:'Исключения и отклонённые Promise',sdk:'Загрузка, инициализация и готовность'};
 const states={completed:'Завершено',skipped:'Пропущено',timed_out:'Таймаут',interrupted:'Прервано'};
 const statuses={problem:'Найдена проблема',passed:'Пройдено',inconclusive:'Не удалось проверить'};
 const changes={first:'Обнаружена',new:'Новая',persistent:'Осталась',returned:'Вернулась',unknown:'Не перепроверено',resolved:'Исправлена',limit:'Ограничение'};
 const glyphs={
+ play:'M7 4l12 8-12 8z',cross:'M6 6l12 12M6 18L18 6',minus:'M5 12h14',all:'M3 5h18M3 12h18M3 19h18',
  publication:'M3 5h18v14H3z M6 8h5v5H6z M14 9h4 M14 12h4 M6 16h12',
  context:'M3 5h18v14H3z M8 9l-3 3 3 3 M16 9l3 3-3 3 M11 15l2-6',
  paths:'M3 3h6v6H3z M15 15h6v6h-6z M15 3h6v6h-6z M9 6h6 M6 9v9h9',
@@ -32,6 +33,7 @@ const glyphs={
 };
 const icon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="${glyphs[name]}"/></svg>`;
 const options=values=>Object.entries(values).map(([id,title])=>`<option value="${id}">${title}</option>`).join('');
+const marker=status=>`<i aria-hidden="true" class="marker ${status}">${icon(status==='passed'?'check':status==='problem'?'cross':'minus')}</i>`;
 const time=ms=>(ms/1000).toLocaleString('ru-RU',{maximumFractionDigits:2})+' с';
 const date=ms=>new Date(ms).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'});
 const tone=change=>change==='resolved'?'passed':['unknown','limit'].includes(change)?'inconclusive':'problem';
@@ -50,11 +52,11 @@ function error(message){
 }
 function historyRows(runs){
   return runs.length?runs.map(r=>`<a class="historyRow" href="#run/${r.runId}">
-   <span class="tile zip">${icon('file')}</span>
+   ${marker(r.state==='failed'||r.active?'problem':r.state==='finished'&&!r.limited?'passed':'inconclusive')}
    <div><strong>${x(r.projectId)}</strong><small>${x(r.fileName)}</small></div>
    <div class="profile">${profiles[r.profile]}<small>${scopes[r.scope]}</small></div>
    <div>${date(r.queuedAt)}<small>${r.startedAt?time(r.startedAt-r.queuedAt)+' в очереди':'Ожидает'}</small></div>
-   <b class="${r.state==='failed'||r.active?'problem':r.state==='finished'&&!r.limited?'passed':'inconclusive'}">${r.state==='finished'?'Проблемы · '+r.active+(r.limited?' · Есть ограничения':''):r.state==='failed'?'Сбой':r.state==='queued'?'В очереди':'Выполняется'}</b>
+   <b class="${r.state==='failed'||r.active?'problem':r.state==='finished'&&!r.limited?'passed':'inconclusive'}">${r.state==='finished'?(r.active?'Проблемы · '+r.active:r.limited?'Есть ограничения':'Пройдено'):r.state==='failed'?'Сбой':r.state==='queued'?'В очереди':'Выполняется'}</b>
    ${icon('start')}</a>`).join(''):'<p class="muted empty">Здесь появятся сохранённые отчёты.</p>';
 }
 function history(runs){
@@ -63,9 +65,10 @@ function history(runs){
     <section class="panel" id="results">${historyRows(runs)}</section>`;
   $('#search').oninput=e=>$('#results').innerHTML=historyRows(runs.filter(r=>(r.fileName+' '+r.projectId).toLowerCase().includes(e.target.value.toLowerCase())));
 }
-async function submit(file,projectId,profile,scope,previous,publication,aiContext=false){
+async function submit(file,projectId,profile,scope,previous,publication,aiContext=false,observationMs){
   const data=new FormData();
   data.set('file',file); data.set('projectId',projectId); data.set('profile',profile);data.set('scope',scope);
+  if(observationMs)data.set('observationMs',observationMs);
   if(publication)data.set('publication',publication);
   if(aiContext)data.set('aiContext','true');
   if(previous)data.set('previousRunId',previous);
@@ -90,74 +93,74 @@ function example(button,n,project,prev){
     }catch(e){error(e.message);button.disabled=false}
   };
 }
-function upload({runs,scannerReady,scannerVersion,modelAvailable},prior){
+function upload({runs,scannerReady,scannerVersion,modelAvailable,features},prior){
   main.innerHTML=`
   ${prior?'<a class="text" href="#run/'+prior.runId+'">'+icon('back')+' К отчёту</a>':''}
-  <h1>${prior?'Повторная проверка':'Проверка игры'}</h1>
-  <p class="lead">${prior?'Сравним билд с последней проверкой проекта при тех же настройках.':'Найдите технические ошибки до отправки игры на модерацию Яндекс Игр.'}</p>
+  <h1>${prior?'Повторная проверка':'Новая проверка'}</h1>
+  <p class="lead">${prior?'Сравним результаты с предыдущей версией проекта в том же режиме и сценарии.':'Проверьте HTML5-игру перед отправкой на модерацию Яндекс Игр.'}</p>
   <div class="columns">
     <form class="panel upload">
-      <label class="field">Название проекта
-        <input id="project" required maxlength="80" placeholder="Например, Космический сад" list="names">
-      </label>
-      <datalist id="names">${Array.from(new Set(runs.map(r=>r.projectId))).map(p=>'<option value="'+x(p)+'"></option>').join('')}</datalist>
       <button type="button" id="drop">
-        ${$('#zip-art').innerHTML}
-        <strong id="filename">Перетащите ZIP-архив сюда</strong>
-        <span id="pick">или <u>выберите файл</u> на компьютере</span>
-        <small>До 100 МБ после распаковки</small>
+        ${$('#zip-art').innerHTML}<span class="filePrompt">
+        <strong id="filename">Перетащите ZIP сюда</strong>
+        <small>До 100 МБ после распаковки</small></span>
+        <span id="pick">Выбрать файл</span>
       </button>
       <input type="file" accept=".zip,application/zip" hidden id="file">
+      <label class="field">Название проекта
+        <input id="project" required maxlength="80" placeholder="Название игры для сравнения версий" list="names">
+      </label>
+      <datalist id="names">${Array.from(new Set(runs.map(r=>r.projectId))).map(p=>'<option value="'+x(p)+'"></option>').join('')}</datalist>
       <div class="fields">
-        <label class="field">Режим проверки<select id="profile">${options(profiles)}</select></label>
-        <label class="field">Сценарий<select id="scope">${options(scopes)}</select></label>
+        <label class="field">Режим<select id="profile">${options(profiles)}</select></label>
+        <label class="field">Сценарий<select id="scope"><optgroup label="Базовые">${options({menu:scopes.menu,start:scopes.start})}</optgroup><optgroup label="Расширенные">${options({explore:scopes.explore,behavior:scopes.behavior,paths:scopes.paths})}</optgroup></select></label>
+        <label class="field">Наблюдение<select id="observationMs" title="Время наблюдения после загрузки"><option value="3000">3 секунды</option><option value="5000" selected>5 секунд</option><option value="10000">10 секунд</option></select></label>
       </div>
       <small id="scopeHelp" hidden>Распознаём текст локально. На каждом экране возможны до двух нажатий по подписям старта, паузы или настроек. Используйте только свои доверенные билды.</small><small id="notice"></small>
       <details id="addons" ${prior?.publicationFile||prior?.aiContext?'open':''}>
-        <summary>Карточка, промоматериалы и ИИ <small>По желанию</small></summary>
+        <summary>Карточка, промоматериалы и ИИ</summary>
         <label class="field">Материалы публикации
           <input type="file" id="publication" accept=".zip,application/zip">
         </label>
         <small>Отдельный ZIP до 130 МБ после распаковки. В корне — metadata.json и файлы по указанным в нём путям.</small>
         <div class="assetLinks"><a href="/examples/metadata.json" download>Шаблон JSON</a><a href="/examples/media-3.zip" download>Пример комплекта</a><button class="text" id="removePromo" type="button" hidden>Убрать ZIP</button></div>
         ${prior?.publicationFile?'<small>Чтобы перепроверить материалы, приложите обновлённый комплект.</small>':''}
-        <label class="aiChoice"><input type="checkbox" id="aiContext" ${prior?.aiContext?'checked':''}>Контекст JavaScript · T-Decision</label>
-        <small>${modelAvailable?'Локальный эксперимент на CPU. До шести фрагментов кода. Для проверки сохранений выберите «Поведение и код».':'Модель не найдена. Без локального кеша результат будет неопределённым.'} Выводы требуют ручной проверки.</small>
+        <label class="aiChoice"><input type="checkbox" id="aiContext" ${features?.ml&&prior?.aiContext?'checked':''} ${features?.ml?'':'disabled'}>Контекст JavaScript · T-Decision</label>
+        <small>${!features?.ml?'Для включения запустите node src/server.ts --ml.':modelAvailable?'Локальный эксперимент на CPU. До шести фрагментов кода. Для проверки сохранений выберите «Поведение и код».':'Модель не найдена. Без локального кеша результат будет неопределённым.'} Выводы требуют ручной проверки.</small>
       </details>
       <p role="alert" id="error"></p>
-      <button class="primary btn" id="run">Запустить проверку ${icon('start')}</button>
+      <button class="primary btn" id="run">${icon('play')} Запустить проверку</button>
     </form>
     <aside>
-      <section class="panel checklist">
-        <div class="split"><h2>Что проверим</h2><a class="text" href="#rules">Все правила</a></div>
-        <a class="text" href="/coverage.html">Покрытие требований Яндекс Игр ${icon('start')}</a>
-        ${['zip','resources','js','sdk','code','layout'].map(key=>`<div class="line"><span class="tile ${key}">${icon(key)}</span><div><strong>${groups[key]}</strong><small>${about[key]}</small></div></div>`).join('')}
+      <section class="checklist">
+        <div class="split"><h2>Этапы проверки</h2><a class="text" href="/coverage.html">Покрытие правил ${icon('start')}</a></div>
+        ${['zip','code','resources','js','sdk','layout'].map(key=>`<div class="line"><span class="tile">${icon(key)}</span><strong>${groups[key]}</strong><small>${about[key]}</small></div>`).join('')}
       </section>
       <section class="demo">
-        <h2>Игра «Медоеды!»</h2>
-        <p>Выберите серию тестовых сборок.</p>
-        <button type="button" class="text" id="example">Основные проверки ${icon('start')}</button>
-        <button type="button" class="text" id="audit">Код и вёрстка ${icon('start')}</button>
-        <button type="button" class="text" id="publicationDemo">Карточка и промо ${icon('start')}</button>
-        <button type="button" class="text" id="contextDemo">Контекст JS · ИИ ${icon('start')}</button>
-        <button type="button" class="text" id="canvasDemo">Текст на Canvas ${icon('start')}</button>
-        <button type="button" class="text" id="pathsDemo">Карта путей ${icon('start')}</button>
-        <button type="button" class="text" id="behaviorDemo">Поведение и код ${icon('start')}</button>
-        <button type="button" class="text" id="exploreDemo">Исследовать игру ${icon('start')}</button>
-        <button type="button" class="text" id="webglDemo">Сбой WebGL ${icon('start')}</button>
-        <img src="/badger.svg" alt="">
-      </section>
-      <button type="button" class="text" id="puzzleDemo">Другая игра · Числовая тропа ${icon('start')}</button>
-      <small class="footnote">Примеры запускаются с тестовым SDK без ClamAV.</small>
+        <h2><img src="/badger.svg" alt="">Примеры «Медоеды!»</h2><div class="examples">
+        <button type="button" class="sample" id="example">Основные проверки</button>
+        <button type="button" class="sample" id="audit">Код и вёрстка</button>
+        <button type="button" class="sample" id="publicationDemo">Карточка и промо</button>
+        <button type="button" class="sample" id="contextDemo" ${features?.ml?'':'disabled title="Для включения запустите node src/server.ts --ml"'}>Контекст JS · ИИ</button>
+        <button type="button" class="sample" id="canvasDemo">Текст на Canvas</button>
+        <button type="button" class="sample" id="pathsDemo">Карта путей</button>
+        <button type="button" class="sample" id="behaviorDemo">Поведение и код</button>
+        <button type="button" class="sample" id="exploreDemo">Исследовать игру</button>
+        <button type="button" class="sample" id="webglDemo">Сбой WebGL</button>
+        </div>
+      <button type="button" class="text" id="puzzleDemo">Пример «Числовая тропа» ${icon('start')}</button>
+      <small class="footnote">Примеры запускаются с тестовым SDK без ClamAV.</small></section>
     </aside>
   </div>
   ${runs.length?`<div class="split recents"><h2>Последние проверки</h2><a class="text" href="#history">Вся история ${icon('start')}</a></div><section class="panel">${historyRows(runs.slice(0,3))}</section>`:''}`;
   let file;
   const drop=$('#drop'), project=$('#project'), mode=$('#profile'), scope=$('#scope');
+  if(!scannerReady)mode.value='trusted';
   if(prior){
     project.value=prior.projectId;
     mode.value=prior.profile;
     scope.value=prior.scope;
+    if(prior.observationMs)$('#observationMs').value=String(prior.observationMs);
   }
   const help=$('#scopeHelp'),exploreHint=help.textContent;
   scope.onchange=()=>{
@@ -178,14 +181,14 @@ function upload({runs,scannerReady,scannerVersion,modelAvailable},prior){
     if(!f)return;
     if(!/\.zip$/i.test(f.name)||!f.size||f.size>105000000){
       file=null;drop.classList.remove('chosen');
-      $('#filename').textContent='Перетащите ZIP-архив сюда';
-      $('#pick').textContent='или выберите файл на компьютере';
+      $('#filename').textContent='Перетащите ZIP сюда';
+      $('#pick').textContent='Выбрать файл';
       error('Нужен непустой ZIP до 105 МБ.');return
     }
     file=f;
     if(!project.value.trim())project.value=f.name.slice(0,-4).slice(0,80);
     $('#filename').textContent=f.name;
-    $('#pick').textContent=(f.size/1000000).toLocaleString('ru-RU',{maximumFractionDigits:3})+' МБ · Выбрать другой файл';
+    $('#pick').textContent='Заменить файл';
     drop.classList.add('chosen');
     error('');
   }
@@ -210,7 +213,7 @@ function upload({runs,scannerReady,scannerVersion,modelAvailable},prior){
     e.preventDefault();
     if(!file){error('Выберите ZIP-архив игры.');drop.focus();return}
     $('#run').disabled=true;
-    try{await submit(file,project.value,mode.value,scope.value,prior?.projectId===project.value?prior.runId:null,$('#publication').files[0],$('#aiContext').checked)}
+    try{await submit(file,project.value,mode.value,scope.value,prior?.projectId===project.value?prior.runId:null,$('#publication').files[0],$('#aiContext').checked,$('#observationMs').value)}
     catch(e){error(e.message);$('#run').disabled=false}
   };
 }
@@ -449,12 +452,12 @@ function renderReport(r,versions){
     av.durationMs!=null?time(av.durationMs):''].filter(Boolean).join(' · ');
   main.innerHTML=`<a class="text" href="#history">${icon('back')} История проверок</a>
    <div class="split heading">
-    <div><h1>${x(r.projectId)}</h1><div class="meta">${x(r.fileName)} · ${date(r.queuedAt)} · ${time(r.durationMs)} · ${scopes[r.scope]} · ${profiles[r.profile]}</div></div>
+    <div><h1>${x(r.projectId)}</h1><div class="meta">${x(r.fileName)} · ${date(r.queuedAt)} · ${time(r.durationMs)} · ${scopes[r.scope]} · ${profiles[r.profile]}${r.observationMs?` · ${time(r.observationMs)} наблюдения`:""}</div></div>
     <div class="actions"><a class="btn" href="/runs/${r.runId}/report" download>${icon('download')} JSON</a>
     <a class="btn primary" href="#retry/${r.runId}">${icon('upload')} Проверить исправленный билд</a></div>
    </div>
    <div class="split series">
-     <div class="versions">${history.map((v,i)=>`<a title="${x(v.fileName)}" href="#run/${v.runId}" aria-current="${idx===i}">Версия ${i+1}</a>`).join('')}</div>
+     <div class="versions">${history.map((v,i)=>`<a title="${x(v.fileName)}" href="#run/${v.runId}" aria-current="${idx===i}">${marker(v.active?'problem':v.limited?'inconclusive':'passed')}Версия ${i+1}</a>`).join('')}</div>
      ${nextExample?`<button class="text" id="next">Проверить версию ${idx+2} ${icon('start')}</button>`:''}
      ${pathsDemo?`<button class="text" id="next">Проверить версию ${Number(r.fileName[6])+1} ${icon('start')}</button>`:''}
      ${graphicsDemo||exploreDemo||behaviorDemo?`<button class="text" id="next">Проверить исправленный пример ${icon('start')}</button>`:''}
@@ -468,12 +471,14 @@ function renderReport(r,versions){
      ${av.signature==='GameCheck.Harmless.IntegrationTest.UNOFFICIAL'?'<p>Контрольное срабатывание на безопасный файл по временной тестовой сигнатуре.</p>':''}
      <small>${x(avInfo)}</small></section>`}
    <div class="counters"><strong>Проблемы <b>${r.active}</b></strong>${r.reviews?`<span class="inconclusive">Проверить вручную <b>${r.reviews}</b></span>`:""}<span>Исправлено <b>${count('resolved')}</b></span>${r.changes.some(c=>c.issue.review&&c.change==='resolved')?`<span class="passed">Признаки исчезли <b>${r.changes.filter(c=>c.issue.review&&c.change==='resolved').length}</b></span>`:''}<span>Не перепроверено <b>${count('unknown')}</b></span><span>Ограничения <b>${limitations}</b></span></div>
-   <div class="checks">${checks.map(c=>`<button class="panel group" data-group="${c.group}" aria-pressed="false">
-     <strong>${icon(c.group)} ${groups[c.group]}${c.group==='layout'&&graphics.length?' DOM':''}</strong>
+   <div class="workspace">
+   <div class="checks"><h2>Проверки</h2><button id="showAll">${icon('all')} Все группы</button>${checks.map(c=>`<button class="group" data-group="${c.group}" aria-pressed="false">
+     ${marker(c.status)}<div>
+     <strong>${groups[c.group]}${c.group==='layout'&&graphics.length?' DOM':''}</strong>
      <b class="${c.status}">${c.reason?.includes('Требуется ручная проверка')&&c.status!=='problem'?'Проверить вручную':statuses[c.status]}</b>
-     <small>${states[c.executionState]}</small></button>`).join('')}</div>
+      <small>${states[c.executionState]}</small></div></button>`).join('')}</div><div class="inspection">
    <div id="checkInfo" hidden></div>
-   <div class="panel report"><div id="issues"></div><article id="detail"></article></div>
+   <div class="panel report"><div id="issues"></div><article id="detail"></article></div></div></div>
    ${releasePanel(r)}
    ${mapPanel(r)}
    ${studyPanel(r)}
@@ -549,10 +554,11 @@ function renderReport(r,versions){
     const c=checks.find(c=>c.group===group);
     $('#checkInfo').hidden=!c;
     if(c)$('#checkInfo').textContent=[c.evidence,c.reason].filter(Boolean).join(' · ');
+    $('#showAll').setAttribute('aria-pressed',String(!group));
     document.querySelectorAll('.group').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
     const ids=r.changes.map((_,i)=>i).filter(i=>!group||group==='paths'&&r.changes[i].issue.route||r.changes[i].issue.group===group||r.changes[i].issue.related?.includes(group));
     $('.report').classList.toggle('clear',!ids.length);
-    $('#issues').innerHTML=ids.map(i=>{
+    $('#issues').innerHTML=(ids.length?`<h2>Изменения <span>${ids.length}</span></h2>`:'')+ids.map(i=>{
       const {issue,change}=r.changes[i];
       return `<button class="issue" data-id="${i}"><b class="${issue.review&&!['resolved','unknown'].includes(change)?'inconclusive':tone(change)}">${issue.review&&change==='resolved'?'Признак исчез':changes[change]+(issue.review?' · Вручную':'')}</b>
         <strong>${x(issue.title)}</strong><small>${x(issue.location)}</small>${issue.route?`<small>${routeName(issue.route.view)} · ${issue.route.labels.map(x).join(' → ')}</small>`:''}</button>`;
@@ -567,6 +573,7 @@ function renderReport(r,versions){
         `<h2 class="passed">${icon('check')} Проблем не обнаружено</h2><p>${c?'Нажмите на выбранную группу ещё раз, чтобы снять фильтр.':'В пределах выбранного сценария проверки пройдены.'}</p>`;
     }
   }
+  $('#showAll').onclick=()=>{group='';show()};
   document.querySelectorAll('.group').forEach(b=>b.onclick=()=>{group=group===b.dataset.group?'':b.dataset.group;show()});
   show();
 }
@@ -574,7 +581,8 @@ async function route(){
   clearTimeout(poll);
   const version=++revision;
   const [page,id]=location.hash.slice(1).split('/');
-  $('#new').setAttribute('aria-current',String(page!=='history'));
+  $('#new').setAttribute('aria-current',String(page!=='history'&&page!=='rules'));
+  $('#rules').setAttribute('aria-current',String(page==='rules'));
   $('#past').setAttribute('aria-current',String(page==='history'));
   try{
     if(page==='rules'){
@@ -590,8 +598,12 @@ async function route(){
         main.innerHTML=`<h1>Запуск прерван</h1><p>${x(run.reason)}</p><a class="text" href="#retry/${run.runId}">Повторить</a>`;
       }else{
         const steps={publication:'Проверка карточки, изображений и видео',context:'Локальный анализ JavaScript · T-Decision',queue:'Ожидание в очереди',archive:'Распаковка и проверка файлов',scan:'Проверка ClamAV',code:'Разбор HTML и JavaScript',browser:'Проверка в Chromium на двух экранах',done:'Составление отчёта'};
-        main.innerHTML=`<section class="panel loading"><span class="spinner"></span><h1>${x(run.fileName)}</h1>
-        <h2 role="status">${steps[run.stage]}</h2><p>Отчёт сохранится в истории проекта «${x(run.projectId)}».</p>
+        const sequence=['queue','archive',...(run.profile==='local'?['scan']:[]),'code','browser',...(run.publicationFile?['publication']:[]),...(run.aiContext?['context']:[]),'done'];
+        const current=sequence.indexOf(run.stage);
+        main.innerHTML=`<section class="loading"><h1>${x(run.projectId)}</h1>
+          <p>${x(run.fileName)} · ${profiles[run.profile]} · ${scopes[run.scope]}</p>
+          <ol class="pipeline">${sequence.map((key,i)=>`<li class="${i===current?'current':i<current?'prior':''}">
+          <i></i>${steps[key]}${i===current?'<b role="status">В процессе</b>':''}</li>`).join('')}</ol>
         <a class="text" href="#history">Перейти в историю ${icon('start')}</a></section>`;
         poll=setTimeout(route,550);
       }

@@ -85,7 +85,7 @@ function request(port,url,signal,body,headers={}){
       const chunks=[];let bytes=0;
       res.on('error',reject);
       res.on('data',chunk=>{
-        if((bytes+=chunk.length)>20*1024*1024){res.destroy(Error('Слишком большой ответ GameCheck.'));return}
+        if((bytes+=chunk.length)>20*1024*1024){res.destroy(Error('Слишком большой ответ YaChecker.'));return}
         chunks.push(chunk);
       });
       res.on('end',()=>{
@@ -93,12 +93,12 @@ function request(port,url,signal,body,headers={}){
         if(res.statusCode!==200&&res.statusCode!==202){
           let message;
           try{message=JSON.parse(raw).error}catch{}
-          return reject(Error('GameCheck HTTP '+res.statusCode+' · '+String(message||'Проверьте сервер.').slice(0,200)));
+          return reject(Error('YaChecker HTTP '+res.statusCode+' · '+String(message||'Проверьте сервер.').slice(0,200)));
         }
         resolve({raw,type:res.headers['content-type']||''});
       });
     });
-    req.on('error',err=>reject(err.code==='ECONNREFUSED'?Error('Запустите GameCheck на 127.0.0.1:'+port):err));
+    req.on('error',err=>reject(err.code==='ECONNREFUSED'?Error('Запустите YaChecker на 127.0.0.1:'+port):err));
     req.setTimeout(30000,()=>req.destroy(Error('Сервер не ответил вовремя.')));
     if(body)for(const part of body)req.write(part);
     req.end();

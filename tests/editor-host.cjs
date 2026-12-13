@@ -8,7 +8,7 @@ exports.run=async()=>{
   const flag=path.join(base,'result.txt');
   const file=path.join(base,'report.json');
   const load=name=>fs.copyFileSync(path.join(__dirname,'../reports/'+name+'.json'),file);
-  function ids(){return v.languages.getDiagnostics().flatMap(([,d])=>d).filter(d=>d.source==='GameCheck').map(d=>d.code).sort()}
+  function ids(){return v.languages.getDiagnostics().flatMap(([,d])=>d).filter(d=>d.source==='YaChecker').map(d=>d.code).sort()}
   async function expect(wanted){
     for(let i=0;i<80;i++){
       if(ids().join()===wanted.join())break;
@@ -27,12 +27,12 @@ exports.run=async()=>{
     load('v3');await expect([]);
     load('v4');await wait(1400);await expect([]);
     load('v5');await expect(['resource.http']);
-    const [d]=v.languages.getDiagnostics(v.Uri.file(path.join(base,'index.html'))).filter(d=>d.source==='GameCheck');
+    const [d]=v.languages.getDiagnostics(v.Uri.file(path.join(base,'index.html'))).filter(d=>d.source==='YaChecker');
     assert.match(d.message,/Вернулась/);
     assert.equal(d.range.start.line,44);
     assert.equal(d.range.start.character,23);
     load('audit1');await expect(['html.duplicate_id','js.storage_reset']);
-    const warnings=v.languages.getDiagnostics(v.Uri.file(path.join(base,'game.js'))).filter(d=>d.source==='GameCheck');
+    const warnings=v.languages.getDiagnostics(v.Uri.file(path.join(base,'game.js'))).filter(d=>d.source==='YaChecker');
     assert.equal(warnings[0].severity,v.DiagnosticSeverity.Warning);
     fs.writeFileSync(file,'{');
     await expect([]);

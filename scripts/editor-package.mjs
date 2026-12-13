@@ -21,7 +21,7 @@ zip.file('extension.vsixmanifest',`<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
 <Metadata>
 <Identity Language="ru-RU" Id="${pkg.name}" Version="${pkg.version}" Publisher="${pkg.publisher}"/>
-<DisplayName>GameCheck</DisplayName><Description xml:space="preserve">${pkg.description}</Description>
+<DisplayName>YaChecker</DisplayName><Description xml:space="preserve">${pkg.description}</Description>
 <Categories>Linters</Categories><Properties>
 <Property Id="Microsoft.VisualStudio.Code.Engine" Value="${pkg.engines.vscode}"/>
 <Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="workspace"/>
@@ -31,7 +31,7 @@ zip.file('extension.vsixmanifest',`<?xml version="1.0" encoding="utf-8"?>
 <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
 <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>
 </Assets></PackageManifest>`);
-const name='GameCheck-'+pkg.version+'.vsix';
+const name='YaChecker-'+pkg.version+'.vsix';
 await writeFile(name,await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}));
 await JSZip.loadAsync(await readFile(name),{checkCRC32:true});
 console.log(name);

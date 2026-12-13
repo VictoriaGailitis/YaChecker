@@ -74,7 +74,7 @@ const separate={
   'js.dynamic_code':'Динамическое выполнение кода',
   'audit.semgrep':'Ручной разбор потенциально опасного кода',
   'audit.retire':'Оценка зависимостей',
-  'publication.manifest':'Формат второго ZIP, принятый в GameCheck'
+  'publication.manifest':'Формат второго ZIP, принятый в YaChecker'
 };
 
 const guidance={

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>GameCheck · Проверка игр</title>
+  <title>YaChecker · Проверка игр</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="/badger.svg">
   <link rel="stylesheet" href="/graph.css">
@@ -12,14 +12,14 @@
 </head>
 <body>
 <header><div class="wrap bar">
-  <a class="brand" href="#new" aria-label="GameCheck — новая проверка">
+  <a class="brand" href="#new" aria-label="YaChecker — новая проверка">
    <svg width="40" height="34" viewBox="0 0 40 34" fill="none" aria-hidden="true">
-    <path d="M2 12Q3 4 11 4H29Q37 4 38 12L40 25Q40 33 32 30L26 24H14L8 30Q0 33 0 25Z" fill="#6042db"/>
+    <path d="M2 12Q3 4 11 4H29Q37 4 38 12L40 25Q40 33 32 30L26 24H14L8 30Q0 33 0 25Z" fill="#fc3f1d"/>
     <path d="M8 14H17M12.5 9.5V18.5" stroke="white" stroke-width="3" stroke-linecap="round"/>
-    <path d="M23 14L26 17L32 10" stroke="#c5ffa2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-   </svg>GameCheck</a>
-  <nav><a id="new" href="#new">Проверка</a><a id="past" href="#history">История</a></nav>
-  <span class="online">Локальный режим</span>
+    <path d="M23 14L26 17L32 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>YaChecker</a>
+  <nav><a id="new" href="#new">Проверки</a><a id="past" href="#history">История</a><a id="rules" href="#rules">Правила</a></nav>
+  <span class="online">Локально</span>
   <button class="help" title="О проверке" aria-label="О проверке">?</button>
 </div></header>
 <main class="wrap" id="main" tabindex="-1"></main>
@@ -27,24 +27,21 @@
 <dialog><form method="dialog"><button aria-label="Закрыть">×</button></form>
   <h2>Как проходит проверка</h2>
   <p>Загрузите ZIP собственной игры. Сервер проверит архив, разберёт HTML и JavaScript, затем откроет игру в Chromium на двух экранах. Признаки, требующие ручной проверки, показаны отдельно от проблем.</p>
-  <p>Разрешены только локальные запросы к серверу игры. Внешние ресурсы и WebSocket блокируются. Для базового запуска наблюдение длится 1,7 с после загрузки страницы.</p>
+  <p>Разрешены только локальные запросы к серверу игры. Внешние ресурсы и WebSocket блокируются. Для своего ZIP выберите время наблюдения после загрузки страницы. Время на распаковку и запуск браузера учитывается отдельно.</p>
   <p>В режиме ClamAV браузер не запускается, если сканер отсутствует или не завершил проверку. Остальные режимы предназначены только для своих безопасных билдов. Тестовый SDK имитирует вызовы API.</p>
   <p>Чтобы сравнить версии, сохраните название проекта, режим и сценарий. Новая проверка сравнивается с последней завершённой версией с теми же настройками.</p>
   <p>Исходный архив удаляется после проверки. JSON и снимок экрана остаются на этом компьютере.</p>
 </dialog>
 <template id="zip-art">
-<svg viewBox="0 0 162 98" class="art" aria-hidden="true">
-  <g fill="#b5a1ff"><path d="M29 17h4v6h6v4h-6v6h-4v-6h-6v-4h6zM133 61h3v5h5v3h-5v5h-3v-5h-5v-3h5z"/><path d="M16 55h5v5h-5zM126 10h5v5h-5zM117 81h4v4h-4z"/></g>
-  <path fill="#ffbe44" d="M126 27h5v6h6v5h-6v6h-5v-6h-6v-5h6zM40 63h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/>
-  <ellipse cx="81" cy="88" rx="37" ry="4" fill="#dfd7ff"/>
-  <g transform="rotate(-7 81 45)" stroke="#402192" stroke-width="3.5" stroke-linejoin="round">
-   <path fill="#9779ff" d="M54 9H94L112 27V82H54Z"/>
-   <path fill="#fff" d="M49 5H90L107 22V77H49Z"/>
-   <path fill="#cebdff" d="M90 5V22H107Z"/>
-   <path stroke="none" fill="#7756ed" d="M67 7h6v5h-6zM73 12h6v5h-6zM67 17h6v5h-6zM73 22h6v5h-6zM67 27h6v5h-6z"/>
-   <rect x="66" y="34" width="14" height="12" rx="3" fill="#ffcf5e" stroke-width="2.6"/>
-   <rect x="58" y="51" width="57" height="24" rx="5" fill="#683de0"/>
-   <path stroke="white" stroke-width="3" fill="none" d="M68 57h10l-10 12h10m5-12h7m-3.5 0v12m-3.5 0h7m6 1V57h8v7h-8"/>
+<svg viewBox="0 0 72 72" class="art" aria-hidden="true">
+  <g stroke="#222" stroke-width="2" stroke-linejoin="round">
+    <path fill="#ffcc00" d="M15 10h31l14 14v41H15z"/>
+    <path fill="#fff" d="M11 6h31l14 14v41H11z"/>
+    <path fill="#ffcc00" d="M42 6v14h14z"/>
+    <path fill="#222" stroke="none" d="M24 7h5v4h-5zm5 4h5v4h-5zm-5 4h5v4h-5zm5 4h5v4h-5zm-5 4h5v4h-5z"/>
+    <rect x="24" y="27" width="10" height="9" rx="2" fill="#ffcc00"/>
+    <path fill="#ffcc00" d="M19 40h46v18H19z"/>
+    <path fill="none" d="M27 45h8l-8 8h8m4-8h6m-3 0v8m-3 0h6m4 1v-9h7v5h-7"/>
   </g>
 </svg>
 </template>

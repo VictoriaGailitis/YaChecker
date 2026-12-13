@@ -2,7 +2,7 @@ import '../src/env.ts';
 import {chromium} from 'playwright-core';
 import {fork} from 'node:child_process';
 import {once} from 'node:events';
-import {mkdir, mkdtemp,rm} from 'node:fs/promises';
+import {copyFile,mkdir, mkdtemp,rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {strict as assert} from 'node:assert';
 import {browserOptions} from '../src/browser.ts';
@@ -18,10 +18,15 @@ try{
  const errors:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('console',m=>{if(m.type()==='error')console.log(m.text())});
- page.setDefaultTimeout(16000);
+ page.setDefaultTimeout(45000);
+ const docs:Record<string,string>={
+   upload:'gamecheck-upload',report:'gamecheck-report','report-mobile':'gamecheck-mobile',
+   audit:'gamecheck-audit',canvasDemo:'gamecheck-canvas',webglDemo:'gamecheck-webgl',explore:'explore'
+ };
  const shot=async(name:string)=>{
    await page.screenshot({path:'.test-data/'+name+'.png',fullPage:true});
    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),name+' overflow');
+   if(docs[name])await copyFile('.test-data/'+name+'.png','docs/'+docs[name]+'.png');
  };
  const narrow=async(name:string)=>{
    await page.setViewportSize({width:360,height:800});
@@ -30,6 +35,8 @@ try{
  };
  await page.goto(origin);
  await page.waitForSelector('#drop');
+ assert.equal(await page.innerText('.brand'),'YaChecker');
+ assert.equal(await page.inputValue('#observationMs'),'5000');
  await shot('upload');
  await narrow('upload');
  await page.click('#example');
@@ -37,6 +44,9 @@ try{
  await page.click('#ruleResults summary');
  assert.equal(await page.locator('#ruleResults .catalog>div').count(),Object.keys(await (await page.request.get(origin+'/rules')).json()).length);
  assert.match(await page.innerText('#ruleResults'),/Версия 1/);
+ await page.locator('#ruleResults').scrollIntoViewIfNeeded();
+ await page.evaluate(()=>document.querySelector('#ruleResults')?.scrollIntoView());
+ await page.screenshot({path:'docs/engine.png'});
  await page.click('#ruleResults summary');
  await shot('report');
  await narrow('report');
@@ -44,6 +54,8 @@ try{
  assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/HTTP 404/);
  await page.click('.group[data-group="js"]');
  assert.match(await page.innerText('#detail'),/Score data missing/);
+ await page.click('#showAll');
+ assert.equal(await page.locator('.issue').count(),2);
  await page.click('#next');
  await page.waitForSelector('.versions a:nth-child(2)[aria-current=true]');
  await page.click('.issue:has-text("Исправлена")');

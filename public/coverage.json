@@ -409,7 +409,7 @@
       "source": "publication",
       "method": "Разбор ZIP и объекта metadata.json.",
       "review": false,
-      "standalone": "Формат второго ZIP, принятый в GameCheck"
+      "standalone": "Формат второго ZIP, принятый в YaChecker"
     },
     {
       "id": "publication.rating",

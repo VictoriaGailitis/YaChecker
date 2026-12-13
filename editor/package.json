@@ -1,8 +1,8 @@
 {
   "name":"gamecheck-local",
-  "displayName":"GameCheck",
+  "displayName":"YaChecker",
   "publisher":"gamecheck-local",
-  "description":"Проверка HTML5-игры через локальный GameCheck, история, снимки и задачи для исправления",
+  "description":"Проверка HTML5-игры через локальный YaChecker, история, снимки и задачи для исправления",
   "version":"0.2.0",
   "engines":{"vscode":"^1.90.0"},
   "main":"./extension.cjs",
@@ -10,18 +10,18 @@
   "capabilities":{"untrustedWorkspaces":{"supported":false},"virtualWorkspaces":{"supported":false}},
   "contributes":{
     "commands":[
-      {"command":"gamecheck.run","title":"GameCheck: Проверить папку игры","icon":"$(play)"},
-      {"command":"gamecheck.versions","title":"GameCheck: Выбрать версию","icon":"$(history)"},
-      {"command":"gamecheck.preview","title":"GameCheck: Открыть кадр игры","icon":"$(file-media)"},
-      {"command":"gamecheck.groupTask","title":"GameCheck: Объединить карточки в задачу","icon":"$(copy)"},
-      {"command":"gamecheck.open","title":"GameCheck: Открыть JSON-отчёт","icon":"$(folder-opened)"},
-      {"command":"gamecheck.refresh","title":"GameCheck: Перечитать отчёт","icon":"$(refresh)"},
-      {"command":"gamecheck.clear","title":"GameCheck: Очистить результаты","icon":"$(clear-all)"},
-      {"command":"gamecheck.show","title":"GameCheck: Показать карточку"},
-      {"command":"gamecheck.copy","title":"GameCheck: Скопировать задачу для агента","icon":"$(copy)"}
+      {"command":"gamecheck.run","title":"YaChecker: Проверить папку игры","icon":"$(play)"},
+      {"command":"gamecheck.versions","title":"YaChecker: Выбрать версию","icon":"$(history)"},
+      {"command":"gamecheck.preview","title":"YaChecker: Открыть кадр игры","icon":"$(file-media)"},
+      {"command":"gamecheck.groupTask","title":"YaChecker: Объединить карточки в задачу","icon":"$(copy)"},
+      {"command":"gamecheck.open","title":"YaChecker: Открыть JSON-отчёт","icon":"$(folder-opened)"},
+      {"command":"gamecheck.refresh","title":"YaChecker: Перечитать отчёт","icon":"$(refresh)"},
+      {"command":"gamecheck.clear","title":"YaChecker: Очистить результаты","icon":"$(clear-all)"},
+      {"command":"gamecheck.show","title":"YaChecker: Показать карточку"},
+      {"command":"gamecheck.copy","title":"YaChecker: Скопировать задачу для агента","icon":"$(copy)"}
     ],
-    "views":{"explorer":[{"id":"gamecheck.cards","name":"GameCheck"}]},
-    "viewsWelcome":[{"view":"gamecheck.cards","contents":"Запустите локальный GameCheck на порту 4173 или выберите готовый JSON.\n[Проверить папку игры](command:gamecheck.run)\n[Выбрать версию](command:gamecheck.versions)\n[Открыть отчёт](command:gamecheck.open)"}],
+    "views":{"explorer":[{"id":"gamecheck.cards","name":"YaChecker"}]},
+    "viewsWelcome":[{"view":"gamecheck.cards","contents":"Запустите локальный YaChecker на порту 4173 или выберите готовый JSON.\n[Проверить папку игры](command:gamecheck.run)\n[Выбрать версию](command:gamecheck.versions)\n[Открыть отчёт](command:gamecheck.open)"}],
     "menus":{
       "view/title":[
         {"command":"gamecheck.run","when":"view == gamecheck.cards","group":"navigation@0"},

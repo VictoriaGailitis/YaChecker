@@ -4,7 +4,7 @@ const {readReport,parseReport,prompt,combined,frames}=require('./core.cjs');
 const {localApi,scopes,inside,inventory,snapshot}=require('./api.cjs');
 const path=require('node:path');
 exports.activate=ctx=>{
-  const diagnostics=v.languages.createDiagnosticCollection('GameCheck');
+  const diagnostics=v.languages.createDiagnosticCollection('YaChecker');
   const changes=new v.EventEmitter();
   const api=localApi();
   const history=()=>ctx.workspaceState.get('gamecheck.versions',[]);
@@ -37,7 +37,7 @@ exports.activate=ctx=>{
         const {file:target,line,column}=c.pos;
         const range=new v.Range(line-1,column-1,line-1,column);
         const d=new v.Diagnostic(range,c.message,c.review?v.DiagnosticSeverity.Warning:v.DiagnosticSeverity.Error);
-        d.source='GameCheck';d.code=c.fields.id;
+        d.source='YaChecker';d.code=c.fields.id;
         if(!groups.has(target))groups.set(target,[]);
         groups.get(target).push(d);
       }
@@ -64,7 +64,7 @@ exports.activate=ctx=>{
     const folders=v.workspace.workspaceFolders||[];
     const folder=folders.length===1?folders[0]:await v.window.showWorkspaceFolderPick();
     if(!folder||folder.uri.scheme!=='file')return v.window.showWarningMessage('Откройте локальную папку с исходниками игры.');
-    const pick=uri instanceof v.Uri?uri:(await v.window.showOpenDialog({canSelectMany:false,filters:{GameCheck:['json']}}))?.[0];
+    const pick=uri instanceof v.Uri?uri:(await v.window.showOpenDialog({canSelectMany:false,filters:{YaChecker:['json']}}))?.[0];
     if(!pick||pick.scheme!=='file')return;
     clear();file=pick.fsPath;root=folder.uri.fsPath;
     fs.watchFile(file,{persistent:false,interval:750},changed);
@@ -85,7 +85,7 @@ exports.activate=ctx=>{
       .map(c=>({label:c.fields.title,description:c.fields.location,card:c})),{placeHolder:'Выберите активную карточку'}))?.card;
     if(!card||!current?.cards.includes(card)||!card.active)return;
     await v.env.clipboard.writeText(prompt(card));
-    v.window.setStatusBarMessage('GameCheck · Задача скопирована',3000);
+    v.window.setStatusBarMessage('YaChecker · Задача скопирована',3000);
   }
   async function groupTask(){
     const source=current;
@@ -96,7 +96,7 @@ exports.activate=ctx=>{
     const picked=await v.window.showQuickPick(items,{canPickMany:true,placeHolder:'Выберите связанные карточки для одной задачи'});
     if(!picked?.length||current!==source)return;
     await v.env.clipboard.writeText(combined(picked.map(i=>i.card)));
-    v.window.setStatusBarMessage('GameCheck · Скопирована задача по '+picked.length+' карточкам',3500);
+    v.window.setStatusBarMessage('YaChecker · Скопирована задача по '+picked.length+' карточкам',3500);
   }
   function dirty(folder){
     return v.workspace.textDocuments.some(d=>d.uri.scheme==='file'&&d.isDirty&&inside(folder,d.uri.fsPath));
@@ -110,7 +110,7 @@ exports.activate=ctx=>{
     if(!workspace||folder.scheme!=='file')throw Error('Выберите локальную папку сборки внутри открытого проекта.');
     const plan=await inventory(workspace.uri.fsPath,folder.fsPath);
     const prev=history().find(j=>j.root===plan.root);
-    const title=await v.window.showInputBox({title:'Проект GameCheck',prompt:'Для сравнения версий сохраните проект и сценарий.',
+    const title=await v.window.showInputBox({title:'Проект YaChecker',prompt:'Для сравнения версий сохраните проект и сценарий.',
       value:prev?.projectId||path.basename(plan.root),validateInput:s=>!s.trim()||s.length>80||/[\\/\x00-\x1f]/.test(s)?'Введите имя проекта без слешей, до 80 символов.':null});
     if(!title)return;
     const choices=Object.entries(scopes).map(([scope,label])=>({scope,label,description:scope===prev?.scope?'Последний выбор':''}));
@@ -122,9 +122,9 @@ exports.activate=ctx=>{
       {title:'Состав ZIP · '+files.length+' файлов, пропущено '+plan.skipped.length,placeHolder:'Просмотрите список и выберите первую строку для продолжения'});
     if(!next?.accept)return;
     const approve='Проверить сборку';
-    if(await v.window.showWarningMessage('Отправить сборку в локальный GameCheck?',{modal:true,
+    if(await v.window.showWarningMessage('Отправить сборку в локальный YaChecker?',{modal:true,
       detail:[plan.root,title+' · '+choice.label,files.length+' файлов, '+plan.bytes+' байт. Пропущено '+plan.skipped.length+'.',
-        'Только для своих проверенных игр без секретов. GameCheck на 127.0.0.1:4173 запустит код после сканирования ClamAV.'].join('\n')},approve)!==approve)return;
+        'Только для своих проверенных игр без секретов. YaChecker на 127.0.0.1:4173 запустит код после сканирования ClamAV.'].join('\n')},approve)!==approve)return;
     if(dirty(plan.root))throw Error('Сохраните изменения в сборке до запуска.');
     return load(null,{plan,scope:choice.scope,projectId:title.trim().normalize()});
   }
@@ -136,7 +136,7 @@ exports.activate=ctx=>{
     clear();
     const ctrl=controller=new AbortController();
     try{
-      return await v.window.withProgress({title:'GameCheck',location:v.ProgressLocation.Notification,cancellable:true},async(progress,token)=>{
+      return await v.window.withProgress({title:'YaChecker',location:v.ProgressLocation.Notification,cancellable:true},async(progress,token)=>{
         const listener=token.onCancellationRequested(()=>ctrl.abort());
         try{
           if(upload){
@@ -163,7 +163,7 @@ exports.activate=ctx=>{
           watcher=v.workspace.createFileSystemWatcher(new v.RelativePattern(v.Uri.file(root),'**/*'));
           for(const event of ['onDidCreate','onDidChange','onDidDelete'])watcher[event](markStale);
           const id=render(stale);
-          if(r.scan?.status!=='clean')v.window.showWarningMessage('ClamAV не подтвердил чистоту сборки. Откройте отчёт GameCheck.');
+          if(r.scan?.status!=='clean')v.window.showWarningMessage('ClamAV не подтвердил чистоту сборки. Откройте отчёт YaChecker.');
           await v.commands.executeCommand('gamecheck.cards.focus');
           return id;
         }finally{listener.dispose()}
@@ -180,7 +180,7 @@ exports.activate=ctx=>{
     const entries=history().map(j=>({label:j.projectId+' · '+scopes[j.scope],description:new Date(j.when).toLocaleString(),
       detail:j.root+' · '+j.sha256.slice(0,12),j}));
     if(!entries.length)return v.window.showInformationMessage('В этом проекте ещё нет запусков из VS Code.');
-    const picked=await v.window.showQuickPick(entries,{title:'Последние запуски GameCheck'});
+    const picked=await v.window.showQuickPick(entries,{title:'Последние запуски YaChecker'});
     if(picked)return load(picked.j);
   }
   async function preview(){
@@ -189,7 +189,7 @@ exports.activate=ctx=>{
     const shot=await v.window.showQuickPick(shots,{title:'Кадры запуска · '+job.sha256.slice(0,8)});
     if(!shot||source!==job)return;
     const bytes=await api.frame(job.runId,shot.name);
-    const panel=v.window.createWebviewPanel('gamecheck.frame','GameCheck · '+source.sha256.slice(0,8)+' · '+shot.label,
+    const panel=v.window.createWebviewPanel('gamecheck.frame','YaChecker · '+source.sha256.slice(0,8)+' · '+shot.label,
       v.ViewColumn.Beside,{enableScripts:false,localResourceRoots:[]});
     panel.webview.html='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:">'+
       '<img alt="Кадр из игры" width="100%" src="data:image/png;base64,'+bytes.toString('base64')+'">';
@@ -198,7 +198,7 @@ exports.activate=ctx=>{
   for(const [name,fn] of Object.entries({open,refresh,clear,show,copy,run,versions,preview,groupTask})){
     ctx.subscriptions.push(v.commands.registerCommand('gamecheck.'+name,async(...args)=>{
       try{return await fn(...args)}
-      catch(e){v.window.showErrorMessage('GameCheck · '+String(e.message).slice(0,280))}
+      catch(e){v.window.showErrorMessage('YaChecker · '+String(e.message).slice(0,280))}
     }));
   }
   ctx.subscriptions.push(v.workspace.onDidChangeWorkspaceFolders(clear));

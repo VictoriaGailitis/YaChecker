@@ -26,6 +26,10 @@ try{
   }
   await page.goto(url);
   await page.waitForSelector('#puzzleDemo');
+  assert.equal(await page.inputValue('#observationMs'),'5000');
+  assert.deepEqual(await page.locator('#observationMs option').evaluateAll(rows=>rows.map(row=>row.value)),['3000','5000','10000']);
+  assert.equal(await page.isDisabled('#aiContext'),true);
+  assert.equal(await page.isDisabled('#contextDemo'),true);
   await layout();
   await page.screenshot({path:'docs/final-start.png',fullPage:true});
   await page.click('a[href="/coverage.html"]');
@@ -50,6 +54,7 @@ try{
   }
   await page.click('#new');
   await page.selectOption('#profile','fixture-adapter');
+  await page.selectOption('#observationMs','3000');
   await page.fill('#project','Цепочки');
   const fixture=new JSZip().file('index.html','<title>Test</title><script src="/sdk.js"></script><script type="module" src="./app.js"></script>')
     .file('app.js','import {start} from "./lib.js"; if(document.body) start()')
@@ -57,10 +62,17 @@ try{
   await page.setInputFiles('#file',{name:'modules.zip',mimeType:'application/zip',buffer:await fixture.generateAsync({type:'nodebuffer'})});
   await page.click('#run');
   await page.waitForSelector('#callGraphPanel',{timeout:70000});
+  const report=await (await page.request.get(url+'/runs/'+page.url().split('/').at(-1)+'/report')).json();
+  assert.equal(report.runtime.windowMs,3000);
+  assert.equal(report.observationMs,3000);
   await page.click('#callGraphPanel summary');
   assert.match(await page.innerText('#callGraphPanel'),/localStorage/);
   await layout();
   await page.locator('#callGraphPanel').screenshot({path:'docs/call-graph.png'});
+  await page.click('.heading a.primary');
+  await page.waitForSelector('#drop');
+  assert.equal(await page.inputValue('#observationMs'),'3000');
+  assert.equal(await page.inputValue('#project'),'Цепочки');
   assert.deepEqual(errors,[]);
   console.log('UI OK · matrix, puzzle v1–5, JS routes');
 }finally{

@@ -26,7 +26,7 @@ function readReport(file,root){
 }
 function parseReport(r,root){
   if(r?.schemaVersion!==1||!Array.isArray(r.changes)||r.changes.length>2000||!r.runId)
-    throw Error('Неизвестный формат отчёта GameCheck');
+    throw Error('Неизвестный формат отчёта YaChecker');
   const events=Array.isArray(r.runtime?.events)?r.runtime.events:[];
   const cards=r.changes.map(({change,issue:i,reason})=>{
     if(!i||!Object.hasOwn(labels,change)||!/^([a-z0-9_]+\.)+[a-z0-9_]+$/.test(i.checkId))throw Error('Некорректная карточка');
