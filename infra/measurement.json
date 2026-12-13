@@ -1,0 +1,40 @@
+{
+  "crossRequestHistory": true,
+  "backend": "Temporal CLI dev + SQLite/files",
+  "slots": 2,
+  "workflows": 3,
+  "forcedFailures": 3,
+  "historyLinked": true,
+  "versionSeries": {
+    "versions": [
+      {
+        "active": 1,
+        "ms": 6944,
+        "rules": 79,
+        "scan": "skipped"
+      },
+      {
+        "active": 0,
+        "ms": 6714,
+        "rules": 79,
+        "scan": "skipped"
+      }
+    ],
+    "attempt": 2
+  },
+  "noIndex": {
+    "versions": [
+      {
+        "active": 1,
+        "ms": 1915,
+        "rules": 79,
+        "scan": "skipped"
+      }
+    ],
+    "attempt": 2
+  },
+  "ownerIsolation": true,
+  "quota": true,
+  "metrics": true,
+  "elapsedMs": 23485
+}
