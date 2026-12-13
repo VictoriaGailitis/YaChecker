@@ -6,7 +6,7 @@
 
 В основной серии используется Chromium Headless Shell 151.0.7922.34. Повторить 17 проверок можно командой `pnpm qa:core`, ещё 10 мутаций — `pnpm test:stability`. Обе команды запускают отдельный локальный сервер.
 
-[Архив девяти серий версии `860185b`](../reports/acceptance/index.html) · [Числовая тропа](puzzle/README.md) · [Карточка и контекст JS](../docs/publication.md) · [Видеозащита](../docs/defense.mp4)
+[Архив девяти серий версии `ca38773`](../reports/acceptance/index.html) · [Числовая тропа](puzzle/README.md) · [Карточка и контекст JS](../docs/publication.md) · [Видеозащита](../docs/defense.mp4)
 
 [Карта путей и семь ZIP](../docs/paths.md) · [Примеры переходов и исправлений](paths/build.mjs) · [Автопроверка](../tests/paths.ts)
 
