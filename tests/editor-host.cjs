@@ -20,6 +20,8 @@ exports.run=async()=>{
   try{
     load('v1');
     await v.commands.executeCommand('gamecheck.open',v.Uri.file(file));
+    const commands=await v.commands.getCommands();
+    for(const id of ['run','versions','preview','groupTask'])assert.ok(commands.includes('gamecheck.'+id));
     await expect(['js.uncaught','resource.http']);
     load('v2');await expect(['js.uncaught','js.unhandled_rejection']);
     load('v3');await expect([]);

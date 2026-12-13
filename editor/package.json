@@ -2,14 +2,18 @@
   "name":"gamecheck-local",
   "displayName":"GameCheck",
   "publisher":"gamecheck-local",
-  "description":"Карточки GameCheck, диагностика файлов игры и задачи для исправления",
-  "version":"0.1.0",
+  "description":"Проверка HTML5-игры через локальный GameCheck, история, снимки и задачи для исправления",
+  "version":"0.2.0",
   "engines":{"vscode":"^1.90.0"},
   "main":"./extension.cjs",
   "categories":["Linters"],
   "capabilities":{"untrustedWorkspaces":{"supported":false},"virtualWorkspaces":{"supported":false}},
   "contributes":{
     "commands":[
+      {"command":"gamecheck.run","title":"GameCheck: Проверить папку игры","icon":"$(play)"},
+      {"command":"gamecheck.versions","title":"GameCheck: Выбрать версию","icon":"$(history)"},
+      {"command":"gamecheck.preview","title":"GameCheck: Открыть кадр игры","icon":"$(file-media)"},
+      {"command":"gamecheck.groupTask","title":"GameCheck: Объединить карточки в задачу","icon":"$(copy)"},
       {"command":"gamecheck.open","title":"GameCheck: Открыть JSON-отчёт","icon":"$(folder-opened)"},
       {"command":"gamecheck.refresh","title":"GameCheck: Перечитать отчёт","icon":"$(refresh)"},
       {"command":"gamecheck.clear","title":"GameCheck: Очистить результаты","icon":"$(clear-all)"},
@@ -17,9 +21,13 @@
       {"command":"gamecheck.copy","title":"GameCheck: Скопировать задачу для агента","icon":"$(copy)"}
     ],
     "views":{"explorer":[{"id":"gamecheck.cards","name":"GameCheck"}]},
-    "viewsWelcome":[{"view":"gamecheck.cards","contents":"Выберите экспорт GameCheck для открытой папки игры.\n[Открыть отчёт](command:gamecheck.open)"}],
+    "viewsWelcome":[{"view":"gamecheck.cards","contents":"Запустите локальный GameCheck на порту 4173 или выберите готовый JSON.\n[Проверить папку игры](command:gamecheck.run)\n[Выбрать версию](command:gamecheck.versions)\n[Открыть отчёт](command:gamecheck.open)"}],
     "menus":{
       "view/title":[
+        {"command":"gamecheck.run","when":"view == gamecheck.cards","group":"navigation@0"},
+        {"command":"gamecheck.versions","when":"view == gamecheck.cards","group":"navigation@1"},
+        {"command":"gamecheck.preview","when":"view == gamecheck.cards","group":"navigation@2"},
+        {"command":"gamecheck.groupTask","when":"view == gamecheck.cards","group":"actions@1"},
         {"command":"gamecheck.open","when":"view == gamecheck.cards","group":"navigation@1"},
         {"command":"gamecheck.refresh","when":"view == gamecheck.cards","group":"navigation@2"},
         {"command":"gamecheck.clear","when":"view == gamecheck.cards","group":"navigation@3"}
