@@ -42,11 +42,13 @@ function extraProof(i:Issue,data:Data){
     return 'Повторный замер '+l.width+' × '+l.height+' · '+i.location.split(' · ')[0]+' · проблема не повторилась.';
 }
 
-export type Memory={issue:Issue;runId:string;anchor?:string;closed:boolean};
+export type Memory={issue:Issue;runId:string;anchor?:string;phone?:string;windowMs?:number;closed:boolean};
 export function updateMemory(memory:Map<string,Memory>,report:Report){
   for(const {issue,change} of report.changes){
     if(change==='unknown'||change==='limit')continue;
-    memory.set(issue.fingerprint,{issue,anchor:issue.view?report.runtime.layouts?.find(l=>l.view===issue.view)?.anchor:report.runtime.anchor,runId:report.runId,closed:change==='resolved'});
+    memory.set(issue.fingerprint,{issue,anchor:issue.view?report.runtime.layouts?.find(l=>l.view===issue.view)?.anchor:report.runtime.anchor,
+      phone:issue.bothViews?report.runtime.layouts?.find(l=>l.view==='mobile')?.anchor:undefined,
+      windowMs:report.runtime.windowMs,runId:report.runId,closed:change==='resolved'});
   }
 }
 function proof(old:Memory,data:Data,checks:Check[],publicationRuns:RuleRun[]){
@@ -80,13 +82,49 @@ function proof(old:Memory,data:Data,checks:Check[],publicationRuns:RuleRun[]){
     return;
   }
   const r=data.runtime;
-  if(!r.reached||!old.anchor||r.anchor!==old.anchor)return;
+  const phone=r.layouts?.find(l=>l.view==='mobile');
+  if(!r.reached||!old.anchor||r.truncated)return;
+  if(i.view==='mobile'||i.bothViews){
+    if(!phone?.anchor||phone.reason||phone.anchor!==(i.bothViews?old.phone:old.anchor))return;
+  }
+  if(i.view!=='mobile'&&r.anchor!==old.anchor)return;
   if(i.group==='resources'){
-    const event=r.events.find(e=>success(e)&&(e.target||e.url)===i.target);
+    const event=r.events.find(e=>success(e)&&(e.target||e.url)===i.target&&
+      (e.bothViews||!i.bothViews&&e.view===i.view));
     return event?'GET '+event.url+' → HTTP '+event.status+(event.target?' · '+event.target:''):undefined;
   }
-  if(i.group==='sdk')return check.status==='passed'?check.evidence:undefined;
-  return 'Достигнуто то же состояние ('+r.anchor+'). За '+r.windowMs+' мс эта ошибка не повторилась.';
+  if(i.group==='sdk'){
+    if((i.bothViews||i.view==='mobile')&&!r.mobileSDKReady)return;
+    return check.status==='passed'?check.evidence:undefined;
+  }
+  if((r.windowMs||0)<(old.windowMs||0))return;
+  return 'Достигнуто то же состояние ('+old.anchor+'). За '+r.windowMs+' мс эта ошибка не повторилась.';
+}
+
+// Use exact locations when several sites in one function throw the same
+// message. With a single site the historical key survives line shifts.
+function reconcileSites(issues:Issue[],memory:Map<string,Memory>){
+  const groups=new Map<string,{current:Issue[];previous:Map<string,string>}>();
+  const ambiguous=new Set<string>();
+  for(const i of issues){
+    if(i.group!=='js'||i.route)continue;
+    const key=i.fingerprint.replace(/\|site=[^|]+:\d+:\d+$/,'');
+    if(!groups.has(key))groups.set(key,{current:[],previous:new Map()});
+    groups.get(key)!.current.push(i);
+  }
+  for(const {issue:i} of memory.values()){
+    if(i.group!=='js'||i.route)continue;
+    const key=i.fingerprint.replace(/\|site=[^|]+:\d+:\d+$/,'');
+    groups.get(key)?.previous.set(i.location,i.fingerprint);
+  }
+  for(const [base,{current,previous}] of groups){
+    if(!previous.size||previous.size===1&&current.length===1)continue;
+    if(current.some(i=>!previous.has(i.location))){
+      for(const key of previous.values())ambiguous.add(key);
+    }
+    for(const i of current)i.fingerprint=previous.get(i.location)??base+'|site='+i.location;
+  }
+  return ambiguous;
 }
 
 export function makeReport(job:Job,data:Data,memory:Map<string,Memory>,hasHistory:boolean):Report {
@@ -99,6 +137,7 @@ export function makeReport(job:Job,data:Data,memory:Map<string,Memory>,hasHistor
   if(job.publicationFile&&!data.publication)data.publication={durationMs:0,media:[],reason:data.runtime.reason||'Этап не выполнен'};
   if(job.aiContext&&!data.context)data.context={durationMs:0,model:'T-Decision',rows:[],reason:data.runtime.reason||'Этап не выполнен'};
   const {issues,checks,extras,ruleResults,publicationRuns}=diagnose(data);
+  const ambiguous=reconcileSites(issues,memory);
   const versionChange=(prev:Issue,version:number|undefined)=>{
     const previous=prev.ruleVersion??1; // all reports before migration correspond to v1
     if(version===undefined)return 'Правило отсутствует в текущем реестре.';
@@ -113,6 +152,11 @@ export function makeReport(job:Job,data:Data,memory:Map<string,Memory>,hasHistor
   const current=new Set(issues.map(i=>i.fingerprint));
   for(const [key,old] of memory){
     if(old.closed||current.has(key))continue;
+    if(ambiguous.has(key)){
+      changes.push({issue:old.issue,sourceRunId:old.runId,change:'unknown',
+        reason:'В той же функции осталась ошибка с тем же сообщением, но изменились координаты. Не удалось сопоставить места вызовов.'});
+      continue;
+    }
     const rule=ruleResults.find(c=>c.checkId===old.issue.checkId);
     const changed=versionChange(old.issue,rule?.version);
     // A partial group can still supply positive evidence for a different file or viewport.
@@ -121,6 +165,12 @@ export function makeReport(job:Job,data:Data,memory:Map<string,Memory>,hasHistor
     const playback=old.issue.route?verifyRoute(old.issue,data.runtime):undefined;
     const evidence=changed||failed?undefined:playback?playback.proof:proof(old,data,checks,publicationRuns);
     const check=[...checks,...extras].find(c=>c.group===old.issue.group);
+    const shorter=old.issue.group==='js'&&data.runtime.windowMs&&old.windowMs&&data.runtime.windowMs<old.windowMs;
+    if(!evidence&&!changed&&!failed&&!playback&&shorter){
+      changes.push({issue:old.issue,sourceRunId:old.runId,change:'unknown',
+        reason:'Окно наблюдения сократилось с '+old.windowMs+' до '+data.runtime.windowMs+' мс. Повторите с прежней длительностью.'});
+      continue;
+    }
     changes.push({issue:old.issue,sourceRunId:old.runId,change:evidence?'resolved':'unknown',
       reason:evidence||changed||playback?.why||rule?.reason||check?.reason||(old.issue.group==='publication'?'Не получено повторное измерение того же поля или материала.':old.issue.group==='context'?'Изменение оценки ИИ не подтверждает исправление.':old.issue.group==='code'?'Не удалось полностью разобрать тот же файл.':old.issue.group==='layout'?'Не удалось повторно измерить тот же элемент на том же экране.':old.issue.group==='security'?data.scan.reason:'Нет сопоставимого экрана или успешного запроса того же элемента.')});
   }

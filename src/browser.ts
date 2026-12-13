@@ -15,7 +15,9 @@ import { createReadStream } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
-import { limits, brief, type Job, type Runtime, type Observation } from './model.ts';
+import { limits, brief, observationWindow, type Job, type Runtime, type Observation } from './model.ts';
+import {trackRequests,mergeMobile} from './request-sites.ts';
+import {sdkReady} from './browser-rules.ts';
 
 const mime:Record<string,string>={html:'text/html',js:'text/javascript',mjs:'text/javascript',css:'text/css',
   svg:'image/svg+xml',json:'application/json',wasm:'application/wasm',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',
@@ -74,7 +76,12 @@ function instrument(){
     try{
       ya.init=function(...args:unknown[]){
         sdk('init');
-        const result=init.apply(this,args);
+        const failed=(r:any):never=>{
+          emit({type:'sdk',phase:'rejected',message:String(r?.message??r).slice(0,800),stack:String(r?.stack??'').slice(0,2200)});
+          throw r;
+        };
+        let result;
+        try{result=init.apply(this,args)}catch(e){return failed(e)}
         return Promise.resolve(result).then(api=>{
           sdk('resolved');
           window.__gcActivity?.sdk(api);
@@ -91,7 +98,7 @@ function instrument(){
             }catch{sdk('unobservable')}
           }
           return api;
-        });
+        },failed);
       };
       observed.add(ya);
       sdk('loaded');
@@ -124,11 +131,12 @@ export async function observe(job:Job,root:string,paths:string[],shot:string,act
     if(!files.has(path)){res.writeHead(404).end();return}
     createReadStream(join(root,path)).on('error',()=>res.destroy()).pipe(res);
   });
-  const rt:Runtime={executionState:'completed',events:[],windowMs:limits.observeMs};
+  const windowMs=observationWindow(job.observationMs);
+  const rt:Runtime={executionState:'completed',events:[],windowMs};
   let browser:Browser|undefined;
   let vision:Promise<Vision>|undefined;
   const getVision=()=>vision??=import('./vision.ts').then(m=>m.createVision(join(root,'..','ocr')));
-  rt.sdkMode=job.profile==='yandex-dev'?adapterError||'Yandex SDK Dev · локальный мок из sdk-dev-proxy --dev-mode=true':job.profile==='fixture-adapter'?'Тестовый адаптер GameCheck':'Из сборки';
+  rt.sdkMode=job.profile==='yandex-dev'?adapterError||'Yandex SDK Dev · локальный мок из sdk-dev-proxy --dev-mode=true':job.profile==='fixture-adapter'?'Тестовый адаптер YaChecker':'Из сборки';
   rt.exploreRequested=job.scope==='explore'||!!activity;
   try{
     await new Promise<void>((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));
@@ -142,18 +150,19 @@ export async function observe(job:Job,root:string,paths:string[],shot:string,act
       const current:Runtime=view==='desktop'?rt:{events:[],executionState:'completed'};
       try{
         await visit(browser,current,view);
-        if(view==='mobile'&&rt.exploreRequested){
-          // Merge only new, action-related errors on the phone. Keep one instance of the same event across views.
-          const steps=layouts.find(l=>l.view===view)?.exploration?.steps||[];
-          for(const step of steps)for(const e of step.events){
-            if(!rt.events.some(x=>x.type===e.type&&x.message===e.message&&x.url===e.url&&x.status===e.status)&&rt.events.length<limits.maxEvents)
-              rt.events.push({...e,kind:'mobile'});
-          }
-        }
       }catch(e){
         current.executionState=(e as Error).name==='TimeoutError'?'timed_out':'interrupted';
         current.reason=brief(e);
         layouts.push({view,...screens[view],targets:[],issues:[],reason:current.reason});
+      }
+      if(view==='mobile'){
+        rt.mobileSDKReady=sdkReady(current.events.filter(e=>e.type==='sdk').map(e=>e.phase));
+        const complete=mergeMobile(rt.events,current.events);
+        if(!complete||current.truncated)rt.truncated=true;
+        if((!complete||current.executionState!=='completed')&&rt.executionState==='completed'){
+          rt.executionState=complete?current.executionState:'interrupted';
+          rt.reason='Телефон · '+(current.reason||'Достигнут лимит наблюдений');
+        }
       }
     }
     if(job.scope==='paths'){
@@ -189,6 +198,7 @@ export async function observe(job:Job,root:string,paths:string[],shot:string,act
         locale:activity||job.profile==='yandex-dev'?'ru-RU':undefined,isMobile:view==='mobile',hasTouch:view==='mobile',deviceScaleFactor:1});
       try{
         const page=await context.newPage();
+        const annotate=branch?undefined:await trackRequests(page,origin).catch(()=>undefined);
         page.setDefaultTimeout(2500);
         context.on('page',popup=>{if(popup!==page)void popup.close().catch(()=>{})});
         const blocked=new WeakSet<object>();
@@ -209,9 +219,14 @@ export async function observe(job:Job,root:string,paths:string[],shot:string,act
         await context.addInitScript(installGraphicsProbe);
         if(branch||job.scope==='explore'||activity)await context.addInitScript(observeScenes);
         if(activity)await context.addInitScript(installActivity);
-        context.on('response',r=>record({type:'http',kind:r.request().resourceType(),url:clean(r.url()),status:r.status(),...refs.get(r.url())}));
+        const source=(url:string,kind:string)=>({kind,...(['fetch','xhr'].includes(kind)?undefined:refs.get(url))});
+        const failedResponses=new WeakSet<object>();
+        context.on('response',r=>{
+          if(r.status()>=400)failedResponses.add(r.request());
+          record({type:'http',url:clean(r.url()),status:r.status(),...source(r.url(),r.request().resourceType())});
+        });
         context.on('requestfailed',r=>{
-          if(!blocked.has(r))record({type:'transport',url:clean(r.url()),reason:r.failure()?.errorText,...refs.get(r.url())});
+          if(!blocked.has(r)&&!failedResponses.has(r))record({type:'transport',url:clean(r.url()),reason:r.failure()?.errorText,...source(r.url(),r.resourceType())});
         });
         page.on('pageerror',e=>record({type:'exception',message:clean(e.message),stack:clean(e.stack||'')}));
         page.on('console',m=>{
@@ -219,6 +234,7 @@ export async function observe(job:Job,root:string,paths:string[],shot:string,act
             try{
               const e=JSON.parse(m.text().slice(14));
               if(e.type==='sdk' && ['loaded','init','resolved','ready','unobservable'].includes(e.phase))record({type:'sdk',phase:e.phase});
+              if(e.type==='sdk' && e.phase==='rejected')record({type:'sdk',phase:e.phase,message:clean(e.message),stack:clean(e.stack)});
               if(e.type==='rejection')record({type:'rejection',message:clean(e.message),stack:clean(e.stack)});
             }catch{}
           }else if(['warning','error'].includes(m.type()))record({type:'console',message:clean(m.text())});
@@ -243,7 +259,7 @@ export async function observe(job:Job,root:string,paths:string[],shot:string,act
           await start.click({timeout:1800});
           record({type:'action',message:'Нажата кнопка старта'});
         }
-        await page.waitForTimeout(limits.observeMs);
+        await page.waitForTimeout(windowMs);
         const after=await anchor();
         rt.anchor=job.scope==='start'?before+' → '+after:after;
         rt.reached=Boolean(after)&&page.url().split('#')[0]===origin+'/'&&
@@ -278,6 +294,7 @@ export async function observe(job:Job,root:string,paths:string[],shot:string,act
             }catch(e){activityError(activity,e);rt.reached=false}
           }
         }
+        annotate?.(rt.events);
         if(rt.truncated){rt.executionState='interrupted';rt.reason='Достигнут лимит наблюдений'}
       }finally{await context.close().catch(()=>{})}
     }

@@ -1,0 +1,174 @@
+{
+  "methodology": "По каждому ZIP сопоставляем активные карточки с ожидаемыми ID с учётом кратности. Повтор в следующем билде считается заново. Отказ init и необработанный Promise — два разных сигнала. Неопределённые изменения считаем отдельно от непроверенных основных групп.",
+  "totals": {
+    "builds": 10,
+    "expected": 12,
+    "found": 12,
+    "missed": 0,
+    "falsePositives": 0,
+    "inconclusive": 0,
+    "resolved": 3,
+    "unknown": 2,
+    "durationMs": 71828
+  },
+  "cases": [
+    {
+      "name": "fetch и исключение",
+      "expected": [
+        "resource.http",
+        "js.uncaught"
+      ],
+      "actual": [
+        "resource.http",
+        "js.uncaught"
+      ],
+      "missing": [],
+      "extra": [],
+      "resolved": 0,
+      "unknown": 0,
+      "inconclusive": 0,
+      "durationMs": 6106,
+      "observationMs": 1700
+    },
+    {
+      "name": "Успех из другой строки",
+      "expected": [],
+      "actual": [],
+      "missing": [],
+      "extra": [],
+      "resolved": 1,
+      "unknown": 1,
+      "inconclusive": 0,
+      "durationMs": 6592,
+      "observationMs": 1700
+    },
+    {
+      "name": "Успех из исходной точки fetch",
+      "expected": [],
+      "actual": [],
+      "missing": [],
+      "extra": [],
+      "resolved": 1,
+      "unknown": 0,
+      "inconclusive": 0,
+      "durationMs": 5577,
+      "observationMs": 1700
+    },
+    {
+      "name": "Ошибки только на телефоне",
+      "expected": [
+        "resource.http",
+        "js.uncaught"
+      ],
+      "actual": [
+        "resource.http",
+        "js.uncaught"
+      ],
+      "missing": [],
+      "extra": [],
+      "resolved": 0,
+      "unknown": 0,
+      "inconclusive": 0,
+      "durationMs": 6162,
+      "observationMs": 1700
+    },
+    {
+      "name": "Два необработанных Promise",
+      "expected": [
+        "js.unhandled_rejection",
+        "js.unhandled_rejection"
+      ],
+      "actual": [
+        "js.unhandled_rejection",
+        "js.unhandled_rejection"
+      ],
+      "missing": [],
+      "extra": [],
+      "resolved": 0,
+      "unknown": 0,
+      "inconclusive": 0,
+      "durationMs": 5717,
+      "observationMs": 1700
+    },
+    {
+      "name": "Два throw в одной функции",
+      "expected": [
+        "js.uncaught",
+        "js.uncaught"
+      ],
+      "actual": [
+        "js.uncaught",
+        "js.uncaught"
+      ],
+      "missing": [],
+      "extra": [],
+      "resolved": 0,
+      "unknown": 0,
+      "inconclusive": 0,
+      "durationMs": 5651,
+      "observationMs": 1700
+    },
+    {
+      "name": "Остался второй throw",
+      "expected": [
+        "js.uncaught"
+      ],
+      "actual": [
+        "js.uncaught"
+      ],
+      "missing": [],
+      "extra": [],
+      "resolved": 1,
+      "unknown": 0,
+      "inconclusive": 0,
+      "durationMs": 5735,
+      "observationMs": 1700
+    },
+    {
+      "name": "Отказ init без catch",
+      "expected": [
+        "sdk.ready",
+        "js.unhandled_rejection"
+      ],
+      "actual": [
+        "sdk.ready",
+        "js.unhandled_rejection"
+      ],
+      "missing": [],
+      "extra": [],
+      "resolved": 0,
+      "unknown": 0,
+      "inconclusive": 0,
+      "durationMs": 6032,
+      "observationMs": 1700
+    },
+    {
+      "name": "Исключение через 4 секунды",
+      "expected": [
+        "js.uncaught"
+      ],
+      "actual": [
+        "js.uncaught"
+      ],
+      "missing": [],
+      "extra": [],
+      "resolved": 0,
+      "unknown": 0,
+      "inconclusive": 0,
+      "durationMs": 14664,
+      "observationMs": 5000
+    },
+    {
+      "name": "Повтор с более коротким окном",
+      "expected": [],
+      "actual": [],
+      "missing": [],
+      "extra": [],
+      "resolved": 0,
+      "unknown": 1,
+      "inconclusive": 0,
+      "durationMs": 9592,
+      "observationMs": 3000
+    }
+  ]
+}

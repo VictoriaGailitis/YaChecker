@@ -3,16 +3,19 @@ export type Group = typeof groups[number];
 export type State = 'completed'|'skipped'|'timed_out'|'interrupted';
 export type Profile = 'yandex-dev'|'fixture-adapter'|'local'|'trusted';
 export type Job = {
+  observationMs?:number;
   publicationFile?:{name:string;sha256:string};aiContext?:boolean;
   runId:string; projectId:string; previousRunId:string|null; profile:Profile; scope:'paths'|'behavior'|'menu'|'start'|'explore';
   fileName:string; sha256:string; queuedAt:number; startedAt:number;
 };
 export type Observation = {
+  view?:View; bothViews?:boolean;
   type:'http'|'transport'|'blocked'|'exception'|'rejection'|'console'|'sdk'|'action';
   original?:string;atMs:number; url?:string; status?:number; message?:string; stack?:string; phase?:string;
   target?:string; location?:string; reason?:string; kind?:string;
 };
 export type Issue = {
+  bothViews?:boolean;
   route?:import('./paths.ts').Route;ruleVersion?:number;frame?:number;
   group:Group|'publication'|'context'|'paths'|'behavior'|'security'|'code'|'layout'|'graphics'|'explore'; review?:boolean; file?:string; view?:View; box?:Box; checkId:string; fingerprint:string; title:string; location:string;
   description:string; evidence:string; fix:string; verify:string; rule?:string;
@@ -47,6 +50,7 @@ export type Layout={exploration?:import('./explore.ts').Exploration;runs?:RuleRu
 export type Analysis={callGraph?:import('./call-graph.ts').GraphSummary;runs?:RuleRun[];files:string[];issues:Issue[];limitations:string[]};
 export type ExtraCheck=Omit<Check,'group'>&{group:'publication'|'context'|'paths'|'behavior'|'code'|'layout'|'graphics'|'explore';rules:Omit<Check,'group'>[]};
 export type Runtime = {
+  mobileSDKReady?:boolean;
   maps?:import('./paths.ts').Paths[];pathsRequested?:boolean;
   sdkMode?:string;behaviorRequested?:boolean;study?:import('./deep.ts').Diagnostics;layouts?:Layout[];exploreRuns?:RuleRun[];exploreRequested?:boolean;
   executionState:State; reason?:string; events:Observation[]; browser?:string; windowMs?:number;
@@ -69,5 +73,9 @@ export function brief(error:unknown) {
 }
 export const limits = {
   bytes:100_000_000, upload:105_000_000, entries:2500, extractMs:12000, scanMs:40000, workerMs:85000,
-  maxEvents:600, maxRuns:8, observeMs:1700
+  maxEvents:600, maxRuns:8, observeMs:5000
 };
+export function observationWindow(ms?:number){
+  if(ms===3000||ms===5000||ms===10000)return ms;
+  return process.env.GAMECHECK_TEST_OBSERVE_MS==='1700'?1700:limits.observeMs;
+}
